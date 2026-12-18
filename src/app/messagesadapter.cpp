@@ -162,7 +162,7 @@ MessagesAdapter::sendMessage(const QString& message)
         const auto convUid = lrcInstance_->get_selectedConvUid();
         lrcInstance_->getCurrentConversationModel()->sendMessage(convUid, message, replyToId_);
     } catch (...) {
-        qDebug() << "Exception during sendMessage:" << message;
+        qDebug() << "Exception during sendMessage";
     }
 }
 
@@ -172,7 +172,7 @@ MessagesAdapter::sendMessageToUid(const QString& message, const QString& convUid
     try {
         lrcInstance_->getCurrentConversationModel()->sendMessage(convUid, message, replyToId_);
     } catch (...) {
-        qDebug() << "Exception during sendMessage:" << message;
+        qDebug() << "Exception during sendMessage";
     }
 }
 

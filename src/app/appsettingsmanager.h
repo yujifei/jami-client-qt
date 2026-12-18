@@ -48,13 +48,13 @@ extern const QString defaultDownloadPath;
     X(EnableReadReceipt, true) \
     X(AcceptTransferBelow, 20) \
     X(AutoAcceptFiles, true) \
-    X(DisplayHyperlinkPreviews, true) \
+    X(DisplayHyperlinkPreviews, false) \
     X(AppTheme, "System") \
     X(BaseZoom, 1.0) \
     X(ParticipantsSide, false) \
     X(HideSelf, true) \
     X(HideSpectators, false) \
-    X(AutoUpdate, true) \
+    X(AutoUpdate, false) \
     X(PluginAutoUpdate, false) \
     X(ShowChatviewHorizontally, true) \
     X(NeverShowMeAgain, false) \

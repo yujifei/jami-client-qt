@@ -100,6 +100,7 @@ main(int argc, char* argv[])
 #endif
 
     MainApplication app(argc, argv);
+    app.setApplicationDisplayName(QStringLiteral("\u84dd\u6865"));
 
     app.setDesktopFileName(QStringLiteral("net.jami.Jami"));
 #if defined(Q_OS_MACOS)

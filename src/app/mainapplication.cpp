@@ -573,7 +573,7 @@ MainApplication::initSystray()
     QAction* quitAction = new QAction(quitString, this);
     connect(quitAction, &QAction::triggered, this, &MainApplication::closeRequested);
 
-    QAction* restoreAction = new QAction(tr("&Show Jami"), this);
+    QAction* restoreAction = new QAction(tr("&Show Jami").replace(QStringLiteral("Jami"), QStringLiteral("\u84dd\u6865")), this);
     connect(restoreAction, &QAction::triggered, this, &MainApplication::restoreApp);
 
     connect(systemTray_, &QSystemTrayIcon::activated, this, [this](QSystemTrayIcon::ActivationReason reason) {

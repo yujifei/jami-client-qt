@@ -84,10 +84,10 @@ JSONFromString(const QString& str)
         if (doc.isObject()) {
             json = doc.object();
         } else {
-            qDebug() << "Document is not a JSON object: " << str;
+            qDebug() << "Document is not a JSON object";
         }
     } else {
-        qDebug() << "Invalid JSON: " << str;
+        qDebug() << "Invalid JSON";
     }
     return json;
 }
