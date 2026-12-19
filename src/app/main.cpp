@@ -15,6 +15,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#if defined(_WIN32) && !defined(BUILD_TESTING)
+#include <asio.hpp>
+#include <opendht/http.h>
+#if __has_include("jamidht/lanqiao_directory.h")
+#include "jamidht/lanqiao_directory.h"
+#endif
+#include <cstdio>
+#include <cstdlib>
+#endif
+
 #include "mainapplication.h"
 #include "instancemanager.h"
 #include "version_info.h"
@@ -36,10 +46,68 @@
 #include <clocale>
 
 #ifndef BUILD_TESTING
+#ifdef Q_OS_WIN
+// OpenDHT reads CA_ROOT_FILE with getenv() when constructing a TLS context.
+static void
+configureWindowsTrust()
+{
+    if (qEnvironmentVariableIsSet("CA_ROOT_FILE") || qEnvironmentVariableIsSet("CA_ROOT_PATH"))
+        return;
+
+    const auto path = QCoreApplication::applicationDirPath() + QStringLiteral("/share/jami/cacert.pem");
+    QFile file(path);
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    if (!file.open(QIODevice::ReadOnly) || !hash.addData(&file)
+        || hash.result().toHex() != "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12") {
+        qWarning("CA bundle absent or corrupt. Using the Windows trust store.");
+        return;
+    }
+    if (_putenv_s("CA_ROOT_FILE", QDir::toNativeSeparators(path).toUtf8().constData()) != 0)
+        qWarning("Could not configure CA bundle. Using the Windows trust store.");
+}
+
+// Explicit diagnostic only. Never load account data or start the local API.
+static int
+checkNameService()
+{
+    asio::io_context io;
+    int status = -1;
+#ifdef LANQIAO_DIRECTORY_URL
+    constexpr auto endpoint = LANQIAO_DIRECTORY_URL "/name/lanqiao-connectivity-test";
+#else
+    constexpr auto endpoint = "https://ns.jami.net/name/lanqiao-connectivity-test";
+#endif
+    auto request = std::make_shared<dht::http::Request>(io, endpoint);
+#ifdef LANQIAO_DIRECTORY_URL
+    request->set_header_field(restinio::http_field_t::authorization,
+                              "Bearer " LANQIAO_DIRECTORY_TOKEN);
+#endif
+    request->set_method(restinio::http_method_get());
+    request->set_header_field(restinio::http_field_t::user_agent, "Jami (Windows/x86_64)");
+    request->add_on_done_callback([&](const dht::http::Response& response) {
+        status = response.status_code;
+        io.stop();
+    });
+    request->send();
+    io.run_for(std::chrono::seconds(12));
+    std::fprintf(stderr, "Name service HTTP status: %d\n", status);
+    if (status == -1)
+        return 2;
+    return status == 200 || status == 404 ? 0 : 1;
+}
+#endif
+
 int
 main(int argc, char* argv[])
 {
     setlocale(LC_ALL, "en_US.utf8");
+#ifdef Q_OS_WIN
+    if (argc == 2 && QByteArray(argv[1]) == "--check-name-service") {
+        QCoreApplication probe(argc, argv);
+        configureWindowsTrust();
+        return checkNameService();
+    }
+#endif
     // DEBUG Uncomment this to visualize overdraw in the renderer
     // qputenv("QSG_VISUALIZE", "overdraw");
 
@@ -100,6 +168,9 @@ main(int argc, char* argv[])
 #endif
 
     MainApplication app(argc, argv);
+#ifdef Q_OS_WIN
+    configureWindowsTrust();
+#endif
     app.setApplicationDisplayName(QStringLiteral("\u84dd\u6865"));
 
     app.setDesktopFileName(QStringLiteral("net.jami.Jami"));

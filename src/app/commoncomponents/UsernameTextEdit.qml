@@ -37,13 +37,15 @@ NewMaterialTextField {
         INVALID,
         TAKEN,
         FREE,
-        SEARCHING
+        SEARCHING,
+        NETWORK_ERROR
     }
 
     leadingIconSource: {
         switch (nameRegistrationState) {
         case UsernameTextEdit.NameRegistrationState.FREE:
             return JamiResources.circled_green_check_24dp_svg;
+        case UsernameTextEdit.NameRegistrationState.NETWORK_ERROR:
         case UsernameTextEdit.NameRegistrationState.INVALID:
         case UsernameTextEdit.NameRegistrationState.TAKEN:
             return JamiResources.circled_red_cross_24dp_svg;
@@ -60,6 +62,7 @@ NewMaterialTextField {
         switch (nameRegistrationState) {
         case UsernameTextEdit.NameRegistrationState.FREE:
             return "#009980";
+        case UsernameTextEdit.NameRegistrationState.NETWORK_ERROR:
         case UsernameTextEdit.NameRegistrationState.INVALID:
         case UsernameTextEdit.NameRegistrationState.TAKEN:
             return "#CC0022";
@@ -97,6 +100,8 @@ NewMaterialTextField {
             return "";
         case UsernameTextEdit.NameRegistrationState.FREE:
             return "";
+        case UsernameTextEdit.NameRegistrationState.NETWORK_ERROR:
+            return JamiStrings.networkError;
         case UsernameTextEdit.NameRegistrationState.INVALID:
             return root.isRendezVous ? JamiStrings.invalidName :
                                        JamiStrings.invalidUsername;
@@ -109,6 +114,7 @@ NewMaterialTextField {
 
     borderColor: {
         switch (root.nameRegistrationState) {
+        case UsernameTextEdit.NameRegistrationState.NETWORK_ERROR:
         case UsernameTextEdit.NameRegistrationState.INVALID:
         case UsernameTextEdit.NameRegistrationState.TAKEN:
             return "#CC0022"
@@ -177,8 +183,9 @@ NewMaterialTextField {
                     nameRegistrationState = UsernameTextEdit.NameRegistrationState.FREE;
                     break;
                 case NameDirectory.LookupStatus.ERROR:
+                    nameRegistrationState = UsernameTextEdit.NameRegistrationState.NETWORK_ERROR;
+                    break;
                 case NameDirectory.LookupStatus.INVALID_NAME:
-                case NameDirectory.LookupStatus.INVALID:
                     nameRegistrationState = UsernameTextEdit.NameRegistrationState.INVALID;
                     break;
                 case NameDirectory.LookupStatus.SUCCESS:
@@ -198,7 +205,8 @@ NewMaterialTextField {
         onTriggered: {
             if (modifiedTextFieldContent.length !== 0) {
                 nameRegistrationState = UsernameTextEdit.NameRegistrationState.SEARCHING;
-                NameDirectory.lookupName(root.accountId, modifiedTextFieldContent);
+                if (!NameDirectory.lookupName(root.accountId, modifiedTextFieldContent))
+                    nameRegistrationState = UsernameTextEdit.NameRegistrationState.NETWORK_ERROR;
             } else {
                 nameRegistrationState = UsernameTextEdit.NameRegistrationState.BLANK;
             }
