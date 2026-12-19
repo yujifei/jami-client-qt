@@ -15,6 +15,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#if __has_include("jamidht/lanqiao_directory.h")
+#include "jamidht/lanqiao_directory.h"
+#endif
 #include "pluginadapter.h"
 
 #include "pluginversionmanager.h"
@@ -79,6 +82,10 @@ PluginAdapter::PluginAdapter(LRCInstance* instance, AppSettingsManager* settings
 void
 PluginAdapter::getPluginsFromStore()
 {
+#ifdef LANQIAO_NETWORK_ID
+    Q_EMIT storeNotAvailableForPlatform();
+    return;
+#else
     const auto& errorHandler = connect(pluginVersionManager_,
                                        &PluginVersionManager::errorOccurred,
                                        this,
@@ -112,11 +119,15 @@ PluginAdapter::getPluginsFromStore()
                                               pluginStoreListModel_->setPlugins(plugins);
                                               disconnect(errorHandler);
                                           });
+#endif
 }
 
 void
 PluginAdapter::getPluginDetails(const QString& pluginId)
 {
+#ifdef LANQIAO_NETWORK_ID
+    return;
+#else
     QMap<QString, QByteArray> header;
     const auto& language = settingsManager_->getLanguage();
     header["Accept-Language"] = QByteArray(language.toStdString().c_str(), language.size());
@@ -133,6 +144,7 @@ PluginAdapter::getPluginDetails(const QString& pluginId)
                                               }
                                               pluginStoreListModel_->addPlugin(plugin);
                                           });
+#endif
 }
 
 void
@@ -204,7 +216,11 @@ PluginAdapter::checkVersionStatus(const QString& pluginId)
 QString
 PluginAdapter::baseUrl() const
 {
+#ifdef LANQIAO_NETWORK_ID
+    return {};
+#else
     return settingsManager_->getValue(Settings::Key::PluginStoreEndpoint).toString();
+#endif
 }
 
 QString

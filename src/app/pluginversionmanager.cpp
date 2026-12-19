@@ -15,6 +15,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#if __has_include("jamidht/lanqiao_directory.h")
+#include "jamidht/lanqiao_directory.h"
+#endif
 #include "pluginversionmanager.h"
 #include "networkmanager.h"
 #include "appsettingsmanager.h"
@@ -94,6 +97,9 @@ public:
 
     void checkVersionStatusFromPath(const QString& pluginPath)
     {
+#ifdef LANQIAO_NETWORK_ID
+        return;
+#else
         if (!lrcInstance_) {
             return;
         }
@@ -117,10 +123,14 @@ public:
                                        parent_.versionStatusChanged(plugin.id, PluginStatus::Role::UPDATABLE);
                                    }
                                });
+#endif
     }
 
     void installRemotePlugin(const QString& pluginId)
     {
+#ifdef LANQIAO_NETWORK_ID
+        return;
+#else
         parent_.downloadFile(
             QUrl(settingsManager_->getValue(Settings::Key::PluginStoreEndpoint).toString() + "/download/"
                  + lrcInstance_->pluginModel().getPlatformInfo()["os"] + "/" + pluginId),
@@ -145,6 +155,7 @@ public:
             },
             QDir::tempPath());
         Q_EMIT parent_.versionStatusChanged(pluginId, PluginStatus::Role::DOWNLOADING);
+#endif
     }
 
     void setAutoUpdateCheck(bool state)

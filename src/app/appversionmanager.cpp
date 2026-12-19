@@ -15,6 +15,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#if __has_include("jamidht/lanqiao_directory.h")
+#include "jamidht/lanqiao_directory.h"
+#endif
 #include "appversionmanager.h"
 
 #include "lrcinstance.h"
@@ -31,7 +34,11 @@ static constexpr bool isBeta = false;
 #endif
 
 static constexpr int updatePeriod = 1000 * 60 * 60 * 24; // one day in millis
+#ifdef LANQIAO_NETWORK_ID
+static constexpr char downloadUrl[] = "";
+#else
 static constexpr char downloadUrl[] = "https://dl.jami.net/windows";
+#endif
 static constexpr char versionSubUrl[] = "/version";
 static constexpr char betaVersionSubUrl[] = "/beta/version";
 static constexpr char msiSubUrl[] = "/jami.release.x64.msi";
@@ -165,13 +172,21 @@ AppVersionManager::~AppVersionManager()
 void
 AppVersionManager::checkForUpdates(bool quiet)
 {
+#ifdef LANQIAO_NETWORK_ID
+    return;
+#else
     pimpl_->checkForUpdates(quiet);
+#endif
 }
 
 void
 AppVersionManager::applyUpdates(bool beta)
 {
+#ifdef LANQIAO_NETWORK_ID
+    return;
+#else
     pimpl_->applyUpdates(beta);
+#endif
 }
 
 void
@@ -183,7 +198,11 @@ AppVersionManager::cancelUpdate()
 void
 AppVersionManager::setAutoUpdateCheck(bool state)
 {
+#ifdef LANQIAO_NETWORK_ID
+    return;
+#else
     pimpl_->setAutoUpdateCheck(state);
+#endif
 }
 
 bool
@@ -195,10 +214,14 @@ AppVersionManager::isCurrentVersionBeta()
 bool
 AppVersionManager::isUpdaterEnabled()
 {
+#ifdef LANQIAO_NETWORK_ID
+    return false;
+#else
 #ifdef Q_OS_WIN
     return true;
 #endif
     return false;
+#endif
 }
 
 bool

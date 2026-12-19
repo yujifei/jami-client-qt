@@ -33,6 +33,8 @@
 #endif
 
 #include <QApplication>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QCryptographicHash>
 #include <QtQuick>
 #if WITH_WEBENGINE
@@ -86,6 +88,18 @@ checkNameService()
     request->set_header_field(restinio::http_field_t::user_agent, "Jami (Windows/x86_64)");
     request->add_on_done_callback([&](const dht::http::Response& response) {
         status = response.status_code;
+#ifdef LANQIAO_DIRECTORY_URL
+        const auto doc = QJsonDocument::fromJson(QByteArray::fromStdString(response.body)).object();
+        const bool miss = status == 404 && doc.value("error").toString() == "Not found";
+        const bool hit = status == 200 && doc.value("name").toString() == "lanqiao-connectivity-test"
+                         && doc.value("addr").toString().size() == 40
+                         && !doc.value("signature").toString().isEmpty()
+                         && !doc.value("publickey").toString().isEmpty();
+        if (!miss && !hit) {
+            std::fprintf(stderr, "Invalid name service response (HTTP %d)\n", status);
+            status = 0;
+        }
+#endif
         io.stop();
     });
     request->send();

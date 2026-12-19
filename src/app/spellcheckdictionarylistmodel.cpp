@@ -15,6 +15,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#if __has_include("jamidht/lanqiao_directory.h")
+#include "jamidht/lanqiao_directory.h"
+#endif
 #include "spellcheckdictionarylistmodel.h"
 
 #include "global.h"
@@ -211,6 +214,9 @@ SpellCheckDictionaryListModel::populateDictionaries()
 Q_INVOKABLE void
 SpellCheckDictionaryListModel::installDictionary(const QString& locale)
 {
+#ifdef LANQIAO_NETWORK_ID
+    return;
+#else
     // Check if dictionary is already installed
     const auto index = getDictionaryIndex(locale);
     if (!index.isValid()) {
@@ -233,6 +239,7 @@ SpellCheckDictionaryListModel::installDictionary(const QString& locale)
 
     // Start the download process
     downloadDictionaryFiles(locale);
+#endif
 }
 
 Q_INVOKABLE void
