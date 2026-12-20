@@ -30,6 +30,7 @@ Rectangle {
                                   * JamiTheme.preferredMarginSize
 
     property string fileImportBtnText: JamiStrings.archive
+    readonly property bool loginMode: JamiQmlUtils.passwordLogin
     property string filePath: ""
     property string errorText: ""
     property bool spinnerTriggered: false
@@ -37,13 +38,17 @@ Rectangle {
     signal showThisPage
 
     function clearAllTextFields() {
+        loginName.clear();
+        loginKey.clear();
+        spinnerTriggered = false;
         filePath = "";
         errorText = "";
         fileImportBtnText = JamiStrings.selectArchiveFile;
     }
 
     function errorOccurred(errorMessage) {
-        errorText = errorMessage;
+        spinnerTriggered = false;
+        errorText = loginMode ? "登录失败，请检查用户名、密码、网络，以及原设备是否已启用密码登录。" : errorMessage;
     }
 
     Connections {
@@ -73,7 +78,7 @@ Rectangle {
 
         Text {
 
-            text: JamiStrings.importFromArchiveBackup
+            text: root.loginMode ? "用户名和密码登录" : JamiStrings.importFromArchiveBackup
             Layout.alignment: Qt.AlignCenter
             Layout.topMargin: JamiTheme.preferredMarginSize
             Layout.preferredWidth: Math.min(360, root.width - JamiTheme.preferredMarginSize * 2)
@@ -87,7 +92,7 @@ Rectangle {
 
         Text {
 
-            text: JamiStrings.importFromArchiveBackupDescription
+            text: root.loginMode ? "请先在原设备的管理账户中设置登录密码。登录后，此密码也用于保护新设备的本地账户备份。" : JamiStrings.importFromArchiveBackupDescription
             Layout.alignment: Qt.AlignCenter
             Layout.topMargin: JamiTheme.wizardViewDescriptionMarginSize
             Layout.preferredWidth: Math.min(400, root.width - JamiTheme.preferredMarginSize * 2)
@@ -102,6 +107,7 @@ Rectangle {
 
         NewMaterialButton {
             id: fileImportBtn
+            visible: !root.loginMode
 
             objectName: "fileImportBtn"
 
@@ -145,6 +151,7 @@ Rectangle {
         }
 
         Text {
+            visible: !root.loginMode
             text: JamiStrings.passwordArchive
             Layout.alignment: Qt.AlignCenter
             Layout.topMargin: JamiTheme.wizardViewBlocMarginSize
@@ -160,6 +167,7 @@ Rectangle {
 
         PasswordTextEdit {
             id: passwordFromBackupEdit
+            visible: !root.loginMode
 
             objectName: "passwordFromBackupEdit"
 
@@ -168,6 +176,35 @@ Rectangle {
             Layout.maximumWidth: Math.min(440, root.width - JamiTheme.preferredMarginSize * 2)
 
             placeholderText: JamiStrings.enterPassword
+        }
+
+        TextField {
+            id: loginName
+            visible: root.loginMode
+            Layout.alignment: Qt.AlignCenter
+            Layout.preferredWidth: Math.min(380, root.width - 32)
+            maximumLength: 32
+            placeholderText: "用户名"
+            onAccepted: loginKey.forceActiveFocus()
+        }
+        TextField {
+            id: loginKey
+            visible: root.loginMode
+            Layout.alignment: Qt.AlignCenter
+            Layout.preferredWidth: Math.min(380, root.width - 32)
+            echoMode: TextInput.Password
+            maximumLength: 128
+            placeholderText: "登录密码"
+            onAccepted: if (connectBtn.enabled) connectBtn.clicked()
+        }
+        TextField {
+            id: backupInvite
+            visible: !root.loginMode
+            Layout.alignment: Qt.AlignCenter
+            Layout.preferredWidth: Math.min(440, root.width - 32)
+            placeholderText: "未加入的旧账号请填邀请码，已有成员留空"
+            maximumLength: 60
+            echoMode: TextInput.Password
         }
 
         NewMaterialButton {
@@ -182,14 +219,25 @@ Rectangle {
             implicitHeight: JamiTheme.newMaterialButtonSetupHeight
 
             filledButton: true
-            text: JamiStrings.importButton
-            enabled: !(filePath.length === 0) && errorText.length === 0
+            text: root.loginMode ? "登录" : JamiStrings.importButton
+            enabled: !root.spinnerTriggered && (root.loginMode ?
+                     /^[a-z0-9-]{3,32}$/.test(loginName.text.trim().toLowerCase()) && loginKey.text.length >= 12 :
+                     filePath.length > 0 && errorText.length === 0)
 
             onClicked: {
+                if (root.loginMode) {
+                    root.spinnerTriggered = true;
+                    root.errorText = "";
+                    AccountAdapter.createJamiAccount({"archivePath": "lq-login:" + loginName.text.trim().toLowerCase(),
+                                                       "password": loginKey.text});
+                    loginKey.clear();
+                    return;
+                }
                 if (connectBtn.focus)
                     fileImportBtn.forceActiveFocus();
                 root.spinnerTriggered = true;
                 WizardViewStepModel.accountCreationInfo = JamiQmlUtils.setUpAccountCreationInputPara({
+                        "inviteCode": backupInvite.text.toLowerCase().replace(/[-\s]/g, ""),
                         "archivePath": UtilsAdapter.getAbsPath(filePath),
                         "password": passwordFromBackupEdit.modifiedTextFieldContent
                     });
@@ -251,7 +299,7 @@ Rectangle {
         anchors.top: parent.top
         anchors.margins: 20
 
-        visible: !connectBtn.spinnerTriggered
+        visible: !root.spinnerTriggered
 
         iconSize: JamiTheme.iconButtonMedium
         iconSource: JamiResources.bidirectional_arrow_back_24dp_svg

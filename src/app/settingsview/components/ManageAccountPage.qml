@@ -27,6 +27,29 @@ import "../../commoncomponents"
 SettingsPageBase {
     id: root
 
+    property bool savingLogin: false
+    function resetLogin() {
+        currentKey.clear();
+        newKey.clear();
+        repeatKey.clear();
+        loginResult.text = "";
+        savingLogin = false;
+        setupPanel.visible = false;
+    }
+    Connections {
+        target: LRCInstance
+        function onCurrentAccountIdChanged() { root.resetLogin(); }
+    }
+    Connections {
+        target: AccountAdapter
+        function onPasswordLoginSaved(accountId, status) {
+            if (accountId !== LRCInstance.currentAccountId)
+                return;
+            root.savingLogin = false;
+            loginResult.text = status === 0 ? "密码登录已启用。可在另一台设备上使用用户名和登录密码。" :
+                               status === 1 ? "无法解锁本机账户，请检查当前账户密码。" : "保存失败，请确认用户名已注册并检查网络后重试。";
+        }
+    }
     property bool isSIP: CurrentAccount.type === Profile.Type.SIP
     property int itemWidth: 250
     signal navigateToMainView
@@ -199,6 +222,85 @@ SettingsPageBase {
                 lineHeight: JamiTheme.wizardViewTextLineHeight
             }
 
+            NewMaterialButton {
+                text: "设置登录密码"
+                objectName: "setupPasswordLoginButton"
+                Layout.alignment: Qt.AlignLeft
+                implicitHeight: JamiTheme.newMaterialButtonSettingsHeight
+                filledButton: true
+                enabled: !root.savingLogin
+                onClicked: {
+                    if (setupPanel.visible) root.resetLogin();
+                    else setupPanel.visible = true;
+                }
+            }
+            ColumnLayout {
+                id: setupPanel
+                visible: false
+                Layout.fillWidth: true
+                Layout.maximumWidth: 480
+                spacing: 10
+                Text {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    color: JamiTheme.textColor
+                    textFormat: Text.PlainText
+                    text: CurrentAccount.registeredName ?
+                          "用户名  " + CurrentAccount.registeredName + "\n登录密码用于在其他设备上恢复账户。保存后会将本机加密的身份密钥备份到私有服务器，替换旧的登录密码。原设备的本地密码不变。" :
+                          "请先注册用户名并确认账户已连接。"
+                }
+                TextField {
+                    id: currentKey
+                    Layout.fillWidth: true
+                    visible: CurrentAccount.hasArchivePassword
+                    placeholderText: "当前本机账户密码"
+                    echoMode: TextInput.Password
+                }
+                TextField {
+                    id: newKey
+                    Layout.fillWidth: true
+                    placeholderText: "新登录密码，12–128 位英文、数字或符号，不含空格"
+                    maximumLength: 128
+                    echoMode: TextInput.Password
+                }
+                TextField {
+                    id: repeatKey
+                    Layout.fillWidth: true
+                    placeholderText: "再次输入登录密码"
+                    maximumLength: 128
+                    echoMode: TextInput.Password
+                }
+                NewMaterialButton {
+                    text: root.savingLogin ? "正在保存…" : "加密并保存"
+                    filledButton: true
+                    implicitHeight: JamiTheme.newMaterialButtonSettingsHeight
+                    enabled: CurrentAccount.registeredName.length > 0 && !root.savingLogin
+                    onClicked: {
+                        if (!/^[!-~]{12,128}$/.test(newKey.text)) {
+                            loginResult.text = "请输入 12–128 位可见英文字符、数字或符号，不含空格。";
+                            return;
+                        }
+                        if (newKey.text !== repeatKey.text) {
+                            loginResult.text = "两次输入的登录密码不一致。";
+                            return;
+                        }
+                        root.savingLogin = true;
+                        loginResult.text = "";
+                        AccountAdapter.setupPasswordLogin(LRCInstance.currentAccountId, CurrentAccount.registeredName,
+                                                          currentKey.visible ? currentKey.text : "", newKey.text);
+                        currentKey.clear();
+                        newKey.clear();
+                        repeatKey.clear();
+                    }
+                }
+                Text {
+                    id: loginResult
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    color: JamiTheme.textColor
+                    visible: text.length > 0
+                }
+            }
             NewMaterialButton {
                 id: linkDeviceBtn
 

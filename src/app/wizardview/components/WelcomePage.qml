@@ -229,6 +229,21 @@ Rectangle {
         }
 
         NewMaterialButton {
+            id: passwordLoginButton
+            objectName: "passwordLoginButton"
+            Layout.alignment: Qt.AlignCenter
+            implicitWidth: root.buttonSize
+            implicitHeight: JamiTheme.newMaterialButtonSetupHeight
+            filledButton: true
+            text: "用户名和密码登录"
+            visible: root.showAlreadyHave
+            onClicked: {
+                JamiQmlUtils.passwordLogin = true;
+                WizardViewStepModel.startAccountCreationFlow(WizardViewStepModel.AccountCreationOption.ImportFromBackup);
+            }
+        }
+
+        NewMaterialButton {
             id: fromBackupButton
 
             objectName: "fromBackupButton"
@@ -244,8 +259,10 @@ Rectangle {
 
             visible: false
 
-            onClicked: WizardViewStepModel.startAccountCreationFlow(
-                           WizardViewStepModel.AccountCreationOption.ImportFromBackup)
+            onClicked: {
+                JamiQmlUtils.passwordLogin = false;
+                WizardViewStepModel.startAccountCreationFlow(WizardViewStepModel.AccountCreationOption.ImportFromBackup);
+            }
         }
 
         NewMaterialButton {

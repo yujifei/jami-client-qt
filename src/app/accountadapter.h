@@ -42,6 +42,7 @@ public:
 
 Q_SIGNALS:
     void modelChanged();
+    void passwordLoginSaved(const QString& accountId, int status);
 
 public:
     static AccountAdapter* create(QQmlEngine*, QJSEngine*);
@@ -65,6 +66,10 @@ public:
     Q_INVOKABLE void deleteCurrentAccount();
 
     // Conf property
+    Q_INVOKABLE void setupPasswordLogin(const QString& accountId,
+                                        const QString& name,
+                                        const QString& localPassword,
+                                        const QString& loginPassword);
     Q_INVOKABLE bool exportToFile(const QString& accountId, const QString& path, const QString& password = {}) const;
     Q_INVOKABLE void setArchivePasswordAsync(const QString& accountID, const QString& password);
 

@@ -27,6 +27,8 @@
 #include "api/account.h"
 
 #include <QThreadPool>
+#include <QPointer>
+#include <configurationmanager_interface.h>
 
 AccountAdapter::AccountAdapter(AppSettingsManager* settingsManager,
                                ApiTokenManager* apiTokenManager,
@@ -169,7 +171,7 @@ AccountAdapter::createJamiAccount(const QVariantMap& settings)
 
     QThreadPool::globalInstance()->start([this, settings] {
         lrcInstance_->accountModel().createNewAccount(lrc::api::profile::Type::JAMI,
-                                                      {},
+                                                      {{"LanQiao.Invite", settings["inviteCode"].toString()}},
                                                       settings["alias"].toString(),
                                                       settings["archivePath"].toString(),
                                                       settings["password"].toString(),
@@ -342,6 +344,28 @@ QStringList
 AccountAdapter::getDefaultModerators(const QString& accountId)
 {
     return lrcInstance_->accountModel().getDefaultModerators(accountId);
+}
+
+void
+AccountAdapter::setupPasswordLogin(const QString& accountId,
+                                   const QString& name,
+                                   const QString& localPassword,
+                                   const QString& loginPassword)
+{
+    QThreadPool::globalInstance()->start(
+        [guard = QPointer<AccountAdapter>(this), accountId, name, localPassword, loginPassword] {
+            auto result = libjami::savePasswordLogin(accountId.toStdString(),
+                                                     name.toLower().toStdString(),
+                                                     localPassword.toStdString(),
+                                                     loginPassword.toStdString());
+            QMetaObject::invokeMethod(
+                qApp,
+                [guard, accountId, result] {
+                    if (guard)
+                        Q_EMIT guard->passwordLoginSaved(accountId, result);
+                },
+                Qt::QueuedConnection);
+        });
 }
 
 bool

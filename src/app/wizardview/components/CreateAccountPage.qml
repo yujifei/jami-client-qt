@@ -35,6 +35,7 @@ Rectangle {
     property bool helpOpened: false
     property int preferredHeight: createAccountStack.implicitHeight
     property string chosenDisplayName: ""
+    property bool joining: false
 
     signal showThisPage
 
@@ -46,7 +47,8 @@ Rectangle {
     }
 
     function clearAllTextFields() {
-        joinJamiButton.enabled = true;
+        root.joining = false;
+        invite.clear();
         encryptButton.enabled = true;
         usernameEdit.modifiedTextFieldContent = "";
     }
@@ -122,8 +124,7 @@ Rectangle {
                 }
 
                 Label {
-                    text: root.isRendezVous ? JamiStrings.chooseUsernameForRV :
-                                              JamiStrings.chooseUsernameForAccount
+                    text: "填写用户名和管理员提供的一次性邀请码。已有账号请返回并关联设备。"
                     Layout.alignment: Qt.AlignCenter
                     Layout.topMargin: JamiTheme.wizardViewDescriptionMarginSize
                     Layout.preferredWidth: Math.min(360, root.width - JamiTheme.preferredMarginSize
@@ -154,10 +155,32 @@ Rectangle {
                     textFieldContent: ""
 
                     KeyNavigation.up: backButton
-                    KeyNavigation.down: joinJamiButton
+                    KeyNavigation.down: invite
 
                     Accessible.role: Accessible.EditableText
                     Accessible.name: JamiStrings.chooseAUsername
+                }
+
+                TextField {
+                    id: invite
+                    objectName: "lanqiaoInvite"
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.preferredWidth: Math.min(440, root.width - JamiTheme.preferredMarginSize * 2)
+                    Layout.preferredHeight: 42
+                    Layout.topMargin: 10
+                    placeholderText: "一次性邀请码（可直接粘贴）"
+                    Accessible.name: "一次性邀请码"
+                    maximumLength: 60
+                    echoMode: TextInput.Password
+                    selectByMouse: true
+                    property string code: text.toLowerCase().replace(/[-\s]/g, "")
+                    KeyNavigation.down: joinJamiButton
+                }
+                Label {
+                    visible: invite.text.length > 0 && !/^[a-f0-9]{32}$/.test(invite.code)
+                    text: "邀请码应包含 32 位字母和数字，请完整粘贴。"
+                    color: "#CC0022"
+                    Layout.alignment: Qt.AlignHCenter
                 }
 
                 NewMaterialButton {
@@ -176,24 +199,22 @@ Rectangle {
                     toolTipText: usernameEdit.supportingText
 
                     font.capitalization: Font.AllUppercase
-                    text: !enabled ? JamiStrings.creatingAccount : root.isRendezVous
-                                     ? JamiStrings.chooseName : JamiStrings.joinJami
-                    enabled: usernameEdit.nameRegistrationState
-                             === UsernameTextEdit.NameRegistrationState.FREE
-                             || usernameEdit.nameRegistrationState
-                             === UsernameTextEdit.NameRegistrationState.BLANK
+                    text: root.joining ? JamiStrings.creatingAccount : "凭邀请码加入蓝桥"
+                    enabled: !root.joining && /^[a-f0-9]{32}$/.test(invite.code)
+                             && usernameEdit.nameRegistrationState === UsernameTextEdit.NameRegistrationState.FREE
 
 
                     onClicked: {
                         WizardViewStepModel.accountCreationInfo = JamiQmlUtils.setUpAccountCreationInputPara({
-                                                                                                                 "registeredName": usernameEdit.modifiedTextFieldContent,
+                                                                                                                 "inviteCode": invite.code,
+                                                         "registeredName": usernameEdit.modifiedTextFieldContent,
                                                                                                                  "alias": root.chosenDisplayName,
                                                                                                                  "password": advancedButtons.chosenPassword,
                                                                                                                  "avatar": UtilsAdapter.tempCreationImage(),
                                                                                                                  "isRendezVous": root.isRendezVous
                                                                                                              });
                         if (usernameEdit.nameRegistrationState === UsernameTextEdit.NameRegistrationState.FREE) {
-                            enabled = false;
+                            root.joining = true;
                             encryptButton.enabled = false;
                             WizardViewStepModel.nextStep();
                         }
