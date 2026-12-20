@@ -86,30 +86,6 @@ Item {
         return Math.min(Math.max(val, min), max);
     }
 
-    property bool isDonationBannerVisible: getIsDonationBannerVisible()
-    Connections {
-        target: UtilsAdapter
-        function onDonationCampaignSettingsChanged() {
-            // Changing any of the donation campaign settings will trigger a recompute
-            // of the banner visibility.
-            updateIsDonationBannerVisible();
-        }
-    }
-
-    function updateIsDonationBannerVisible() {
-        isDonationBannerVisible = getIsDonationBannerVisible();
-    }
-
-    function getIsDonationBannerVisible() {
-        // The banner is visible if the current date is after the date set in the settings and before the end date
-        // And if the donation toggle is checked
-        const isVisible = UtilsAdapter.getAppValue(Settings.Key.IsDonationVisible);
-        const endDate = Date.parse(UtilsAdapter.getAppValue(Settings.Key.Donation2025EndDate));
-        const startDate = Date.parse(UtilsAdapter.getAppValue(Settings.Key.Donation2025StartDate));
-        const now = new Date();
-        return isVisible && now < endDate && now >= startDate;
-    }
-
     // Track if a fileDialog is opened. Is int to account for eventual future features including multiple FileDialog
     property int openFileDialogCount: 0
 

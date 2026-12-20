@@ -39,8 +39,6 @@ FocusScope {
     Accessible.role: Accessible.Paragraph
     Accessible.name: {
         switch (type) {
-            case "donation":
-                return JamiStrings.donation
             case "backup":
                 return JamiStrings.backupAccountBtn
             case "customize":
@@ -53,8 +51,6 @@ FocusScope {
     }
     Accessible.description: {
         switch (type) {
-            case "donation":
-                return JamiStrings.donationTipBoxText
             case "backup":
                 return JamiStrings.whyBackupAccount
             case "customize":
@@ -99,21 +95,6 @@ FocusScope {
             anchors.top: parent.top
             width: parent.width
             anchors.topMargin: 10
-
-            Loader {
-                id: loader_donationTip
-                active: type === "donation"
-                focus: true
-                sourceComponent: DonationTipBox {
-                    Accessible.name: JamiStrings.donation
-                    Accessible.description: JamiStrings.donationTipBoxText
-                    Accessible.role: Accessible.Link
-                    maxHeight: root.maximumHeight
-                    textColor: root.textColor
-                    iconColor: root.iconColor
-                }
-                width: parent.width
-            }
 
             Loader {
                 id: loader_backupTip
@@ -166,7 +147,6 @@ FocusScope {
 
     TapHandler {
         target: rect
-        enabled: type !== "donation"
         onTapped: {
             return opened ? focus = false : root.forceActiveFocus();
         }

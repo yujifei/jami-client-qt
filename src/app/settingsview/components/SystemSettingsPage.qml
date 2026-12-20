@@ -78,21 +78,6 @@ SettingsPageBase {
                 onSwitchToggled: UtilsAdapter.setAppValue(Settings.Key.EnableNotifications, checked)
             }
 
-            ToggleSwitch {
-                id: enableDonation
-                Layout.fillWidth: true
-                visible: (new Date() >= new Date(Date.parse("2023-11-01")) && !APPSTORE)
-
-                checked: UtilsAdapter.getAppValue(Settings.Key.IsDonationVisible)
-                labelText: JamiStrings.enableDonation
-                tooltipText: JamiStrings.enableDonation
-                onSwitchToggled: {
-                    UtilsAdapter.setAppValue(Settings.Key.IsDonationVisible, checked);
-                    if (checked) {
-                        UtilsAdapter.setToDefault(Settings.Key.Donation2025StartDate);
-                    }
-                }
-            }
         }
 
         ColumnLayout {
@@ -315,10 +300,7 @@ SettingsPageBase {
                 UtilsAdapter.setToDefault(Settings.Key.EnableApi);
                 UtilsAdapter.setToDefault(Settings.Key.ApiPort);
                 UtilsAdapter.setToDefault(Settings.Key.LANG);
-                UtilsAdapter.setToDefault(Settings.Key.IsDonationVisible);
-                UtilsAdapter.setToDefault(Settings.Key.Donation2025StartDate);
                 ApiServer.stop();
-                enableDonation.checked = Qt.binding(() => UtilsAdapter.getAppValue(Settings.Key.IsDonationVisible));
             }
         }
     }
