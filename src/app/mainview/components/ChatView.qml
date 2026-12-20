@@ -137,6 +137,9 @@ Item {
             }
         }
         if (convContext.isCoreDialog) {
+            // Self chat has no second participant to look up.
+            if (peers.length === 0)
+                return myRole === Member.Role.LEFT || myRole === Member.Role.BANNED;
             // Check if a conversation with oneself has been removed
             const peerRole = UtilsAdapter.getParticipantRole(CurrentAccount.id, convContext.id, peers[0]);
             return peerRole === Member.Role.LEFT;

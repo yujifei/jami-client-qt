@@ -18,13 +18,61 @@
 #include "conversationlistproxymodel.h"
 
 #include "uri.h"
+#include <api/account.h>
+
+namespace {
+bool
+personalRow(const QModelIndex& index)
+{
+    const auto* model = qobject_cast<const ConversationModel*>(index.model());
+    if (!model || model->owner.profileInfo.type != profile::Type::JAMI || model->owner.profileInfo.uri.isEmpty()
+        || index.data(ConversationList::Role::IsRequest).toBool()
+        || !index.data(ConversationList::Role::IsCoreDialog).toBool())
+        return false;
+    return index.data(ConversationList::Role::Uris).toStringList() == QStringList {model->owner.profileInfo.uri};
+}
+} // namespace
 
 ConversationListProxyModel::ConversationListProxyModel(QAbstractListModel* model, QObject* parent)
     : SelectableListProxyModel(model, parent)
 {
+    connect(this, &QAbstractProxyModel::sourceModelChanged, this, &ConversationListProxyModel::watchSelfThreads);
+    watchSelfThreads();
     setSortRole(ConversationList::Role::LastInteractionTimeStamp);
     sort(0, Qt::DescendingOrder);
     setFilterCaseSensitivity(Qt::CaseSensitivity::CaseInsensitive);
+}
+
+void
+ConversationListProxyModel::watchSelfThreads()
+{
+    for (const auto& connection : selfConnections_)
+        disconnect(connection);
+    selfConnections_.clear();
+    if (auto* model = sourceModel()) {
+        const auto observe = [this, model](auto signal) {
+            selfConnections_.append(connect(model, signal, this, &ConversationListProxyModel::refreshSelfThreads));
+        };
+        observe(&QAbstractItemModel::rowsInserted);
+        observe(&QAbstractItemModel::rowsRemoved);
+        observe(&QAbstractItemModel::modelReset);
+        observe(&QAbstractItemModel::dataChanged);
+    }
+    refreshSelfThreads();
+}
+
+void
+ConversationListProxyModel::refreshSelfThreads()
+{
+    const auto* model = qobject_cast<const ConversationModel*>(sourceModel());
+    const auto primary = model ? model->selfThreads().value(0) : QString {};
+    if (primarySelf_ == primary)
+        return;
+    beginFilterChange();
+    primarySelf_ = primary;
+    endFilterChange(Direction::Rows);
+    updateSelection();
+    Q_EMIT countChanged();
 }
 
 bool
@@ -48,7 +96,14 @@ ConversationListProxyModel::filterAcceptsRow(int sourceRow, const QModelIndex& s
         return false;
     }
 
+    const bool personal = personalRow(index);
+    if (personal && (choosingMembers_ || index.data(Role::UID).toString() != primarySelf_))
+        return false;
     QStringList toFilter;
+    if (personal) {
+        toFilter << QStringLiteral("发给自己") << QStringLiteral("我")
+                 << qobject_cast<const ConversationModel*>(index.model())->owner.registeredName;
+    }
     toFilter += index.data(Role::Title).toString();
     toFilter += index.data(Role::Uris).toStringList();
     toFilter += index.data(Role::Monikers).toStringList();
@@ -86,10 +141,29 @@ ConversationListProxyModel::filterAcceptsRow(int sourceRow, const QModelIndex& s
 bool
 ConversationListProxyModel::lessThan(const QModelIndex& left, const QModelIndex& right) const
 {
+    const auto leftSelf = personalRow(left);
+    if (leftSelf != personalRow(right))
+        return !leftSelf; // Descending order puts the personal thread first.
     QVariant leftData = sourceModel()->data(left, sortRole());
     QVariant rightData = sourceModel()->data(right, sortRole());
     // we're assuming the sort role data type here is some integral time
     return leftData.toULongLong() < rightData.toULongLong();
+}
+
+bool
+ConversationListProxyModel::hasPersonalRow() const
+{
+    return rowCount() > 0 && personalRow(mapToSource(index(0, 0)));
+}
+
+void
+ConversationListProxyModel::setChoosingMembers(bool choosing)
+{
+    if (choosingMembers_ == choosing)
+        return;
+    beginFilterChange();
+    choosingMembers_ = choosing;
+    endFilterChange(Direction::Rows);
 }
 
 void

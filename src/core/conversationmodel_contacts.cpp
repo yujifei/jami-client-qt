@@ -74,6 +74,8 @@ ConversationModel::slotContactUpdated(const QString& uri)
     d_->searchResults.clear();
     auto users = owner.contactModel->getSearchResults();
     for (auto& user : users) {
+        if (owner.profileInfo.type == profile::Type::JAMI && user.profileInfo.uri == owner.profileInfo.uri)
+            continue; // The local list already has the personal chat.
         auto uid = owner.profileInfo.type == profile::Type::SIP ? "SEARCHSIP" : user.profileInfo.uri;
         conversation::Info conversationInfo(uid, &owner);
         // For SIP, we always got one search result, so "" is ok as there is no empty uri

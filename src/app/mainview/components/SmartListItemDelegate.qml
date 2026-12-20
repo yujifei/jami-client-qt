@@ -33,6 +33,11 @@ ItemDelegate {
     width: ListView.view.width
     height: JamiTheme.smartListItemHeight
 
+    readonly property bool personal: CurrentAccount.type === Profile.Type.JAMI && typeof IsCoreDialog !== "undefined"
+                                     && IsCoreDialog && typeof Uris !== "undefined" && Uris.length === 1
+                                     && Uris[0] === CurrentAccount.uri && !IsRequest
+    readonly property string rowTitle: personal ? ("自己" + (CurrentAccount.registeredName ? " · " + CurrentAccount.registeredName : ""))
+                                                : (Title === undefined ? "" : Title)
     property alias extraButtons: extraButtons
 
     property string accountId: ""
@@ -152,7 +157,7 @@ ItemDelegate {
                     horizontalAlignment: Text.AlignLeft
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideMiddle
-                    text: Title === undefined ? "" : Title
+                    text: root.rowTitle
                     textFormat: TextEdit.PlainText
                     font.pointSize: JamiTheme.mediumFontSize
                     font.weight: UnreadMessagesCount ? Font.Bold : Font.Normal
@@ -283,7 +288,7 @@ ItemDelegate {
         }
 
         Accessible.role: Accessible.Button
-        Accessible.name: Title === undefined ? "" : Title
+        Accessible.name: root.rowTitle
         Accessible.description: LastInteraction === undefined ? "" : LastInteraction
     }
 
@@ -309,7 +314,7 @@ ItemDelegate {
         ListView.view.model.select(index);
     }
     onDoubleClicked: {
-        if (!interactive)
+        if (!interactive || personal)
             return;
         ListView.view.model.select(index);
         if (CurrentConversation.isSwarm && !CurrentConversation.isCoreDialog)

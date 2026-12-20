@@ -247,7 +247,12 @@ ConversationModel::slotConversationProfileUpdated(const QString& accountId,
     }
     try {
         auto& conversation = convForUid(conversationId).get();
+        const auto previous = conversation.infos;
         conversation.infos = profile;
+        for (const auto& key : {QStringLiteral("selfRootTime"), QStringLiteral("selfHasHistory")}) {
+            if (previous.contains(key))
+                conversation.infos.insert(key, previous.value(key));
+        }
         Q_EMIT profileUpdated(conversationId);
     } catch (...) {
     }

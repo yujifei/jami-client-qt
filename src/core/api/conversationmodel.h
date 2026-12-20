@@ -265,6 +265,11 @@ public:
     void joinCall(
         const QString& uid, const QString& confId, const QString& uri, const QString& deviceId, bool videoMuted);
     /**
+     * Return self threads in the same order on all devices, without creating one.
+     */
+    QStringList selfThreads() const;
+    QString ensureSelfConversation();
+    /**
      * Send a message to the conversation
      * @param uid of the conversation
      * @param body of the message

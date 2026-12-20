@@ -16,6 +16,8 @@
  */
 
 #include "api/conversationmodel.h"
+#include "api/selfthread.h"
+#include <limits>
 #include "conversationmodel_p.h"
 
 // LRC
@@ -1133,11 +1135,70 @@ ConversationModel::avatar(const QString& conversationId) const
     return conversation.infos["avatar"].simplified();
 }
 
+QStringList
+ConversationModel::selfThreads() const
+{
+    const auto self = owner.profileInfo.uri;
+    if (owner.profileInfo.type != profile::Type::JAMI || self.isEmpty())
+        return {};
+    QVector<SelfThread> threads;
+    for (const auto& c : d_->conversations) {
+        if (c.mode != conversation::Mode::ONE_TO_ONE || c.isRequest || c.uid.isEmpty() || c.participants.size() != 1
+            || c.participants.front().uri != self)
+            continue;
+        bool ok = false;
+        const auto time = c.infos.value("selfRootTime").toLongLong(&ok);
+        threads.append(
+            SelfThread {c.uid, ok ? time : std::numeric_limits<qint64>::max(), c.infos.value("selfHasHistory") == "1"});
+    }
+    std::sort(threads.begin(), threads.end());
+    QStringList ids;
+    for (const auto& thread : threads)
+        ids.append(thread.uid);
+    return ids;
+}
+
+QString
+ConversationModel::ensureSelfConversation()
+{
+    const auto self = owner.profileInfo.uri;
+    if (owner.profileInfo.type != profile::Type::JAMI || self.isEmpty())
+        return {};
+    const auto existing = selfThreads();
+    if (!existing.isEmpty())
+        return existing.front();
+    auto& core = ConfigurationManager::instance();
+    auto id = core.getContactDetails(owner.id, self).value("conversationId");
+    if (id.isEmpty()) {
+        core.addContact(owner.id, self);
+        id = core.getContactDetails(owner.id, self).value("conversationId");
+    }
+    if (id.isEmpty())
+        return {};
+    const auto members = core.getConversationMembers(owner.id, id);
+    if (members.size() != 1 || members.first().value("uri") != self
+        || core.conversationInfos(owner.id, id).value("mode") != QString::number(int(conversation::Mode::ONE_TO_ONE)))
+        return {};
+    return id;
+}
+
 void
 ConversationModel::sendMessage(const QString& uid, const QString& body, const QString& parentId)
 {
     try {
         auto& conversation = convForUid(uid, true).get();
+        if (conversation.isLegacy() && owner.profileInfo.type == profile::Type::JAMI
+            && conversation.participants.size() == 1
+            && conversation.participants.front().uri == owner.profileInfo.uri) {
+            const auto id = ensureSelfConversation();
+            if (!id.isEmpty())
+                ConfigurationManager::instance().sendMessage(owner.id,
+                                                             id,
+                                                             body,
+                                                             parentId,
+                                                             static_cast<int>(MessageFlag::Text));
+            return;
+        }
         if (!conversation.isLegacy()) {
             ConfigurationManager::instance().sendMessage(owner.id,
                                                          uid,

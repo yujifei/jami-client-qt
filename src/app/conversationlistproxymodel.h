@@ -35,6 +35,10 @@ public:
     bool filterAcceptsRow(int sourceRow, const QModelIndex& sourceParent) const override;
     bool lessThan(const QModelIndex& left, const QModelIndex& right) const override;
 
+    Q_INVOKABLE bool hasPersonalRow() const;
+    void watchSelfThreads();
+    void refreshSelfThreads();
+    Q_INVOKABLE void setChoosingMembers(bool choosing);
     Q_INVOKABLE void setFilterRequests(bool filterRequests);
     Q_INVOKABLE void ignoreFiltering(const QStringList& highlighted)
     {
@@ -44,6 +48,9 @@ public:
 private:
     // This flag can be toggled when switching tabs to show the current account's
     // conversation invites.
+    bool choosingMembers_ {false};
     bool filterRequests_ {false};
     QStringList ignored_ {};
+    QString primarySelf_;
+    QList<QMetaObject::Connection> selfConnections_;
 };

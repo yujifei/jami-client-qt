@@ -154,6 +154,7 @@ ConversationsAdapter::ConversationsAdapter(SystemTray* systemTray,
 void
 ConversationsAdapter::onCurrentAccountIdChanged()
 {
+    pendingSelfChat_.clear();
     lrcInstance_->deselectConversation();
 
     connectConversationModel();
@@ -386,12 +387,13 @@ ConversationsAdapter::quickSwitcherItems() const
     const auto accountType = lrcInstance_->getCurrentAccountInfo().profileInfo.type;
     auto* contactModel = lrcInstance_->getCurrentContactModel();
 
+    const auto personal = model->selfThreads();
     QSet<QString> addedConvUids;
     QSet<QString> addedPeerUris;
 
     for (const auto& conversationRef : model->getFilteredConversations(accountType).get()) {
         const auto& conversation = conversationRef.get();
-        if (conversation.uid.isEmpty() || conversation.isRequest)
+        if (conversation.uid.isEmpty() || conversation.isRequest || personal.indexOf(conversation.uid) > 0)
             continue;
 
         const auto title = model->dataForItem(conversation, ConversationList::Role::Title).toString();
@@ -507,9 +509,55 @@ ConversationsAdapter::quickSwitcherItems() const
     return items;
 }
 
+QStringList
+ConversationsAdapter::selfChatThreads() const
+{
+    const auto* model = lrcInstance_->getCurrentConversationModel();
+    return model ? model->selfThreads() : QStringList {};
+}
+
+bool
+ConversationsAdapter::openSelfHistory(const QString& id)
+{
+    if (id.isEmpty() || !selfChatThreads().contains(id))
+        return false;
+    pendingSelfChat_.clear();
+    updateConversation(id);
+    return true;
+}
+
+bool
+ConversationsAdapter::openSelfChat()
+{
+    auto model = lrcInstance_->getCurrentConversationModel();
+    if (!model)
+        return false;
+    if (!pendingSelfChat_.isEmpty())
+        return true;
+    const auto id = model->ensureSelfConversation();
+    if (id.isEmpty())
+        return false;
+    if (model->getConversationForUid(id)) {
+        pendingSelfChat_.clear();
+        updateConversation(id);
+    } else {
+        pendingSelfChat_ = id;
+        QTimer::singleShot(10000, this, [this, id] {
+            if (pendingSelfChat_ == id)
+                pendingSelfChat_.clear();
+        });
+    }
+    return true;
+}
+
 void
 ConversationsAdapter::onConversationReady(const QString& convId)
 {
+    if (!pendingSelfChat_.isEmpty() && pendingSelfChat_ == convId) {
+        pendingSelfChat_.clear();
+        updateConversation(selfChatThreads().value(0, convId));
+        return;
+    }
     auto convModel = lrcInstance_->getCurrentConversationModel();
     auto& convInfo = lrcInstance_->getConversationFromConvUid(convId);
     auto selectedConvId = lrcInstance_->get_selectedConvUid();
@@ -519,6 +567,8 @@ ConversationsAdapter::onConversationReady(const QString& convId)
     // and for all other swarm convs, we can match the conv's id
     if (convInfo.isCoreDialog()) {
         auto peers = convModel->peersForConversation(convId);
+        if (convId != selectedConvId && peers.size() == 1 && peers.front() == convModel->owner.profileInfo.uri)
+            return;
         auto selectedPeers = convModel->peersForConversation(selectedConvId);
         if (peers != selectedPeers)
             return;

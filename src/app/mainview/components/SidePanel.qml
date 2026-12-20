@@ -37,6 +37,19 @@ SidePanelBase {
                                   ? (swarmCurrentConversationList.model && swarmCurrentConversationList.model.count === 0)
                                   : (!ConversationsAdapter.filterRequests && conversationListView.model && conversationListView.model.count === 0)
 
+    readonly property bool matchesSelf: {
+        if (inNewSwarm || CurrentAccount.type !== Profile.Type.JAMI || !CurrentAccount.uri ||
+                ConversationsAdapter.filterRequests)
+            return false;
+        const q = contactSearchBar.textContent.trim().toLowerCase();
+        return !q || ["发给自己", "我", CurrentAccount.uri, CurrentAccount.registeredName, CurrentAccount.alias]
+            .some(name => name && name.toLowerCase().includes(q));
+    }
+    onInNewSwarmChanged: {
+        const proxy = ConversationsAdapter.convListProxyModel;
+        if (proxy) proxy.setChoosingMembers(inNewSwarm);
+    }
+
     property var highlighted: []
     property var highlightedMembers: []
 
@@ -301,10 +314,61 @@ SidePanelBase {
                             }
 
                             onAccepted: {
+                                if (personalContact.visible && !searchResultsListView.count) {
+                                    personalContact.clicked();
+                                    return;
+                                }
                                 var listView = searchResultsListView.count ? searchResultsListView :
                                                                              conversationListView;
                                 if (listView.count)
                                     listView.model.select(0);
+                            }
+                        }
+
+                        PushButton {
+                            id: selfChatButton
+                            objectName: "selfChatButton"
+                            visible: CurrentAccount.type === Profile.Type.JAMI && !inNewSwarm
+                            radius: JamiTheme.primaryRadius
+                            imageColor: JamiTheme.textColor
+                            imagePadding: 8
+                            normalColor: JamiTheme.newSwarmButtonColor
+                            preferredSize: 40
+                            source: JamiResources.person_24dp_svg
+                            toolTipText: "发给自己"
+                            Accessible.name: toolTipText
+                            onClicked: {
+                                const threads = ConversationsAdapter.selfChatThreads();
+                                if (threads.length > 1) {
+                                    selfMenu.threads = threads;
+                                    selfMenu.open();
+                                } else if (!ConversationsAdapter.openSelfChat()) {
+                                    selfChatError.open();
+                                }
+                            }
+                            Menu {
+                                id: selfMenu
+                                property var threads: []
+                                y: selfChatButton.height
+                                MenuItem {
+                                    text: "发给自己"
+                                    onTriggered: if (!ConversationsAdapter.openSelfChat()) selfChatError.open()
+                                }
+                                Instantiator {
+                                    model: selfMenu.threads.slice(1)
+                                    delegate: MenuItem {
+                                        required property string modelData
+                                        text: "历史会话 · " + modelData.slice(0, 8)
+                                        onTriggered: if (!ConversationsAdapter.openSelfHistory(modelData)) selfChatError.open()
+                                    }
+                                    onObjectAdded: (index, item) => selfMenu.insertItem(index + 1, item)
+                                    onObjectRemoved: (index, item) => selfMenu.removeItem(item)
+                                }
+                            }
+                            ToolTip {
+                                id: selfChatError
+                                text: "未能打开个人会话，请确认账号已连接后重试"
+                                timeout: 3500
                             }
                         }
 
@@ -543,7 +607,7 @@ SidePanelBase {
                         Layout.rightMargin: 32
                         Layout.alignment: Qt.AlignTop
 
-                        visible: !inNewSwarm && contactSearchBar.textContent && searchResultsListView.count === 0
+                        visible: !inNewSwarm && !root.matchesSelf && contactSearchBar.textContent && searchResultsListView.count === 0
 
                         color: JamiTheme.textColor
                         wrapMode: Text.WordWrap
@@ -552,6 +616,56 @@ SidePanelBase {
 
                         horizontalAlignment: Text.AlignLeft
                         verticalAlignment: Text.AlignVCenter
+                    }
+
+                    ItemDelegate {
+                        id: personalContact
+                        objectName: "personalContact"
+                        Layout.fillWidth: true
+                        Layout.leftMargin: 10
+                        Layout.rightMargin: 10
+                        Layout.preferredHeight: JamiTheme.smartListItemHeight
+                        visible: root.matchesSelf && conversationListView.model &&
+                                 (conversationListView.model.count === 0 || !conversationListView.model.hasPersonalRow())
+                        Accessible.name: "自己 " + CurrentAccount.registeredName
+                        contentItem: RowLayout {
+                            spacing: 12
+                            Rectangle {
+                                Layout.preferredHeight: 42
+                                Layout.preferredWidth: 42
+                                radius: 21
+                                color: "#1468b0"
+                                Text { anchors.centerIn: parent; text: "我"; color: "white"; font.pixelSize: 18 }
+                            }
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 3
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: "自己" + (CurrentAccount.registeredName ? " · " + CurrentAccount.registeredName : "")
+                                    textFormat: Text.PlainText
+                                    color: JamiTheme.textColor
+                                    font.pointSize: JamiTheme.mediumFontSize
+                                    elide: Text.ElideRight
+                                }
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: "发送消息或文件到我的其他设备"
+                                    color: JamiTheme.textColor
+                                    opacity: 0.68
+                                    font.pointSize: JamiTheme.smallFontSize
+                                    elide: Text.ElideRight
+                                }
+                            }
+                        }
+                        background: Rectangle {
+                            radius: JamiTheme.primaryRadius
+                            color: personalContact.hovered ? JamiTheme.newSwarmButtonColor : JamiTheme.backgroundColor
+                        }
+                        onClicked: {
+                            if (!ConversationsAdapter.openSelfChat()) selfChatError.open();
+                            else root.clearContactSearchBar();
+                        }
                     }
 
                     ConversationListView {
@@ -584,7 +698,7 @@ SidePanelBase {
 
                             // For empty accounts, we need the parent (Item) to act as spacer,
                             // Setting the visibiltiy will allow the search results to be forced at the top
-                            visible: contactSearchBar.textContent === ""
+                            visible: !personalContact.visible && contactSearchBar.textContent === ""
 
                             NewIconButton {
                                 Layout.alignment: Qt.AlignHCenter
