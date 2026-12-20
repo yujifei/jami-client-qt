@@ -104,6 +104,14 @@ public:
     int indexOfMessage(const QString& messageId) const;
     void clear();
     void reloadHistory();
+    void setPersonal()
+    {
+        personal_ = true;
+    }
+    bool isPersonal() const
+    {
+        return personal_;
+    }
     bool insert(const QString& id, const interaction::Info& interaction, int index = -1);
     bool append(const QString& id, const interaction::Info& interaction);
     bool update(const QString& id, const interaction::Info& interaction);
@@ -140,6 +148,7 @@ public:
     QPair<QString, time_t> getDisplayedInfoForPeer(const QString& peerId);
 
 private:
+    bool personal_ {false};
     using Role = MessageList::Role;
 
     container_t interactions_;

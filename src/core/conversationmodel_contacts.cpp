@@ -213,6 +213,8 @@ ConversationModel::slotSwarmLoaded(uint32_t requestId,
             auto downloadFile = false;
             if (msg.type == interaction::Type::INITIAL) {
                 allLoaded = true;
+                if (conversation.interactions->isPersonal())
+                    continue;
             } else if (msg.type == interaction::Type::DATA_TRANSFER) {
                 QString fileId = message.body.value("fileId");
                 owner.dataTransferModel->registerTransferId(fileId, msgId);
@@ -244,6 +246,8 @@ ConversationModel::slotSwarmLoaded(uint32_t requestId,
             conversation.allMessagesLoaded = true;
             Q_EMIT conversationUpdated(conversationId);
         }
+        if (conversation.interactions->isPersonal())
+            refreshPersonalList(conversationId);
     } catch (const std::exception& e) {
         qWarning() << e.what();
     }
@@ -325,6 +329,7 @@ ConversationModel::slotConversationReady(const QString& accountId, const QString
         conversation.mode = conversation::to_mode(details["mode"].toInt());
         conversation.isRequest = false;
         conversation.needsSyncing = false;
+        joinPersonalTimeline(conversation);
         Q_EMIT conversationUpdated(conversationId);
         {
             const auto _idx = index(indexOf(conversationId));
@@ -533,7 +538,7 @@ ConversationModel::addSwarmConversation(const QString& convId)
         }
     }
     emplaceBackConversation(std::move(conversation));
-    ConfigurationManager::instance().loadConversation(owner.id, convId, "", 1);
+    ConfigurationManager::instance().loadConversation(owner.id, convId, "", details.contains("selfRootTime") ? 32 : 1);
 }
 
 void

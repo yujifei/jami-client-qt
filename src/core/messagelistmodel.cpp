@@ -138,6 +138,21 @@ bool
 MessageListModel::insert(const QString& id, const interaction::Info& interaction, int index)
 {
     const std::lock_guard<std::recursive_mutex> lk(mutex_);
+    // Personal threads have separate parent chains. Order both live and paged
+    // messages identically, including commits from the same second.
+    if (personal_) {
+        if (interaction.type == interaction::Type::INITIAL)
+            return false;
+        auto pos = std::lower_bound(interactions_.cbegin(),
+                                    interactions_.cend(),
+                                    id,
+                                    [&interaction](const auto& item, const QString& key) {
+                                        if (item.second.timestamp != interaction.timestamp)
+                                            return item.second.timestamp < interaction.timestamp;
+                                        return item.first < key;
+                                    });
+        index = static_cast<int>(pos - interactions_.cbegin());
+    }
     // If the index parameter is -1, then insert at the parent of the message.
     if (index == -1) {
         index = indexOfMessage(interaction.parentId);
@@ -148,6 +163,8 @@ MessageListModel::insert(const QString& id, const interaction::Info& interaction
     }
     beginInsertRows(QModelIndex(), index, index);
     interactions_.emplace(interactions_.cbegin() + index, id, interaction);
+    if (personal_ && !lastSent_.isEmpty() && index <= lastSentIdx_)
+        ++lastSentIdx_;
     // Update last sent if the message is outgoing and successful.
     if (interaction.sent() && index > lastSentIdx_) {
         auto oldIdx = indexOfMessage(lastSent_);
@@ -164,6 +181,8 @@ bool
 MessageListModel::append(const QString& id, const interaction::Info& interaction)
 {
     const std::lock_guard<std::recursive_mutex> lk(mutex_);
+    if (personal_)
+        return insert(id, interaction);
     // Don't add duplicate messages.
     if (find(id) != interactions_.end()) {
         return false;
@@ -192,7 +211,7 @@ MessageListModel::update(const QString& id, const interaction::Info& interaction
         return false;
     }
     interaction::Info& current = it->second;
-    if (current.parentId != interaction.parentId) {
+    if (!personal_ && current.parentId != interaction.parentId) {
         // Parent ID changed, in this case, move the interaction to the new parent.
         it->second.parentId = interaction.parentId;
         auto newIndex = move(it, interaction.parentId);

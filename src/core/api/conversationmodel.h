@@ -268,6 +268,7 @@ public:
      * Return self threads in the same order on all devices, without creating one.
      */
     QStringList selfThreads() const;
+    bool personalHistoryLoaded() const;
     QString ensureSelfConversation();
     /**
      * Send a message to the conversation
@@ -704,6 +705,9 @@ private Q_SLOTS:
                                             const MapStringString& preferences);
 
 private:
+    std::weak_ptr<MessageListModel> personalTimeline_;
+    void joinPersonalTimeline(conversation::Info& chat);
+    void refreshPersonalList(const QString& source);
     using FilterPredicate = std::function<bool(const conversation::Info& convInfo)>;
 
     // Private helpers implemented in conversationmodel.cpp

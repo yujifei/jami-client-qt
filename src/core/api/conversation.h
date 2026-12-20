@@ -58,7 +58,7 @@ struct Info
 {
     explicit Info(const QString& uid, const account::Info* acc)
         : uid(uid)
-        , interactions(std::make_unique<MessageListModel>(acc, nullptr))
+        , interactions(std::make_shared<MessageListModel>(acc, nullptr))
     {
         account = acc;
         if (acc) {
@@ -82,7 +82,7 @@ struct Info
 
     QString callId;
     QString confId;
-    std::unique_ptr<MessageListModel> interactions;
+    std::shared_ptr<MessageListModel> interactions;
     QString lastSelfMessageId;
     QHash<QString, QString> parentsId; // pair messageid/parentid for messages without parent loaded
     unsigned int unreadMessages = 0;

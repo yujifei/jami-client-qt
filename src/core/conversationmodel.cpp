@@ -1135,6 +1135,44 @@ ConversationModel::avatar(const QString& conversationId) const
     return conversation.infos["avatar"].simplified();
 }
 
+void
+ConversationModel::joinPersonalTimeline(conversation::Info& chat)
+{
+    if (owner.profileInfo.type != profile::Type::JAMI || owner.profileInfo.uri.isEmpty()
+        || chat.mode != conversation::Mode::ONE_TO_ONE || chat.isRequest || chat.needsSyncing
+        || !chat.infos.contains("selfRootTime") || chat.participants.size() != 1
+        || chat.participants.front().uri != owner.profileInfo.uri)
+        return;
+    if (auto model = personalTimeline_.lock()) {
+        chat.interactions = model;
+    } else {
+        chat.interactions = std::make_shared<MessageListModel>(&owner);
+        chat.interactions->setPersonal();
+        personalTimeline_ = chat.interactions;
+    }
+}
+
+bool
+ConversationModel::personalHistoryLoaded() const
+{
+    for (const auto& c : d_->conversations)
+        if (c.interactions->isPersonal() && !c.allMessagesLoaded)
+            return false;
+    return true;
+}
+
+void
+ConversationModel::refreshPersonalList(const QString& source)
+{
+    const auto primary = selfThreads().value(0);
+    if (!primary.isEmpty() && source != primary) {
+        const auto idx = index(indexOf(primary));
+        Q_EMIT dataChanged(idx, idx);
+        Q_EMIT conversationUpdated(primary);
+        Q_EMIT newMessagesAvailable(owner.id, primary);
+    }
+}
+
 QStringList
 ConversationModel::selfThreads() const
 {
@@ -1506,6 +1544,15 @@ ConversationModel::loadConversationMessages(const QString& conversationId, const
         return -1;
     }
     auto& conversation = conversationOpt->get();
+    if (conversation.interactions->isPersonal()) {
+        int request = -1;
+        for (const auto& thread : selfThreads()) {
+            const auto& c = convForUid(thread).get();
+            if (c.interactions == conversation.interactions && !c.allMessagesLoaded)
+                request = ConfigurationManager::instance().loadConversation(owner.id, thread, "", size);
+        }
+        return request;
+    }
     if (conversation.allMessagesLoaded) {
         return -1;
     }
@@ -2080,6 +2127,7 @@ ConversationModel::emplaceBackConversation(conversation::Info&& conversation)
 {
     if (d_->conversationMap.find(conversation.uid) != d_->conversationMap.end())
         return;
+    joinPersonalTimeline(conversation);
     beginInsertRows(QModelIndex(), d_->conversations.size(), d_->conversations.size());
     d_->conversations.emplace_back(std::move(conversation));
     auto newIndex = static_cast<int>(d_->conversations.size() - 1);

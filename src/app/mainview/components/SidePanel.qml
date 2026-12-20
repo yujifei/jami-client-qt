@@ -257,9 +257,6 @@ SidePanelBase {
                     anchors.fill: conversationListRect
                     spacing: 10
 
-                    // We use this to update the donation banner visibility, instead of a timer.
-                    onVisibleChanged: JamiQmlUtils.updateIsDonationBannerVisible()
-
                     layer.enabled: true
                     layer.effect: MultiEffect {
                         anchors.fill: conversationListRect
@@ -337,34 +334,7 @@ SidePanelBase {
                             source: JamiResources.person_24dp_svg
                             toolTipText: "发给自己"
                             Accessible.name: toolTipText
-                            onClicked: {
-                                const threads = ConversationsAdapter.selfChatThreads();
-                                if (threads.length > 1) {
-                                    selfMenu.threads = threads;
-                                    selfMenu.open();
-                                } else if (!ConversationsAdapter.openSelfChat()) {
-                                    selfChatError.open();
-                                }
-                            }
-                            Menu {
-                                id: selfMenu
-                                property var threads: []
-                                y: selfChatButton.height
-                                MenuItem {
-                                    text: "发给自己"
-                                    onTriggered: if (!ConversationsAdapter.openSelfChat()) selfChatError.open()
-                                }
-                                Instantiator {
-                                    model: selfMenu.threads.slice(1)
-                                    delegate: MenuItem {
-                                        required property string modelData
-                                        text: "历史会话 · " + modelData.slice(0, 8)
-                                        onTriggered: if (!ConversationsAdapter.openSelfHistory(modelData)) selfChatError.open()
-                                    }
-                                    onObjectAdded: (index, item) => selfMenu.insertItem(index + 1, item)
-                                    onObjectRemoved: (index, item) => selfMenu.removeItem(item)
-                                }
-                            }
+                            onClicked: if (!ConversationsAdapter.openSelfChat()) selfChatError.open()
                             ToolTip {
                                 id: selfChatError
                                 text: "未能打开个人会话，请确认账号已连接后重试"
@@ -461,16 +431,6 @@ SidePanelBase {
                         visible: inNewSwarm
                     }
 
-                    DonationBanner {
-                        id: donationBanner
-
-                        Layout.fillWidth: true
-                        Layout.leftMargin: 15
-                        Layout.rightMargin: 15
-
-                        visible: JamiQmlUtils.isDonationBannerVisible
-                    }
-
                     JamiListView {
                         id: swarmCurrentConversationList
 
@@ -551,8 +511,7 @@ SidePanelBase {
                         Layout.alignment: Qt.AlignTop
                         Layout.fillWidth: true
                         Layout.preferredHeight: count * JamiTheme.smartListItemHeight + headerItem.height
-                        Layout.maximumHeight: Math.max(0, (conversationLayout.height - header.height + 10 +
-                                                           (donationBanner.visible ? donationBanner.height + conversationLayout.spacing : 0)) / 2)
+                        Layout.maximumHeight: Math.max(0, (conversationLayout.height - header.height + 10) / 2)
 
                         visible: !inNewSwarm && contactSearchBar.textContent
                         activeFocusOnTab: true

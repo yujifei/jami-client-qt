@@ -517,16 +517,6 @@ ConversationsAdapter::selfChatThreads() const
 }
 
 bool
-ConversationsAdapter::openSelfHistory(const QString& id)
-{
-    if (id.isEmpty() || !selfChatThreads().contains(id))
-        return false;
-    pendingSelfChat_.clear();
-    updateConversation(id);
-    return true;
-}
-
-bool
 ConversationsAdapter::openSelfChat()
 {
     auto model = lrcInstance_->getCurrentConversationModel();

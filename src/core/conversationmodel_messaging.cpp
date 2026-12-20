@@ -85,6 +85,12 @@ ConversationModel::slotMessageReceived(const QString& accountId,
             Q_EMIT d_->behaviorController.newUnreadInteraction(owner.id, conversationId, msgId, msg);
         }
         Q_EMIT newInteraction(conversationId, msgId, msg);
+        if (conversation.interactions->isPersonal()) {
+            const auto primary = selfThreads().value(0);
+            if (!primary.isEmpty() && primary != conversationId)
+                Q_EMIT newInteraction(primary, msgId, msg);
+            refreshPersonalList(conversationId);
+        }
         Q_EMIT modelChanged();
         if (msg.transferStatus == interaction::TransferStatus::TRANSFER_AWAITING_HOST) {
             handleIncomingFile(conversationId, msgId, QString(message.body.value("totalSize")).toInt());
@@ -120,6 +126,8 @@ ConversationModel::slotMessageUpdated(const QString& accountId,
             qDebug() << "Message not found or unable to be reparented.";
             return;
         }
+        if (conversation.interactions->isPersonal())
+            refreshPersonalList(conversationId);
         // The conversation is updated, so we need to notify the view.
         invalidateModel();
         Q_EMIT modelChanged();

@@ -69,7 +69,6 @@ public:
     Q_INVOKABLE QVariantMap getConvInfoMap(const QString& convId);
     Q_INVOKABLE bool openSelfChat();
     Q_INVOKABLE QStringList selfChatThreads() const;
-    Q_INVOKABLE bool openSelfHistory(const QString& id);
     Q_INVOKABLE void restartConversation(const QString& convId);
     Q_INVOKABLE void updateConversationTitle(const QString& convId, const QString& newTitle);
     Q_INVOKABLE void popFrontError(const QString& convId);
