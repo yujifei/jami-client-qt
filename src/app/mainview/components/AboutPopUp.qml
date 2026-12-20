@@ -27,30 +27,14 @@ import "../../commoncomponents"
 BaseModalDialog {
     id: root
 
-    // We want this particular dialog to only be as wide as the buttons,
-    // otherwise it is too large
-    implicitWidth: footer.implicitWidth
+    implicitWidth: Math.min(520, parent ? parent.width - 32 : 520)
 
     margins: JamiTheme.preferredMarginSize
 
     titleText: JamiStrings.aboutJami
 
-    button1.iconSource: JamiResources.favorite_border_24dp_svg
-    button1.text: JamiStrings.donation
-    button2.iconSource: JamiResources.volunteer_activism_24dp_svg
-    button2.text: JamiStrings.contribute
-    button3.iconSource: JamiResources.feedback_24dp_svg
-    button3.text: JamiStrings.feedback
-
-    button1.onClicked: {
-        Qt.openUrlExternally("https://jami.net/donate/");
-    }
-    button2.onClicked: {
-        Qt.openUrlExternally("https://jami.net/contribute/");
-    }
-    button3.onClicked: {
-        Qt.openUrlExternally("mailto:jami@gnu.org");
-    }
+    button1.text: JamiStrings.optionOk
+    button1.onClicked: root.close()
 
     contentItem: JamiFlickable {
         id: aboutPopUpScrollView

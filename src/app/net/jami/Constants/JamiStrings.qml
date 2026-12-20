@@ -22,7 +22,7 @@ import net.jami.Helpers 1.1
 
 Item {
     readonly property string appTitle: "蓝桥"
-    readonly property string httpUserAgentName: "jami"
+    readonly property string httpUserAgentName: "LanQiao"
 
     // Misc
     property string accept: qsTr("Accept")
@@ -35,28 +35,28 @@ Item {
     property string incomingVideoCallFrom: qsTr("Incoming video call from %1")
     property string newGroup: qsTr("Create new group")
     property string invitations: qsTr("Invitations")
-    property string description: qsTr("Jami is a universal communication platform, with privacy as its foundation, that relies on a free distributed network for everyone.")
+    property string description: qsTr("蓝桥 is a universal communication platform, with privacy as its foundation, that relies on a free distributed network for everyone.")
     property string updateToSwarm: qsTr("Migrating to the Swarm technology will enable synchronizing this conversation across multiple devices and improve reliability. The legacy conversation history will be cleared in the process.")
     property string migrateConversation: qsTr("Migrate conversation")
     property string open: qsTr("Open")
 
     // DaemonReconnectWindow
-    property string reconnectWarn: qsTr("An error occurred while reconnecting to the Jami daemon (jamid).\nThe application will now exit.")
-    property string reconnectAttempt: qsTr("Jami daemon (jamid) reconnection is in progress. Please wait…")
+    property string reconnectWarn: qsTr("An error occurred while reconnecting to the 蓝桥 daemon.\nThe application will now exit.")
+    property string reconnectAttempt: qsTr("蓝桥 daemon reconnection is in progress. Please wait…")
 
     // AboutPopUp
     property string buildID: qsTr("Build ID")
     property string version: qsTr("Version")
     property string declarationYear: "Copyright © 2015–2026"
-    property string slogan: "Tim Berners-Lee"
-    property string declaration: qsTr('Jami, a GNU package, is software for universal and distributed peer-to-peer communication that respects the freedom and privacy of its users. Visit <a href="https://jami.net" style="color: ' + JamiTheme.buttonTintedBlue + '">jami.net</a>' + ' to learn more.')
+    property string slogan: appTitle
+    property string declaration: description
     property string noWarranty: qsTr('This program comes with absolutely no warranty. See the <a href="https://www.gnu.org/licenses/gpl-3.0.html" style="color: ' + JamiTheme.buttonTintedBlue + '">GNU General Public License</a>, version 3 or later for details.')
     property string contribute: qsTr('Contribute')
     property string feedback: qsTr('Feedback')
 
     // Crash report popup
     property string crashReportTitle: qsTr("Application Recovery")
-    property string crashReportMessage: qsTr("Jami has recovered from a crash. Do you want to send a crash report to help fix the issue?")
+    property string crashReportMessage: qsTr("蓝桥 has recovered from a crash. Do you want to send a crash report to help fix the issue?")
     property string crashReportMessageExtra: qsTr("Only essential data, including the app version, platform information, and a snapshot of the program's state at the time of the crash, will be shared.")
 
     // AccountComboBox
@@ -230,7 +230,7 @@ Item {
     property string appAccessCopyBotUri: qsTr("Copy URI")
     property string appAccessShareBot: qsTr("Share bot")
     property string appAccessShareBotDialogTitle: qsTr("Send bot to contact")
-    property string appAccessShareBotMessage: qsTr("Add **%1** on Jami!\n Account ID: ```%2```")
+    property string appAccessShareBotMessage: qsTr("Add **%1** on 蓝桥!\n Account ID: ```%2```")
 
     // CreateBotDialog
     property string createNewBot: qsTr("Create new bot")
@@ -239,13 +239,13 @@ Item {
 
     // AboutBotAccountsPopup
     property string aboutBotAccountsTitle: qsTr("About Bot Accounts")
-    property string aboutBotAccountsTypeInfo: qsTr("A bot account is a regular Jami account with additional properties.")
+    property string aboutBotAccountsTypeInfo: qsTr("A bot account is a regular 蓝桥 account with additional properties.")
     property string aboutBotAccountsDescription: qsTr("A bot account is designed to be controlled by external applications or scripts. It will have an API token associated with it once created.")
     property string aboutBotAccountsProfileInfo: qsTr("A bot account includes profile markers indicating that it is a bot and the account controlling it.")
 
     // SharedServicesSettingsPage
     property string sharedServicesSettingsTitle: qsTr("Shared services")
-    property string sharedServicesDescription: qsTr("Expose local TCP services or a local folder over Jami so trusted contacts can reach them as if they were running on their own machine.")
+    property string sharedServicesDescription: qsTr("Expose local TCP services or a local folder over 蓝桥 so trusted contacts can reach them as if they were running on their own machine.")
     property string sharedServicesListTitle: qsTr("Shared services")
     property string sharedServicesNone: qsTr("No services are shared yet.")
     property string sharedServicesNameLabel: qsTr("Name")
@@ -259,7 +259,7 @@ Item {
     property string sharedServicesHostLabel: qsTr("Local host")
     property string sharedServicesPortLabel: qsTr("Local port")
     property string sharedServicesPreferredPortUseServicePort: qsTr("Use local port as preferred port on peers")
-    property string sharedServicesPreferredPortDetails: qsTr("Suggest a fixed port for peers. If busy, Jami uses a random port.")
+    property string sharedServicesPreferredPortDetails: qsTr("Suggest a fixed port for peers. If busy, 蓝桥 uses a random port.")
     property string sharedServicesSchemeLabel: qsTr("URI scheme")
     property string sharedServicesSchemeRaw: qsTr("Raw TCP")
     property string sharedServicesSchemeCustom: qsTr("Custom")
@@ -344,7 +344,7 @@ Item {
     property string backupAccountBtn: qsTr("Back up account")
     property string success: qsTr("Success")
     property string error: qsTr("Error")
-    property string jamiAccountFiles: qsTr("Jami account (*.jac)")
+    property string jamiAccountFiles: qsTr("蓝桥 account (*.jac)")
     property string allFiles: qsTr("All files (*)")
 
     // ContactItemDelegate
@@ -528,14 +528,14 @@ Item {
     property string chooseUsername: qsTr("Choose username")
     property string chooseAUsername: qsTr("Choose username")
     property string confirmPassword: qsTr("Confirm password")
-    property string chooseUsernameForAccount: qsTr("You can choose a username to help others more easily find and reach you on Jami.")
+    property string chooseUsernameForAccount: qsTr("You can choose a username to help others more easily find and reach you on 蓝桥.")
     property string chooseUsernameForRV: qsTr("Choose rendezvous point name")
     property string chooseAName: qsTr("Choose name")
     property string invalidName: qsTr("Invalid name")
     property string invalidUsername: qsTr("Invalid username")
     property string nameAlreadyTaken: qsTr("Name already taken")
     property string usernameAlreadyTaken: qsTr("Username already taken")
-    property string joinJamiNoPassword: qsTr("Do you want to create a Jami account without a username?\nIf yes, only a randomly generated 40-character identifier will be assigned to the account.")
+    property string joinJamiNoPassword: qsTr("Do you want to create a 蓝桥 account without a username?\nIf yes, only a randomly generated 40-character identifier will be assigned to the account.")
     property string usernameToolTip: qsTr("- 32 characters maximum\n- Special characters allowed: dash (-)")
     property string customizeProfileOptional: qsTr("Customize your profile (optional)")
     property string skip: qsTr("Skip")
@@ -563,10 +563,10 @@ Item {
 
     // accountSettingsPages
     property string customizeAccountDescription: qsTr("Your profile is only shared with your contacts. You can customize your profile at any time.")
-    property string usernameAccountDescription: qsTr("A chosen username can help to be found more easily on Jami. If a username is not chosen, a randomly generated 40-character identifier will be assigned to this account as a username. It is more difficult to be found and reached with this identifier.")
-    property string encryptAccountDescription: qsTr("Your Jami account is registered only on this device as an archive containing the keys of your account. Access to this archive can be protected with a password.")
+    property string usernameAccountDescription: qsTr("A chosen username can help to be found more easily on 蓝桥. If a username is not chosen, a randomly generated 40-character identifier will be assigned to this account as a username. It is more difficult to be found and reached with this identifier.")
+    property string encryptAccountDescription: qsTr("Your 蓝桥 account is registered only on this device as an archive containing the keys of your account. Access to this archive can be protected with a password.")
     property string saveAccountTitle: qsTr("Backup account")
-    property string saveAccountDescription: qsTr("This Jami account exists only on this device. The account will be lost if this device is lost or the application is uninstalled. It is recommended to make a backup of this account.")
+    property string saveAccountDescription: qsTr("This 蓝桥 account exists only on this device. The account will be lost if this device is lost or the application is uninstalled. It is recommended to make a backup of this account.")
     property string deleteAccountTitle: qsTr("Delete account")
     property string linkedAccountList: qsTr("List of the devices that are linked to this account:")
     property string linkedThisDevice: qsTr("This device")
@@ -590,7 +590,7 @@ Item {
     property string encryptAccount: qsTr("Set account password")
     property string customizeProfile: qsTr("Customize profile")
     property string encryptTitle: qsTr("Set account password")
-    property string encryptDescription: qsTr("A Jami account is created and stored locally only on this device, as an archive containing your account keys. Access to this archive can optionally be protected with a password.")
+    property string encryptDescription: qsTr("A 蓝桥 account is created and stored locally only on this device, as an archive containing your account keys. Access to this archive can optionally be protected with a password.")
     property string encryptWarning: qsTr("Please note that if you lose your password, it CANNOT be recovered!")
     property string enterNickname: qsTr("Enter nickname, surname…")
     property string linkTitle: qsTr("Use this account on other devices")
@@ -643,7 +643,7 @@ Item {
     property string includeLocalVideo: qsTr("Include local video in recording")
     property string defaultSettings: qsTr("Default settings")
     property string systemApiEnableServer: qsTr("Enable local API server")
-    property string systemApiEnableServerTooltip: qsTr("Start a local HTTP server that external applications can use to interact with Jami")
+    property string systemApiEnableServerTooltip: qsTr("Start a local HTTP server that external applications can use to interact with 蓝桥")
     property string systemApiServerSectionTitle: qsTr("Local API server")
     property string systemApiServerInfoTitle: qsTr("API access is managed per account")
     property string systemApiServerInfoMessage: qsTr("Configure the local server here, then open App access in the current account settings to create and revoke tokens.")
@@ -687,14 +687,14 @@ Item {
     property string enableAutoUpdates: qsTr("Enable/Disable automatic updates")
     property string updatesTitle: qsTr("Updates")
     property string updateDialogTitle: qsTr("Update")
-    property string updateFound: qsTr("A new version of the Jami application is available. Do you want to update now? To continue, click Update.")
+    property string updateFound: qsTr("A new version of the 蓝桥 application is available. Do you want to update now? To continue, click Update.")
     property string updateNotFound: qsTr("The application is up to date.")
     property string updateCheckError: qsTr("An error occurred while checking for updates.")
     property string updateNetworkError: qsTr("A network error occurred while checking for updates.")
     property string updateSSLError: qsTr("An SSL error occurred.")
     property string updateDownloadCanceled: qsTr("Installer download was canceled by user.")
     property string updateDownloading: "Downloading"
-    property string confirmBeta: qsTr("This will replace the Release version with the Beta version on this device. The latest Release version can always be downloaded from the Jami website.")
+    property string confirmBeta: qsTr("This will replace the Release version with the Beta version on this device. The latest Release version can always be downloaded from the 蓝桥 website.")
     property string networkDisconnected: qsTr("Network disconnected")
     property string accessError: qsTr("An error occurred while accessing the contents.")
     property string contentNotFoundError: qsTr("Content not found.")
@@ -738,7 +738,7 @@ Item {
     property string connectFromBackup: qsTr("Restore account from backup")
     property string generatingAccount: qsTr("Generating account…")
     property string importFromArchiveBackup: qsTr("Import from archive backup")
-    property string importFromArchiveBackupDescription: qsTr("Import Jami account from local archive file.")
+    property string importFromArchiveBackupDescription: qsTr("Import 蓝桥 account from local archive file.")
     property string selectArchiveFile: qsTr("Select archive file")
     property string passwordArchive: qsTr("If the account is password protected, please fill the following field.")
 
@@ -791,8 +791,8 @@ Item {
     property string installManually: qsTr("Install manually")
     property string installMannuallyDescription: qsTr("Install an extension directly from your device.")
     property string extensionStoreTitle: qsTr("Available")
-    property string extensionStoreNotAvailable: qsTr("The Jami Extension Store is currently unavailable. Please try again later.")
-    property string storeNotSupportedPlatform: qsTr("There are no extensions for the platform to display in the Jami Extension Store. Please try again later.")
+    property string extensionStoreNotAvailable: qsTr("The 蓝桥 Extension Store is currently unavailable. Please try again later.")
+    property string storeNotSupportedPlatform: qsTr("There are no extensions for the platform to display in the 蓝桥 Extension Store. Please try again later.")
     property string extensionPreferences: qsTr("Preferences")
     property string installationFailed: qsTr("Installation error")
     property string extensionInstallationFailed: qsTr("An error occurred while installing the extension.")
@@ -850,14 +850,14 @@ Item {
     property string addSIPAccount: qsTr("Configure SIP account")
     property string errorCreateAccount: qsTr("An error occurred while creating the account. Check credentials and try again.")
     property string createNewRV: qsTr("Create rendezvous point")
-    property string joinJami: qsTr("Create Jami account")
-    property string createNewJamiAccount: qsTr("Create new Jami account")
+    property string joinJami: qsTr("Create 蓝桥 account")
+    property string createNewJamiAccount: qsTr("Create new 蓝桥 account")
     property string createNewSipAccount: qsTr("Create new SIP account")
-    property string aboutJami: qsTr("About Jami")
-    property string introductionJami: qsTr("Share freely and privately with Jami")
+    property string aboutJami: qsTr("About 蓝桥")
+    property string introductionJami: qsTr("Share freely and privately with 蓝桥")
     property string alreadyHaveAccount: qsTr("I already have an account")
-    property string useExistingAccount: qsTr("Use existing Jami account")
-    property string welcomeToJami: qsTr("Welcome to Jami")
+    property string useExistingAccount: qsTr("Use existing 蓝桥 account")
+    property string welcomeToJami: qsTr("Welcome to 蓝桥")
 
     // SmartList
     property string clearText: qsTr("Clear text")
@@ -907,8 +907,8 @@ Item {
     property string removeDefaultModerator: qsTr("Remove default moderator")
 
     // Daemon reconnection
-    property string reconnectDaemon: qsTr("Jami daemon (jamid) reconnection is in progress. Please wait…")
-    property string reconnectionFailed: qsTr("An error occurred while reconnecting to the Jami daemon (jamid).\nThe application will now exit.")
+    property string reconnectDaemon: qsTr("蓝桥 daemon reconnection is in progress. Please wait…")
+    property string reconnectionFailed: qsTr("An error occurred while reconnecting to the 蓝桥 daemon.\nThe application will now exit.")
 
     // Message view
     property string addEmoji: qsTr("Add emoji")
@@ -1015,8 +1015,8 @@ Item {
     property string editMessage: qsTr("Edit message")
 
     // Jami identifier
-    property string hereIsIdentifier: qsTr("Share your Jami identifier in order to be contacted more easily!")
-    property string jamiIdentity: qsTr("Jami identity")
+    property string hereIsIdentifier: qsTr("Share your 蓝桥 identifier in order to be contacted more easily!")
+    property string jamiIdentity: qsTr("蓝桥 identity")
     property string showFingerprint: qsTr("Show fingerprint")
     property string hideFingerprint: qsTr("Hide fingerprint")
     property string copyFingerprint: qsTr("Copy fingerprint")
@@ -1024,7 +1024,7 @@ Item {
     property string identifierRegisterName: qsTr("Show registered name")
 
     // ManageAccount
-    property string enableAccountDescription: qsTr("Enabling your account allows you to be contacted on Jami")
+    property string enableAccountDescription: qsTr("Enabling your account allows you to be contacted on 蓝桥")
 
     // CreateAccount
     property string encryptWithPassword: qsTr("Set account password")
@@ -1057,7 +1057,7 @@ Item {
     // Donation campaign
     property string donationTipBoxText: qsTr("Free and private sharing. <a href=\"https://jami.net/donate/\">Donate</a> to expand it.")
     property string donation: qsTr("Donate")
-    property string donationText: qsTr("If you enjoy using Jami and believe in our mission, do you want to make a donation?")
+    property string donationText: qsTr("If you enjoy using 蓝桥 and believe in our mission, do you want to make a donation?")
     property string notNow: qsTr("Not now")
     property string enableDonation: qsTr("Enable donation campaign")
 
@@ -1219,7 +1219,7 @@ Item {
     property string backButtonExplanation: qsTr("Go back to the previous page")
     property string adviceBox: qsTr("Advice Box")
     property string backButton: qsTr("Back button")
-    property string adviceBoxExplanation: qsTr("Open the advice popup that contains information about Jami")
+    property string adviceBoxExplanation: qsTr("Open the advice popup that contains information about 蓝桥")
     property string more: qsTr("More")
     property string pressToAction: qsTr("Press to %1")
     property string pressToToggle: qsTr("Press to toggle %1 (%2)")
@@ -1229,7 +1229,7 @@ Item {
     property string maximize: qsTr("Maximize application")
     property string closeApplication: qsTr("Close application")
     property string dismissTip: qsTr("Dismiss this tip")
-    property string tipDescription: qsTr("Tips to help you use Jami more effectively")
+    property string tipDescription: qsTr("Tips to help you use 蓝桥 more effectively")
     property string showMoreMessagingOptions: qsTr("Show more messaging options")
     property string showMoreMessagingOptionsDescription: qsTr("Open a menu that allows you to send voice and video messages as well as sharing your location")
     property string conversationMessages: qsTr("Conversation messages list. Use arrow keys to navigate through messages.")

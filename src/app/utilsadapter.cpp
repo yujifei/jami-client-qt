@@ -191,7 +191,7 @@ UtilsAdapter::getCachePath()
 QString
 UtilsAdapter::getDefaultRecordPath() const
 {
-    auto defaultDirectory = QStandardPaths::writableLocation(QStandardPaths::MoviesLocation) + "/Jami";
+    auto defaultDirectory = QStandardPaths::writableLocation(QStandardPaths::MoviesLocation) + "/蓝桥";
     QDir dir(defaultDirectory);
     if (!dir.exists())
         dir.mkpath(".");
@@ -201,7 +201,7 @@ UtilsAdapter::getDefaultRecordPath() const
 bool
 UtilsAdapter::createStartupLink()
 {
-    return Utils::CreateStartupLink(L"Jami");
+    return Utils::CreateStartupLink(L"蓝桥");
 }
 
 QString
@@ -213,7 +213,7 @@ UtilsAdapter::GetRingtonePath()
 bool
 UtilsAdapter::checkStartupLink()
 {
-    return Utils::CheckStartupLink(L"Jami");
+    return Utils::CheckStartupLink(L"蓝桥");
 }
 
 const QString
@@ -500,7 +500,7 @@ UtilsAdapter::getDirScreenshot()
 {
     QString screenshotPath = lrcInstance_->accountModel().screenshotDirectory;
     if (screenshotPath.isEmpty()) {
-        QString folderName = "Jami";
+        QString folderName = "蓝桥";
         auto picture = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
         QDir dir;
         dir.mkdir(picture + QDir::separator() + folderName);
@@ -533,12 +533,12 @@ UtilsAdapter::getDirDownload()
 void
 UtilsAdapter::setRunOnStartUp(bool state)
 {
-    if (Utils::CheckStartupLink(L"Jami")) {
+    if (Utils::CheckStartupLink(L"蓝桥")) {
         if (!state) {
-            Utils::DeleteStartupLink(L"Jami");
+            Utils::DeleteStartupLink(L"蓝桥");
         }
     } else if (state) {
-        Utils::CreateStartupLink(L"Jami");
+        Utils::CreateStartupLink(L"蓝桥");
     }
 }
 
@@ -993,7 +993,7 @@ UtilsAdapter::ensureWebEngineProfileConfigured()
         // profile and can trigger unnecessary browser-context churn.
         profile->setPersistentCookiesPolicy(QWebEngineProfile::NoPersistentCookies);
         profile->setHttpCacheType(QWebEngineProfile::NoCache);
-        profile->setHttpUserAgent(QStringLiteral("JamiDesktop/") + QCoreApplication::applicationVersion());
+        profile->setHttpUserAgent(QStringLiteral("LanQiaoDesktop/") + QCoreApplication::applicationVersion());
         configured = true;
     }
 #endif

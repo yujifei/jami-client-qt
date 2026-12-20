@@ -85,7 +85,7 @@ checkNameService()
                               "Bearer " LANQIAO_DIRECTORY_TOKEN);
 #endif
     request->set_method(restinio::http_method_get());
-    request->set_header_field(restinio::http_field_t::user_agent, "Jami (Windows/x86_64)");
+    request->set_header_field(restinio::http_field_t::user_agent, "LanQiao (Windows/x86_64)");
     request->add_on_done_callback([&](const dht::http::Response& response) {
         status = response.status_code;
 #ifdef LANQIAO_DIRECTORY_URL
@@ -116,6 +116,10 @@ main(int argc, char* argv[])
 {
     setlocale(LC_ALL, "en_US.utf8");
 #ifdef Q_OS_WIN
+    if (argc == 2 && (QByteArray(argv[1]) == "--version" || QByteArray(argv[1]) == "-v")) {
+        std::printf("%s %s\n", "蓝桥", qUtf8Printable(BUILD_VERSION_STRING));
+        return 0;
+    }
     if (argc == 2 && QByteArray(argv[1]) == "--check-name-service") {
         QCoreApplication probe(argc, argv);
         configureWindowsTrust();

@@ -218,7 +218,7 @@ DataTransferModel::getFileIdFromInteractionId(const QString& interactionId)
 QString
 DataTransferModel::createDefaultDirectory()
 {
-    auto defaultDirectory = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation) + "/Jami";
+    auto defaultDirectory = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation) + "/蓝桥";
     QDir dir(defaultDirectory);
     if (!dir.exists())
         dir.mkpath(".");

@@ -35,6 +35,7 @@ Item {
 
     property var accountCreationInputParaObject: ({})
 
+    property bool passwordLogin: false
     function setUpAccountCreationInputPara(inputPara) {
         JamiQmlUtils.accountCreationInputParaObject = {};
         Object.assign(JamiQmlUtils.accountCreationInputParaObject, inputPara);

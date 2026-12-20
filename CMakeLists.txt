@@ -1221,7 +1221,7 @@ if(MSVC)
   endif()
 
   # executable name
-  set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME "Jami")
+  set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME "LanQiao")
 elseif (NOT APPLE)
   list(APPEND CLIENT_LIBS
     ${QT_LIBS}

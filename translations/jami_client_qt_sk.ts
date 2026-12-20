@@ -638,8 +638,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="38"/>
-        <source>Jami is a universal communication platform, with privacy as its foundation, that relies on a free distributed network for everyone.</source>
-        <translation>Jami je univerzálna komunikačná platforma, ktorá je založená na súkromiu a ktorá sa opiera o bezplatnú distribuovanú sieť pre každého.</translation>
+        <source>蓝桥 is a universal communication platform, with privacy as its foundation, that relies on a free distributed network for everyone.</source>
+        <translation>蓝桥 je univerzálna komunikačná platforma, ktorá je založená na súkromiu a ktorá sa opiera o bezplatnú distribuovanú sieť pre každého.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="39"/>
@@ -654,8 +654,8 @@
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="45"/>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="909"/>
-        <source>Jami daemon (jamid) reconnection is in progress. Please wait…</source>
-        <translation>Prebieha opätovné pripojenie služby Jami (jamid). Počkajte prosím…</translation>
+        <source>蓝桥 daemon reconnection is in progress. Please wait…</source>
+        <translation>Prebieha opätovné pripojenie služby 蓝桥. Počkajte prosím…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="33"/>
@@ -669,8 +669,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="59"/>
-        <source>Jami has recovered from a crash. Do you want to send a crash report to help fix the issue?</source>
-        <translation>Jami sa zotavil z pádu. Chcete odoslať správu o páde, aby ste pomohli problém vyriešiť?</translation>
+        <source>蓝桥 has recovered from a crash. Do you want to send a crash report to help fix the issue?</source>
+        <translation>蓝桥 sa zotavil z pádu. Chcete odoslať správu o páde, aby ste pomohli problém vyriešiť?</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="63"/>
@@ -1203,7 +1203,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="233"/>
-        <source>Add **%1** on Jami!
+        <source>Add **%1** on 蓝桥!
  Account ID: ```%2```</source>
         <translation type="unfinished"/>
     </message>
@@ -1229,7 +1229,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="242"/>
-        <source>A bot account is a regular Jami account with additional properties.</source>
+        <source>A bot account is a regular 蓝桥 account with additional properties.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -1251,8 +1251,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="248"/>
-        <source>Expose local TCP services or a local folder over Jami so trusted contacts can reach them as if they were running on their own machine.</source>
-        <translation>Sprístupnite miestne služby TCP alebo miestny priečinok cez Jami, aby k nim dôveryhodné kontakty mohli pristupovať, akoby bežali na ich vlastnom počítači.</translation>
+        <source>Expose local TCP services or a local folder over 蓝桥 so trusted contacts can reach them as if they were running on their own machine.</source>
+        <translation>Sprístupnite miestne služby TCP alebo miestny priečinok cez 蓝桥, aby k nim dôveryhodné kontakty mohli pristupovať, akoby bežali na ich vlastnom počítači.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="250"/>
@@ -1317,7 +1317,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="262"/>
-        <source>Suggest a fixed port for peers. If busy, Jami uses a random port.</source>
+        <source>Suggest a fixed port for peers. If busy, 蓝桥 uses a random port.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -1743,8 +1743,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="531"/>
-        <source>You can choose a username to help others more easily find and reach you on Jami.</source>
-        <translation>Môžete si vybrať uživatelské meno, ktoré pomôže iným ľahko nájsť a dostať sa k vám na Jami.</translation>
+        <source>You can choose a username to help others more easily find and reach you on 蓝桥.</source>
+        <translation>Môžete si vybrať uživatelské meno, ktoré pomôže iným ľahko nájsť a dostať sa k vám na 蓝桥.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="548"/>
@@ -1803,8 +1803,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="646"/>
-        <source>Start a local HTTP server that external applications can use to interact with Jami</source>
-        <translation>Spustiť miestny HTTP server, ktorý môžu externé aplikácie použiť na interakciu s Jami</translation>
+        <source>Start a local HTTP server that external applications can use to interact with 蓝桥</source>
+        <translation>Spustiť miestny HTTP server, ktorý môžu externé aplikácie použiť na interakciu s 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="647"/>
@@ -1848,8 +1848,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="690"/>
-        <source>A new version of the Jami application is available. Do you want to update now? To continue, click Update.</source>
-        <translation>Je dostupná nová verzia aplikácie Jami. Chcete aktualizovať teraz? Pokračujte kliknutím na Aktualizovať.</translation>
+        <source>A new version of the 蓝桥 application is available. Do you want to update now? To continue, click Update.</source>
+        <translation>Je dostupná nová verzia aplikácie 蓝桥. Chcete aktualizovať teraz? Pokračujte kliknutím na Aktualizovať.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="691"/>
@@ -1908,8 +1908,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="795"/>
-        <source>There are no extensions for the platform to display in the Jami Extension Store. Please try again later.</source>
-        <translation>V obchode s rozšíreniami Jami nie sú pre túto platformu žiadne rozšírenia na zobrazenie. Skúste to prosím neskôr.</translation>
+        <source>There are no extensions for the platform to display in the 蓝桥 Extension Store. Please try again later.</source>
+        <translation>V obchode s rozšíreniami 蓝桥 nie sú pre túto platformu žiadne rozšírenia na zobrazenie. Skúste to prosím neskôr.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="918"/>
@@ -2362,9 +2362,9 @@
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="44"/>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="910"/>
-        <source>An error occurred while reconnecting to the Jami daemon (jamid).
+        <source>An error occurred while reconnecting to the 蓝桥 daemon.
 The application will now exit.</source>
-        <translation>Pri opätovnom pripojení k službe Jami (jamid) došlo k chybe.
+        <translation>Pri opätovnom pripojení k službe 蓝桥 došlo k chybe.
 Aplikácia sa teraz ukončí.</translation>
     </message>
     <message>
@@ -2384,9 +2384,9 @@ Aplikácia sa teraz ukončí.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="538"/>
-        <source>Do you want to create a Jami account without a username?
+        <source>Do you want to create a 蓝桥 account without a username?
 If yes, only a randomly generated 40-character identifier will be assigned to the account.</source>
-        <translation>Chcete vytvoriť účet Jami bez používateľského mena?
+        <translation>Chcete vytvoriť účet 蓝桥 bez používateľského mena?
 Ak áno, účtu sa pridelí iba náhodne vygenerovaný 40-znakový identifikátor.</translation>
     </message>
     <message>
@@ -2503,8 +2503,8 @@ pre synchronizáciu konverzácie…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1059"/>
-        <source>If you enjoy using Jami and believe in our mission, do you want to make a donation?</source>
-        <translation>Ak vás baví používať Jami a veríte v naše poslanie, chcete prispieť?</translation>
+        <source>If you enjoy using 蓝桥 and believe in our mission, do you want to make a donation?</source>
+        <translation>Ak vás baví používať 蓝桥 a veríte v naše poslanie, chcete prispieť?</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1070"/>
@@ -2563,7 +2563,7 @@ pre synchronizáciu konverzácie…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="857"/>
-        <source>Share freely and privately with Jami</source>
+        <source>Share freely and privately with 蓝桥</source>
         <translation>Sdíľajte sa s Jamiom voľne a súkromne</translation>
     </message>
     <message>
@@ -3324,13 +3324,13 @@ pre synchronizáciu konverzácie…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="567"/>
-        <source>Your Jami account is registered only on this device as an archive containing the keys of your account. Access to this archive can be protected with a password.</source>
-        <translation>Váš účet Jami je registrovaný iba na tomto zariadení ako archív obsahujúci kľúče vášho účtu. Prístup k tomuto archívu môže byť chránený heslom.</translation>
+        <source>Your 蓝桥 account is registered only on this device as an archive containing the keys of your account. Access to this archive can be protected with a password.</source>
+        <translation>Váš účet 蓝桥 je registrovaný iba na tomto zariadení ako archív obsahujúci kľúče vášho účtu. Prístup k tomuto archívu môže byť chránený heslom.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="569"/>
-        <source>This Jami account exists only on this device. The account will be lost if this device is lost or the application is uninstalled. It is recommended to make a backup of this account.</source>
-        <translation>Tento účet Jami existuje iba na tomto zariadení. Účet sa stratí, ak sa toto zariadenie stratí alebo sa aplikácia odinštaluje. Odporúča sa vytvoriť zálohu tohto účtu.</translation>
+        <source>This 蓝桥 account exists only on this device. The account will be lost if this device is lost or the application is uninstalled. It is recommended to make a backup of this account.</source>
+        <translation>Tento účet 蓝桥 existuje iba na tomto zariadení. Účet sa stratí, ak sa toto zariadenie stratí alebo sa aplikácia odinštaluje. Odporúča sa vytvoriť zálohu tohto účtu.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="576"/>
@@ -3454,8 +3454,8 @@ pre synchronizáciu konverzácie…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="347"/>
-        <source>Jami account (*.jac)</source>
-        <translation>Účet Jami (*.jac)</translation>
+        <source>蓝桥 account (*.jac)</source>
+        <translation>Účet 蓝桥 (*.jac)</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="357"/>
@@ -3658,8 +3658,8 @@ Polohu ostatných členov možno stále prijímať.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="566"/>
-        <source>A chosen username can help to be found more easily on Jami. If a username is not chosen, a randomly generated 40-character identifier will be assigned to this account as a username. It is more difficult to be found and reached with this identifier.</source>
-        <translation>Zvolené používateľské meno môže pomôcť k ľahšiemu nájdeniu na Jami. Ak používateľské meno nezvolíte, tomuto účtu sa ako používateľské meno pridelí náhodne vygenerovaný 40-znakový identifikátor. S týmto identifikátorom je ťažšie vás nájsť a kontaktovať.</translation>
+        <source>A chosen username can help to be found more easily on 蓝桥. If a username is not chosen, a randomly generated 40-character identifier will be assigned to this account as a username. It is more difficult to be found and reached with this identifier.</source>
+        <translation>Zvolené používateľské meno môže pomôcť k ľahšiemu nájdeniu na 蓝桥. Ak používateľské meno nezvolíte, tomuto účtu sa ako používateľské meno pridelí náhodne vygenerovaný 40-znakový identifikátor. S týmto identifikátorom je ťažšie vás nájsť a kontaktovať.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="568"/>
@@ -3688,8 +3688,8 @@ Polohu ostatných členov možno stále prijímať.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="593"/>
-        <source>A Jami account is created and stored locally only on this device, as an archive containing your account keys. Access to this archive can optionally be protected with a password.</source>
-        <translation>Účet Jami sa vytvára a ukladá lokálne iba na tomto zariadení ako archív obsahujúci kľúče vášho účtu. Prístup k tomuto archívu možno voliteľne chrániť heslom.</translation>
+        <source>A 蓝桥 account is created and stored locally only on this device, as an archive containing your account keys. Access to this archive can optionally be protected with a password.</source>
+        <translation>Účet 蓝桥 sa vytvára a ukladá lokálne iba na tomto zariadení ako archív obsahujúci kľúče vášho účtu. Prístup k tomuto archívu možno voliteľne chrániť heslom.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="596"/>
@@ -3809,8 +3809,8 @@ Polohu ostatných členov možno stále prijímať.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="697"/>
-        <source>This will replace the Release version with the Beta version on this device. The latest Release version can always be downloaded from the Jami website.</source>
-        <translation>Týmto sa na tomto zariadení nahradí verzia Release verziou Beta. Najnovšiu verziu Release možno vždy stiahnuť z webu Jami.</translation>
+        <source>This will replace the Release version with the Beta version on this device. The latest Release version can always be downloaded from the 蓝桥 website.</source>
+        <translation>Týmto sa na tomto zariadení nahradí verzia Release verziou Beta. Najnovšiu verziu Release možno vždy stiahnuť z webu 蓝桥.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="699"/>
@@ -3954,8 +3954,8 @@ Keď budete pripravení, naskenujte QR kód.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="794"/>
-        <source>The Jami Extension Store is currently unavailable. Please try again later.</source>
-        <translation>Obchod s rozšíreniami Jami je momentálne nedostupný. Skúste to prosím neskôr.</translation>
+        <source>The 蓝桥 Extension Store is currently unavailable. Please try again later.</source>
+        <translation>Obchod s rozšíreniami 蓝桥 je momentálne nedostupný. Skúste to prosím neskôr.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="816"/>
@@ -4009,8 +4009,8 @@ Keď budete pripravení, naskenujte QR kód.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="853"/>
-        <source>Create Jami account</source>
-        <translation>Vytvorte účet Jami</translation>
+        <source>Create 蓝桥 account</source>
+        <translation>Vytvorte účet 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="895"/>
@@ -4179,13 +4179,13 @@ Keď budete pripravení, naskenujte QR kód.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1017"/>
-        <source>Share your Jami identifier in order to be contacted more easily!</source>
-        <translation>Zdieľajte svoj identifikátor Jami, aby vás bolo možné ľahšie kontaktovať!</translation>
+        <source>Share your 蓝桥 identifier in order to be contacted more easily!</source>
+        <translation>Zdieľajte svoj identifikátor 蓝桥, aby vás bolo možné ľahšie kontaktovať!</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1018"/>
-        <source>Jami identity</source>
-        <translation>Identifikácia Jami</translation>
+        <source>蓝桥 identity</source>
+        <translation>Identifikácia 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1019"/>
@@ -4204,8 +4204,8 @@ Keď budete pripravení, naskenujte QR kód.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1026"/>
-        <source>Enabling your account allows you to be contacted on Jami</source>
-        <translation>Ak chcete mať účet, môžete byť kontaktovaný na Jami.</translation>
+        <source>Enabling your account allows you to be contacted on 蓝桥</source>
+        <translation>Ak chcete mať účet, môžete byť kontaktovaný na 蓝桥.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1036"/>
@@ -4349,8 +4349,8 @@ Keď budete pripravení, naskenujte QR kód.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1138"/>
-        <source>Open the advice popup that contains information about Jami</source>
-        <translation>Otvoriť vyskakovacie okno s radami obsahujúce informácie o Jami</translation>
+        <source>Open the advice popup that contains information about 蓝桥</source>
+        <translation>Otvoriť vyskakovacie okno s radami obsahujúce informácie o 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1139"/>
@@ -4399,8 +4399,8 @@ Keď budete pripravení, naskenujte QR kód.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1148"/>
-        <source>Tips to help you use Jami more effectively</source>
-        <translation>Tipy, ktoré vám pomôžu používať Jami efektívnejšie</translation>
+        <source>Tips to help you use 蓝桥 more effectively</source>
+        <translation>Tipy, ktoré vám pomôžu používať 蓝桥 efektívnejšie</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1149"/>
@@ -4899,8 +4899,8 @@ Potvrďte prosím import na novom zariadení.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="854"/>
-        <source>Create new Jami account</source>
-        <translation>Vytvorte nový účet Jami</translation>
+        <source>Create new 蓝桥 account</source>
+        <translation>Vytvorte nový účet 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="855"/>
@@ -4909,8 +4909,8 @@ Potvrďte prosím import na novom zariadení.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="856"/>
-        <source>About Jami</source>
-        <translation>O programe Jami</translation>
+        <source>About 蓝桥</source>
+        <translation>O programe 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="858"/>
@@ -4919,13 +4919,13 @@ Potvrďte prosím import na novom zariadení.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="859"/>
-        <source>Use existing Jami account</source>
-        <translation>Použite existujúci účet Jami</translation>
+        <source>Use existing 蓝桥 account</source>
+        <translation>Použite existujúci účet 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="860"/>
-        <source>Welcome to Jami</source>
-        <translation>Vitajte v Jami</translation>
+        <source>Welcome to 蓝桥</source>
+        <translation>Vitajte v 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="864"/>
@@ -5062,8 +5062,8 @@ Potvrďte prosím import na novom zariadení.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="741"/>
-        <source>Import Jami account from local archive file.</source>
-        <translation>Importujte účet Jami z miestneho archívu.</translation>
+        <source>Import 蓝桥 account from local archive file.</source>
+        <translation>Importujte účet 蓝桥 z miestneho archívu.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="945"/>
@@ -5358,8 +5358,8 @@ Potvrďte prosím import na novom zariadení.</translation>
     </message>
     <message>
         <location filename="../src/app/mainapplication.cpp" line="557"/>
-        <source>&amp;Show Jami</source>
-        <translation>&amp;Show Jami</translation>
+        <source>&amp;Show 蓝桥</source>
+        <translation>&amp;Show 蓝桥</translation>
     </message>
 </context>
 <context>
@@ -5959,8 +5959,8 @@ Potvrďte prosím import na novom zariadení.</translation>
     </message>
     <message>
         <location filename="../src/app/utils.cpp" line="605"/>
-        <source>This is a list of people who have made a significant investment of time, with useful results, into Jami. Any such contributors who want to be added to the list should contact us.</source>
-        <translation>Toto je zoznam ľudí, ktorí venovali značné množstvo času s užitočnými výsledkami do Jami. Takíto prispievatelia, ktorí chcú byť pridaní do zoznamu, by nás mali kontaktovať.</translation>
+        <source>This is a list of people who have made a significant investment of time, with useful results, into the upstream project. Any such contributors who want to be added to the list should contact us.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/linkdevicemodel.cpp" line="63"/>
@@ -6066,13 +6066,13 @@ Potvrďte prosím import na novom zariadení.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="87"/>
-        <source>What does Jami mean?</source>
-        <translation>Čo znamená Jami?</translation>
+        <source>How can I send a message to myself?</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="89"/>
-        <source>The choice of the name Jami was inspired by the Swahili word “jamii”, which means “community” as a noun and “together” as an adverb.</source>
-        <translation>Voľba názvu Jami bola inšpirovaná svahilským slovom „jamii“, ktoré znamená „komunita“ ako podstatné meno a „spolu“ ako príslovku.</translation>
+        <source>Open your own entry at the top of the conversation list to share messages and files between your devices.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="93"/>
@@ -6101,7 +6101,7 @@ Potvrďte prosím import na novom zariadení.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="101"/>
-        <source>Jami is distributed and your account is only stored locally on your device. If you lose your password or your local account data, you WILL NOT be able to recover your account if you did not back it up earlier.</source>
+        <source>蓝桥 is distributed and your account is only stored locally on your device. If you lose your password or your local account data, you WILL NOT be able to recover your account if you did not back it up earlier.</source>
         <translation>Ako sa uvádza v článku 1 písm. a) a b) sa vaše konto uloží len lokálne na vašom zariadení.</translation>
     </message>
     <message>
@@ -6116,23 +6116,23 @@ Potvrďte prosím import na novom zariadení.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="110"/>
-        <source>What is a Jami account?</source>
-        <translation>Čo je to účet Jami?</translation>
+        <source>What is a 蓝桥 account?</source>
+        <translation>Čo je to účet 蓝桥?</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="112"/>
-        <source>A Jami account is an asymmetric encryption key. Your account is identified by a Jami ID, which is a fingerprint of your public key.</source>
+        <source>A 蓝桥 account is an asymmetric encryption key. Your account is identified by a 蓝桥 ID, which is a fingerprint of your public key.</source>
         <translation>Ako sa uvádza v článku 1 písm. a) a b) sa v tomto článku uvádza, že ak sa používate ako používateľ, môžete si vybrať:</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="116"/>
-        <source>What information do I need to provide to create a Jami account?</source>
-        <translation>Aké informácie potrebujem poskytnúť na vytvorenie účtu Jami?</translation>
+        <source>What information do I need to provide to create a 蓝桥 account?</source>
+        <translation>Aké informácie potrebujem poskytnúť na vytvorenie účtu 蓝桥?</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="118"/>
-        <source>When you create a new Jami account, you do not have to provide any private information like an email, address, or phone number.</source>
-        <translation>Keď vytvoríte nový účet Jami, nemusíte poskytovať žiadne osobné informácie, ako je e-mailová adresa, adresa alebo telefónne číslo.</translation>
+        <source>When you create a new 蓝桥 account, you do not have to provide any private information like an email, address, or phone number.</source>
+        <translation>Keď vytvoríte nový účet 蓝桥, nemusíte poskytovať žiadne osobné informácie, ako je e-mailová adresa, adresa alebo telefónne číslo.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="122"/>
@@ -6141,7 +6141,7 @@ Potvrďte prosím import na novom zariadení.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="124"/>
-        <source>With Jami, your account is stored in a directory on your device. The password is only used to encrypt your account in order to protect you from someone who has physical access to your device.</source>
+        <source>With 蓝桥, your account is stored in a directory on your device. The password is only used to encrypt your account in order to protect you from someone who has physical access to your device.</source>
         <translation>Pri Jamí sa váš účet ukladá v adresári na vašom zariadení. heslo sa používa len na šifrovanie vášho účtu, aby vás ochránil pred niekým, kto má fyzický prístup k vašemu zariadeniu.</translation>
     </message>
     <message>
@@ -6166,8 +6166,8 @@ Potvrďte prosím import na novom zariadení.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="131"/>
-        <source>The most permanent, secure identifier is your Jami ID, but since these are difficult to use for some people, you also have the option of registering a username.</source>
-        <translation>Najtrvalším a najbezpečnejším identifikátorom je vaše identifikátor Jami, ale keďže je pre niektorých ľudí ťažké ich použiť, máte možnosť zaregistrovať používateľské meno.</translation>
+        <source>The most permanent, secure identifier is your 蓝桥 ID, but since these are difficult to use for some people, you also have the option of registering a username.</source>
+        <translation>Najtrvalším a najbezpečnejším identifikátorom je vaše identifikátor 蓝桥, ale keďže je pre niektorých ľudí ťažké ich použiť, máte možnosť zaregistrovať používateľské meno.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="135"/>

@@ -84,10 +84,10 @@ TipsModel::reset()
     tips_.append({{"id", "0"}, {"title", tr("Customize")}, {"desc", ""}, {"type", "customize"}});
     tips_.append({{"id", "13"}, {"title", tr("Backup account")}, {"desc", ""}, {"type", "backup"}});
     tips_.append({{"id", "1"},
-                  {"title", tr("What does Jami mean?")},
+                  {"title", tr("How can I send a message to myself?")},
                   {"desc",
-                   tr("The choice of the name Jami was inspired by the Swahili word “jamii”, which "
-                      "means “community” as a noun and “together” as an adverb.")},
+                   tr("Open your own entry at the top of the conversation list to share messages and files between "
+                      "your devices.")},
                   {"type", "tip"}});
     tips_.append({{"id", "2"},
                   {"title", tr("What is the green dot next to my account?")},
@@ -98,7 +98,7 @@ TipsModel::reset()
     tips_.append({{"id", "3"},
                   {"title", tr("Why should I back up my account?")},
                   {"desc",
-                   tr("Jami is distributed and your account is only stored locally on your device. If "
+                   tr("蓝桥 is distributed and your account is only stored locally on your device. If "
                       "you lose your password or your local account data, you WILL NOT be able to "
                       "recover your account if you did not back it up earlier.")},
                   {"type", "tip"}});
@@ -107,28 +107,28 @@ TipsModel::reset()
                   {"desc", tr("In a call, you can click on “Invite members” to add a contact to a call.")},
                   {"type", "tip"}});
     tips_.append({{"id", "6"},
-                  {"title", tr("What is a Jami account?")},
+                  {"title", tr("What is a 蓝桥 account?")},
                   {"desc",
-                   tr("A Jami account is an asymmetric encryption key. Your account is identified "
-                      "by a Jami ID, which is a fingerprint of your public key.")},
+                   tr("A 蓝桥 account is an asymmetric encryption key. Your account is identified "
+                      "by a 蓝桥 ID, which is a fingerprint of your public key.")},
                   {"type", "tip"}});
     tips_.append({{"id", "7"},
-                  {"title", tr("What information do I need to provide to create a Jami account?")},
+                  {"title", tr("What information do I need to provide to create a 蓝桥 account?")},
                   {"desc",
-                   tr("When you create a new Jami account, you do not have to provide any private "
+                   tr("When you create a new 蓝桥 account, you do not have to provide any private "
                       "information like an email, address, or phone number.")},
                   {"type", "tip"}});
     tips_.append({{"id", "8"},
                   {"title", tr("Why don’t I have to use a password?")},
                   {"desc",
-                   tr("With Jami, your account is stored in a directory on your device. The password "
+                   tr("With 蓝桥, your account is stored in a directory on your device. The password "
                       "is only used to encrypt your account in order to protect you from someone "
                       "who has physical access to your device.")},
                   {"type", "tip"}});
     tips_.append({{"id", "9"},
                   {"title", tr("Why don’t I have to register a username?")},
                   {"desc",
-                   tr("The most permanent, secure identifier is your Jami ID, but since these are difficult "
+                   tr("The most permanent, secure identifier is your 蓝桥 ID, but since these are difficult "
                       "to use for some people, you also have the option of registering a username.")},
                   {"type", "tip"}});
     tips_.append({{"id", "10"},

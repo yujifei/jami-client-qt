@@ -602,9 +602,10 @@ Utils::getProjectCredits()
                             QObject::tr("Media"),
                             QObject::tr("Community Management"),
                             QObject::tr("Special thanks to"),
-                            QObject::tr("This is a list of people who have made a significant investment "
-                                        "of time, with useful results, into Jami. Any such contributors "
-                                        "who want to be added to the list should contact us."));
+                            QObject::tr(
+                                "This is a list of people who have made a significant investment "
+                                "of time, with useful results, into the upstream project. Any such contributors "
+                                "who want to be added to the list should contact us."));
 }
 
 QString

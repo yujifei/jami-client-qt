@@ -638,8 +638,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="38"/>
-        <source>Jami is a universal communication platform, with privacy as its foundation, that relies on a free distributed network for everyone.</source>
-        <translation>Jami bụ usoro nkwukọrịta zuru ụwa ọnụ, na nzuzo dị ka ntọala ya, nke dabere na netwọkụ na-ekesa n&apos;efu maka mmadụ niile.</translation>
+        <source>蓝桥 is a universal communication platform, with privacy as its foundation, that relies on a free distributed network for everyone.</source>
+        <translation>蓝桥 bụ usoro nkwukọrịta zuru ụwa ọnụ, na nzuzo dị ka ntọala ya, nke dabere na netwọkụ na-ekesa n&apos;efu maka mmadụ niile.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="39"/>
@@ -654,8 +654,8 @@
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="45"/>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="909"/>
-        <source>Jami daemon (jamid) reconnection is in progress. Please wait…</source>
-        <translation>Njikọ ọzọ nke Jami daemon (jamid) na-aga n&apos;ihu. Biko chere…</translation>
+        <source>蓝桥 daemon reconnection is in progress. Please wait…</source>
+        <translation>Njikọ ọzọ nke 蓝桥 daemon na-aga n&apos;ihu. Biko chere…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="33"/>
@@ -669,8 +669,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="59"/>
-        <source>Jami has recovered from a crash. Do you want to send a crash report to help fix the issue?</source>
-        <translation>Jami agbakeghachila site na nkwụsị. Ị chọrọ izipu akụkọ nkwụsị iji nyere aka idozi nsogbu ahụ?</translation>
+        <source>蓝桥 has recovered from a crash. Do you want to send a crash report to help fix the issue?</source>
+        <translation>蓝桥 agbakeghachila site na nkwụsị. Ị chọrọ izipu akụkọ nkwụsị iji nyere aka idozi nsogbu ahụ?</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="63"/>
@@ -1203,7 +1203,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="233"/>
-        <source>Add **%1** on Jami!
+        <source>Add **%1** on 蓝桥!
  Account ID: ```%2```</source>
         <translation type="unfinished"/>
     </message>
@@ -1229,7 +1229,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="242"/>
-        <source>A bot account is a regular Jami account with additional properties.</source>
+        <source>A bot account is a regular 蓝桥 account with additional properties.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -1251,8 +1251,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="248"/>
-        <source>Expose local TCP services or a local folder over Jami so trusted contacts can reach them as if they were running on their own machine.</source>
-        <translation>Gosipụta ọrụ TCP mpaghara ma ọ bụ folda mpaghara site na Jami ka kọntaktị a tụkwasịrị obi nwee ike iru ha dịka à ga-asị na ha na-agba n&apos;igwe nke ha.</translation>
+        <source>Expose local TCP services or a local folder over 蓝桥 so trusted contacts can reach them as if they were running on their own machine.</source>
+        <translation>Gosipụta ọrụ TCP mpaghara ma ọ bụ folda mpaghara site na 蓝桥 ka kọntaktị a tụkwasịrị obi nwee ike iru ha dịka à ga-asị na ha na-agba n&apos;igwe nke ha.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="250"/>
@@ -1317,7 +1317,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="262"/>
-        <source>Suggest a fixed port for peers. If busy, Jami uses a random port.</source>
+        <source>Suggest a fixed port for peers. If busy, 蓝桥 uses a random port.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -1743,8 +1743,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="531"/>
-        <source>You can choose a username to help others more easily find and reach you on Jami.</source>
-        <translation>Ị nwere ike ịhọrọ aha njirimara iji nyere ndị ọzọ aka ịchọta gị na Jami.</translation>
+        <source>You can choose a username to help others more easily find and reach you on 蓝桥.</source>
+        <translation>Ị nwere ike ịhọrọ aha njirimara iji nyere ndị ọzọ aka ịchọta gị na 蓝桥.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="548"/>
@@ -1803,8 +1803,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="646"/>
-        <source>Start a local HTTP server that external applications can use to interact with Jami</source>
-        <translation>Malite sava HTTP mpaghara nke ngwa mpụga nwere ike iji soro Jami mkparịta</translation>
+        <source>Start a local HTTP server that external applications can use to interact with 蓝桥</source>
+        <translation>Malite sava HTTP mpaghara nke ngwa mpụga nwere ike iji soro 蓝桥 mkparịta</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="647"/>
@@ -1848,8 +1848,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="690"/>
-        <source>A new version of the Jami application is available. Do you want to update now? To continue, click Update.</source>
-        <translation>Ụdị ọhụrụ nke ngwa Jami dị. Ị chọrọ imelite ugbu a? Iji gaa n&apos;ihu, pịa Melite.</translation>
+        <source>A new version of the 蓝桥 application is available. Do you want to update now? To continue, click Update.</source>
+        <translation>Ụdị ọhụrụ nke ngwa 蓝桥 dị. Ị chọrọ imelite ugbu a? Iji gaa n&apos;ihu, pịa Melite.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="691"/>
@@ -1908,8 +1908,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="795"/>
-        <source>There are no extensions for the platform to display in the Jami Extension Store. Please try again later.</source>
-        <translation>Enweghị ndọtị maka usoroihe iji gosi na Ụlọ Ahịa Ndọtị Jami. Biko nwaa ọzọ ma emechaa.</translation>
+        <source>There are no extensions for the platform to display in the 蓝桥 Extension Store. Please try again later.</source>
+        <translation>Enweghị ndọtị maka usoroihe iji gosi na Ụlọ Ahịa Ndọtị 蓝桥. Biko nwaa ọzọ ma emechaa.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="918"/>
@@ -2362,9 +2362,9 @@
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="44"/>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="910"/>
-        <source>An error occurred while reconnecting to the Jami daemon (jamid).
+        <source>An error occurred while reconnecting to the 蓝桥 daemon.
 The application will now exit.</source>
-        <translation>Njehie mere mgbe a na-ejikọ ọzọ na Jami daemon (jamid).
+        <translation>Njehie mere mgbe a na-ejikọ ọzọ na 蓝桥 daemon.
 Ngwa ahụ ga-apụ ugbu a.</translation>
     </message>
     <message>
@@ -2384,9 +2384,9 @@ Ngwa ahụ ga-apụ ugbu a.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="538"/>
-        <source>Do you want to create a Jami account without a username?
+        <source>Do you want to create a 蓝桥 account without a username?
 If yes, only a randomly generated 40-character identifier will be assigned to the account.</source>
-        <translation>Ị chọrọ imepụta akaụntụ Jami na-enweghị aha njirimara?
+        <translation>Ị chọrọ imepụta akaụntụ 蓝桥 na-enweghị aha njirimara?
 Ọ bụrụ ee, naanị njirimara mkpụrụedemede 40 e mepụtara n&apos;enweghị usoro ka a ga-enye akaụntụ ahụ.</translation>
     </message>
     <message>
@@ -2503,8 +2503,8 @@ ka o jikọọ iji mekọrịta nkata…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1059"/>
-        <source>If you enjoy using Jami and believe in our mission, do you want to make a donation?</source>
-        <translation>Ọ bụrụ na ị na-enwe mmasị iji Jami ma kwenye na ebumnobi anyị, ị chọrọ inye onyinye?</translation>
+        <source>If you enjoy using 蓝桥 and believe in our mission, do you want to make a donation?</source>
+        <translation>Ọ bụrụ na ị na-enwe mmasị iji 蓝桥 ma kwenye na ebumnobi anyị, ị chọrọ inye onyinye?</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1070"/>
@@ -2563,8 +2563,8 @@ ka o jikọọ iji mekọrịta nkata…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="857"/>
-        <source>Share freely and privately with Jami</source>
-        <translation>Gị na Jami na-ekerịta onwe unu</translation>
+        <source>Share freely and privately with 蓝桥</source>
+        <translation>Gị na 蓝桥 na-ekerịta onwe unu</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="888"/>
@@ -3324,13 +3324,13 @@ ka o jikọọ iji mekọrịta nkata…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="567"/>
-        <source>Your Jami account is registered only on this device as an archive containing the keys of your account. Access to this archive can be protected with a password.</source>
-        <translation>E debanyere akaụntụ Jami gị naanị na ngwaọrụ a dịka akụ nchekwa nwere igodo akaụntụ gị. Enwere ike iji paswọọdụ chebe ohere na akụ nchekwa a.</translation>
+        <source>Your 蓝桥 account is registered only on this device as an archive containing the keys of your account. Access to this archive can be protected with a password.</source>
+        <translation>E debanyere akaụntụ 蓝桥 gị naanị na ngwaọrụ a dịka akụ nchekwa nwere igodo akaụntụ gị. Enwere ike iji paswọọdụ chebe ohere na akụ nchekwa a.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="569"/>
-        <source>This Jami account exists only on this device. The account will be lost if this device is lost or the application is uninstalled. It is recommended to make a backup of this account.</source>
-        <translation>Akaụntụ Jami a dị naanị na ngwaọrụ a. Akaụntụ ahụ ga-efu ma ọ bụrụ na ngwaọrụ a furu efu ma ọ bụ wepụ ngwa ahụ. A na-akwado ka i chekwaa akaụntụ a.</translation>
+        <source>This 蓝桥 account exists only on this device. The account will be lost if this device is lost or the application is uninstalled. It is recommended to make a backup of this account.</source>
+        <translation>Akaụntụ 蓝桥 a dị naanị na ngwaọrụ a. Akaụntụ ahụ ga-efu ma ọ bụrụ na ngwaọrụ a furu efu ma ọ bụ wepụ ngwa ahụ. A na-akwado ka i chekwaa akaụntụ a.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="576"/>
@@ -3454,8 +3454,8 @@ ka o jikọọ iji mekọrịta nkata…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="347"/>
-        <source>Jami account (*.jac)</source>
-        <translation>Akaụntụ Jami (*.jac)</translation>
+        <source>蓝桥 account (*.jac)</source>
+        <translation>Akaụntụ 蓝桥 (*.jac)</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="357"/>
@@ -3658,8 +3658,8 @@ A ka nwere ike inweta ọnọdụ ndị òtù ndị ọzọ.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="566"/>
-        <source>A chosen username can help to be found more easily on Jami. If a username is not chosen, a randomly generated 40-character identifier will be assigned to this account as a username. It is more difficult to be found and reached with this identifier.</source>
-        <translation>Aha njirimara a họọrọ nwere ike inye aka ka achọta gị ngwa ngwa na Jami. Ọ bụrụ na a họọghị aha njirimara, a ga-enye akaụntụ a njirimara mkpụrụedemede 40 e mepụtara n&apos;enweghị usoro dịka aha njirimara. Ọ na-esiri ike ịchọta na iru ya site na njirimara a.</translation>
+        <source>A chosen username can help to be found more easily on 蓝桥. If a username is not chosen, a randomly generated 40-character identifier will be assigned to this account as a username. It is more difficult to be found and reached with this identifier.</source>
+        <translation>Aha njirimara a họọrọ nwere ike inye aka ka achọta gị ngwa ngwa na 蓝桥. Ọ bụrụ na a họọghị aha njirimara, a ga-enye akaụntụ a njirimara mkpụrụedemede 40 e mepụtara n&apos;enweghị usoro dịka aha njirimara. Ọ na-esiri ike ịchọta na iru ya site na njirimara a.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="568"/>
@@ -3688,8 +3688,8 @@ A ka nwere ike inweta ọnọdụ ndị òtù ndị ọzọ.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="593"/>
-        <source>A Jami account is created and stored locally only on this device, as an archive containing your account keys. Access to this archive can optionally be protected with a password.</source>
-        <translation>A na-emepụta ma chekwaa akaụntụ Jami naanị na ngwaọrụ a, dịka akụ nchekwa nwere igodo akaụntụ gị. Enwere ike iji paswọọdụ chebe ohere na akụ nchekwa a ma ọ bụrụ uche gị.</translation>
+        <source>A 蓝桥 account is created and stored locally only on this device, as an archive containing your account keys. Access to this archive can optionally be protected with a password.</source>
+        <translation>A na-emepụta ma chekwaa akaụntụ 蓝桥 naanị na ngwaọrụ a, dịka akụ nchekwa nwere igodo akaụntụ gị. Enwere ike iji paswọọdụ chebe ohere na akụ nchekwa a ma ọ bụrụ uche gị.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="596"/>
@@ -3809,8 +3809,8 @@ A ka nwere ike inweta ọnọdụ ndị òtù ndị ọzọ.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="697"/>
-        <source>This will replace the Release version with the Beta version on this device. The latest Release version can always be downloaded from the Jami website.</source>
-        <translation>Nke a ga-eji ụdị Beta dochie ụdị Release na ngwaọrụ a. Enwere ike ibudata ụdị Release kachasị ọhụrụ mgbe niile site na weebụsaịtị Jami.</translation>
+        <source>This will replace the Release version with the Beta version on this device. The latest Release version can always be downloaded from the 蓝桥 website.</source>
+        <translation>Nke a ga-eji ụdị Beta dochie ụdị Release na ngwaọrụ a. Enwere ike ibudata ụdị Release kachasị ọhụrụ mgbe niile site na weebụsaịtị 蓝桥.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="699"/>
@@ -3954,8 +3954,8 @@ Mgbe ị dị njikere, nyochaa koodu QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="794"/>
-        <source>The Jami Extension Store is currently unavailable. Please try again later.</source>
-        <translation>Ụlọ Ahịa Ndọtị Jami adịghị ka ugbu a. Biko nwaa ọzọ ma emechaa.</translation>
+        <source>The 蓝桥 Extension Store is currently unavailable. Please try again later.</source>
+        <translation>Ụlọ Ahịa Ndọtị 蓝桥 adịghị ka ugbu a. Biko nwaa ọzọ ma emechaa.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="816"/>
@@ -4009,8 +4009,8 @@ Mgbe ị dị njikere, nyochaa koodu QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="853"/>
-        <source>Create Jami account</source>
-        <translation>Mepụta akaụntụ Jami</translation>
+        <source>Create 蓝桥 account</source>
+        <translation>Mepụta akaụntụ 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="895"/>
@@ -4179,13 +4179,13 @@ Mgbe ị dị njikere, nyochaa koodu QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1017"/>
-        <source>Share your Jami identifier in order to be contacted more easily!</source>
-        <translation>Kekọrịta njirimara Jami gị ka e wee na-akpọtụrụ gị ngwa ngwa!</translation>
+        <source>Share your 蓝桥 identifier in order to be contacted more easily!</source>
+        <translation>Kekọrịta njirimara 蓝桥 gị ka e wee na-akpọtụrụ gị ngwa ngwa!</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1018"/>
-        <source>Jami identity</source>
-        <translation>Ihe ọmụma Jami</translation>
+        <source>蓝桥 identity</source>
+        <translation>Ihe ọmụma 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1019"/>
@@ -4204,8 +4204,8 @@ Mgbe ị dị njikere, nyochaa koodu QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1026"/>
-        <source>Enabling your account allows you to be contacted on Jami</source>
-        <translation>Ịnye akaụntụ gị na-enye gị ohere ịkpọtụrụ na Jami</translation>
+        <source>Enabling your account allows you to be contacted on 蓝桥</source>
+        <translation>Ịnye akaụntụ gị na-enye gị ohere ịkpọtụrụ na 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1036"/>
@@ -4349,8 +4349,8 @@ Mgbe ị dị njikere, nyochaa koodu QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1138"/>
-        <source>Open the advice popup that contains information about Jami</source>
-        <translation>Mepee popọpụ ndụmọdụ nke nwere ozi gbasara Jami</translation>
+        <source>Open the advice popup that contains information about 蓝桥</source>
+        <translation>Mepee popọpụ ndụmọdụ nke nwere ozi gbasara 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1139"/>
@@ -4399,8 +4399,8 @@ Mgbe ị dị njikere, nyochaa koodu QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1148"/>
-        <source>Tips to help you use Jami more effectively</source>
-        <translation>Ndụmọdụ iji nyere gị aka iji Jami nke ọma karịa</translation>
+        <source>Tips to help you use 蓝桥 more effectively</source>
+        <translation>Ndụmọdụ iji nyere gị aka iji 蓝桥 nke ọma karịa</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1149"/>
@@ -4899,8 +4899,8 @@ Biko kwado mbubata na ngwaọrụ ọhụrụ.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="854"/>
-        <source>Create new Jami account</source>
-        <translation>Mepụta akaụntụ ọhụrụ na Jami</translation>
+        <source>Create new 蓝桥 account</source>
+        <translation>Mepụta akaụntụ ọhụrụ na 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="855"/>
@@ -4909,8 +4909,8 @@ Biko kwado mbubata na ngwaọrụ ọhụrụ.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="856"/>
-        <source>About Jami</source>
-        <translation>Banyere Jami</translation>
+        <source>About 蓝桥</source>
+        <translation>Banyere 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="858"/>
@@ -4919,13 +4919,13 @@ Biko kwado mbubata na ngwaọrụ ọhụrụ.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="859"/>
-        <source>Use existing Jami account</source>
-        <translation>Jiri akaụntụ Jami dị ugbu a</translation>
+        <source>Use existing 蓝桥 account</source>
+        <translation>Jiri akaụntụ 蓝桥 dị ugbu a</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="860"/>
-        <source>Welcome to Jami</source>
-        <translation>Mmadụ Bịa na Jami</translation>
+        <source>Welcome to 蓝桥</source>
+        <translation>Mmadụ Bịa na 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="864"/>
@@ -5062,8 +5062,8 @@ Biko kwado mbubata na ngwaọrụ ọhụrụ.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="741"/>
-        <source>Import Jami account from local archive file.</source>
-        <translation>Bubata akaụntụ Jami site na faịlụ ihe ndekọ mpaghara.</translation>
+        <source>Import 蓝桥 account from local archive file.</source>
+        <translation>Bubata akaụntụ 蓝桥 site na faịlụ ihe ndekọ mpaghara.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="945"/>
@@ -5358,8 +5358,8 @@ Biko kwado mbubata na ngwaọrụ ọhụrụ.</translation>
     </message>
     <message>
         <location filename="../src/app/mainapplication.cpp" line="557"/>
-        <source>&amp;Show Jami</source>
-        <translation>&amp;Show Jami</translation>
+        <source>&amp;Show 蓝桥</source>
+        <translation>&amp;Show 蓝桥</translation>
     </message>
 </context>
 <context>
@@ -5959,8 +5959,8 @@ Biko kwado mbubata na ngwaọrụ ọhụrụ.</translation>
     </message>
     <message>
         <location filename="../src/app/utils.cpp" line="605"/>
-        <source>This is a list of people who have made a significant investment of time, with useful results, into Jami. Any such contributors who want to be added to the list should contact us.</source>
-        <translation>Nke a bụ ndepụta ndị tinyere oge dị ukwuu, jiri nsonaazụ bara uru, na Jami. Ndị ọ bụla nyere aka otú ahụ chọrọ ka a tinye ha na ndepụta kwesịrị ịkpọtụrụ anyị.</translation>
+        <source>This is a list of people who have made a significant investment of time, with useful results, into the upstream project. Any such contributors who want to be added to the list should contact us.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/linkdevicemodel.cpp" line="63"/>
@@ -6066,13 +6066,13 @@ Biko kwado mbubata na ngwaọrụ ọhụrụ.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="87"/>
-        <source>What does Jami mean?</source>
-        <translation>Gịnị ka Jami pụtara?</translation>
+        <source>How can I send a message to myself?</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="89"/>
-        <source>The choice of the name Jami was inspired by the Swahili word “jamii”, which means “community” as a noun and “together” as an adverb.</source>
-        <translation>Nhọrọ aha Jami sitere n&apos;okwu Swahili “jamii”, nke pụtara “obodo” dịka aha na “ọnụ” dịka okwu nkọwa.</translation>
+        <source>Open your own entry at the top of the conversation list to share messages and files between your devices.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="93"/>
@@ -6101,8 +6101,8 @@ Biko kwado mbubata na ngwaọrụ ọhụrụ.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="101"/>
-        <source>Jami is distributed and your account is only stored locally on your device. If you lose your password or your local account data, you WILL NOT be able to recover your account if you did not back it up earlier.</source>
-        <translation>Jami na-ekesa ma akaụntụ gị na-echekwa naanị n&apos;ógbè gị na ngwaọrụ gị. Ọ bụrụ na ị hapụ paswọọdụ gị ma ọ bụ data akaụntụ gị, ị gaghị enwe ike weghachite akaụntụ gị ma ọ bụrụ na ị backed ya tupu.</translation>
+        <source>蓝桥 is distributed and your account is only stored locally on your device. If you lose your password or your local account data, you WILL NOT be able to recover your account if you did not back it up earlier.</source>
+        <translation>蓝桥 na-ekesa ma akaụntụ gị na-echekwa naanị n&apos;ógbè gị na ngwaọrụ gị. Ọ bụrụ na ị hapụ paswọọdụ gị ma ọ bụ data akaụntụ gị, ị gaghị enwe ike weghachite akaụntụ gị ma ọ bụrụ na ị backed ya tupu.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="106"/>
@@ -6116,23 +6116,23 @@ Biko kwado mbubata na ngwaọrụ ọhụrụ.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="110"/>
-        <source>What is a Jami account?</source>
-        <translation>Gịnị bụ akaụntụ Jami?</translation>
+        <source>What is a 蓝桥 account?</source>
+        <translation>Gịnị bụ akaụntụ 蓝桥?</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="112"/>
-        <source>A Jami account is an asymmetric encryption key. Your account is identified by a Jami ID, which is a fingerprint of your public key.</source>
-        <translation>Akaụntụ Jami bụ igodo nzuzo na-enweghị atụ. A na-amata akaụntụ gị site na ID Jami, nke bụ akara mkpịsị aka nke igodo ọha gị.</translation>
+        <source>A 蓝桥 account is an asymmetric encryption key. Your account is identified by a 蓝桥 ID, which is a fingerprint of your public key.</source>
+        <translation>Akaụntụ 蓝桥 bụ igodo nzuzo na-enweghị atụ. A na-amata akaụntụ gị site na ID 蓝桥, nke bụ akara mkpịsị aka nke igodo ọha gị.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="116"/>
-        <source>What information do I need to provide to create a Jami account?</source>
-        <translation>Ozi dị aṅaa ka m ga-enye iji mepụta akaụntụ Jami?</translation>
+        <source>What information do I need to provide to create a 蓝桥 account?</source>
+        <translation>Ozi dị aṅaa ka m ga-enye iji mepụta akaụntụ 蓝桥?</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="118"/>
-        <source>When you create a new Jami account, you do not have to provide any private information like an email, address, or phone number.</source>
-        <translation>Mgbe ị mepụtara akaụntụ Jami ọhụrụ, ọ dịghị mkpa ka ị nye ozi nzuzo dịka email, adreesị, ma ọ bụ nọmba ekwentị.</translation>
+        <source>When you create a new 蓝桥 account, you do not have to provide any private information like an email, address, or phone number.</source>
+        <translation>Mgbe ị mepụtara akaụntụ 蓝桥 ọhụrụ, ọ dịghị mkpa ka ị nye ozi nzuzo dịka email, adreesị, ma ọ bụ nọmba ekwentị.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="122"/>
@@ -6141,8 +6141,8 @@ Biko kwado mbubata na ngwaọrụ ọhụrụ.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="124"/>
-        <source>With Jami, your account is stored in a directory on your device. The password is only used to encrypt your account in order to protect you from someone who has physical access to your device.</source>
-        <translation>Na Jami, a na-echekwa akaụntụ gị na ndekọ na ngwaọrụ gị. A na-eji paswọọdụ ahụ naanị iji mepee akaụntụ gị iji chebe gị pụọ n&apos;aka onye nwere ohere ịnweta ngwaọrụ gị.</translation>
+        <source>With 蓝桥, your account is stored in a directory on your device. The password is only used to encrypt your account in order to protect you from someone who has physical access to your device.</source>
+        <translation>Na 蓝桥, a na-echekwa akaụntụ gị na ndekọ na ngwaọrụ gị. A na-eji paswọọdụ ahụ naanị iji mepee akaụntụ gị iji chebe gị pụọ n&apos;aka onye nwere ohere ịnweta ngwaọrụ gị.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="129"/>
@@ -6166,8 +6166,8 @@ Biko kwado mbubata na ngwaọrụ ọhụrụ.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="131"/>
-        <source>The most permanent, secure identifier is your Jami ID, but since these are difficult to use for some people, you also have the option of registering a username.</source>
-        <translation>Ihe njirimara kachasị adịgide adịgide, nke kachasị echekwa bụ ID Jami gị, mana ebe ọ bụ na ndị mmadụ ụfọdụ na-esiri ike iji ha, ị nwekwara nhọrọ ịdebanye aha njirimara.</translation>
+        <source>The most permanent, secure identifier is your 蓝桥 ID, but since these are difficult to use for some people, you also have the option of registering a username.</source>
+        <translation>Ihe njirimara kachasị adịgide adịgide, nke kachasị echekwa bụ ID 蓝桥 gị, mana ebe ọ bụ na ndị mmadụ ụfọdụ na-esiri ike iji ha, ị nwekwara nhọrọ ịdebanye aha njirimara.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="135"/>

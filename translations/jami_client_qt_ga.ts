@@ -638,8 +638,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="38"/>
-        <source>Jami is a universal communication platform, with privacy as its foundation, that relies on a free distributed network for everyone.</source>
-        <translation>Is ardán cumarsáide uilíoch é Jami, le príobháideacht mar a bhunaíocht, a thabhraíonn ar líonra scaipthe saor in aisce do gach duine.</translation>
+        <source>蓝桥 is a universal communication platform, with privacy as its foundation, that relies on a free distributed network for everyone.</source>
+        <translation>Is ardán cumarsáide uilíoch é 蓝桥, le príobháideacht mar a bhunaíocht, a thabhraíonn ar líonra scaipthe saor in aisce do gach duine.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="39"/>
@@ -654,8 +654,8 @@
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="45"/>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="909"/>
-        <source>Jami daemon (jamid) reconnection is in progress. Please wait…</source>
-        <translation>Tá athcheangal na seirbhíse Jami (jamid) ar siúl. Fan le do thoil…</translation>
+        <source>蓝桥 daemon reconnection is in progress. Please wait…</source>
+        <translation>Tá athcheangal na seirbhíse 蓝桥 ar siúl. Fan le do thoil…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="33"/>
@@ -669,8 +669,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="59"/>
-        <source>Jami has recovered from a crash. Do you want to send a crash report to help fix the issue?</source>
-        <translation>Tháinig Jami chuige féin tar éis tuairteála. Ar mhaith leat tuairisc tuairteála a sheoladh chun cabhrú leis an bhfadhb a réiteach?</translation>
+        <source>蓝桥 has recovered from a crash. Do you want to send a crash report to help fix the issue?</source>
+        <translation>Tháinig 蓝桥 chuige féin tar éis tuairteála. Ar mhaith leat tuairisc tuairteála a sheoladh chun cabhrú leis an bhfadhb a réiteach?</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="63"/>
@@ -1203,7 +1203,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="233"/>
-        <source>Add **%1** on Jami!
+        <source>Add **%1** on 蓝桥!
  Account ID: ```%2```</source>
         <translation type="unfinished"/>
     </message>
@@ -1229,7 +1229,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="242"/>
-        <source>A bot account is a regular Jami account with additional properties.</source>
+        <source>A bot account is a regular 蓝桥 account with additional properties.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -1251,8 +1251,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="248"/>
-        <source>Expose local TCP services or a local folder over Jami so trusted contacts can reach them as if they were running on their own machine.</source>
-        <translation>Nochtaigh seirbhísí TCP áitiúla nó fillteán áitiúil trí Jami ionas gur féidir le teagmhálacha iontaofa rochtain a fháil orthu amhail is dá mbeidís ag rith ar a meaisín féin.</translation>
+        <source>Expose local TCP services or a local folder over 蓝桥 so trusted contacts can reach them as if they were running on their own machine.</source>
+        <translation>Nochtaigh seirbhísí TCP áitiúla nó fillteán áitiúil trí 蓝桥 ionas gur féidir le teagmhálacha iontaofa rochtain a fháil orthu amhail is dá mbeidís ag rith ar a meaisín féin.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="250"/>
@@ -1317,7 +1317,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="262"/>
-        <source>Suggest a fixed port for peers. If busy, Jami uses a random port.</source>
+        <source>Suggest a fixed port for peers. If busy, 蓝桥 uses a random port.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -1743,8 +1743,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="531"/>
-        <source>You can choose a username to help others more easily find and reach you on Jami.</source>
-        <translation>Is féidir leat ainm úsáideora a roghnú chun cabhrú le daoine eile teacht ar do shon agus teagmháil a dhéanamh leat níos éasca ar Jami.</translation>
+        <source>You can choose a username to help others more easily find and reach you on 蓝桥.</source>
+        <translation>Is féidir leat ainm úsáideora a roghnú chun cabhrú le daoine eile teacht ar do shon agus teagmháil a dhéanamh leat níos éasca ar 蓝桥.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="548"/>
@@ -1803,8 +1803,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="646"/>
-        <source>Start a local HTTP server that external applications can use to interact with Jami</source>
-        <translation>Tosaigh freastalaí HTTP áitiúil ar féidir le feidhmchláir sheachtracha a úsáid chun idirghníomhú le Jami</translation>
+        <source>Start a local HTTP server that external applications can use to interact with 蓝桥</source>
+        <translation>Tosaigh freastalaí HTTP áitiúil ar féidir le feidhmchláir sheachtracha a úsáid chun idirghníomhú le 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="647"/>
@@ -1848,8 +1848,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="690"/>
-        <source>A new version of the Jami application is available. Do you want to update now? To continue, click Update.</source>
-        <translation>Tá leagan nua den fheidhmchlár Jami ar fáil. Ar mhaith leat nuashonrú anois? Chun leanúint ar aghaidh, cliceáil Nuashonraigh.</translation>
+        <source>A new version of the 蓝桥 application is available. Do you want to update now? To continue, click Update.</source>
+        <translation>Tá leagan nua den fheidhmchlár 蓝桥 ar fáil. Ar mhaith leat nuashonrú anois? Chun leanúint ar aghaidh, cliceáil Nuashonraigh.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="691"/>
@@ -1908,8 +1908,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="795"/>
-        <source>There are no extensions for the platform to display in the Jami Extension Store. Please try again later.</source>
-        <translation>Níl aon bhreiseán don ardán le taispeáint i Siopa Breiseán Jami. Bain triail eile as níos déanaí le do thoil.</translation>
+        <source>There are no extensions for the platform to display in the 蓝桥 Extension Store. Please try again later.</source>
+        <translation>Níl aon bhreiseán don ardán le taispeáint i Siopa Breiseán 蓝桥. Bain triail eile as níos déanaí le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="918"/>
@@ -2362,9 +2362,9 @@
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="44"/>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="910"/>
-        <source>An error occurred while reconnecting to the Jami daemon (jamid).
+        <source>An error occurred while reconnecting to the 蓝桥 daemon.
 The application will now exit.</source>
-        <translation>Tharla earráid agus athcheangal á dhéanamh leis an tseirbhís Jami (jamid).
+        <translation>Tharla earráid agus athcheangal á dhéanamh leis an tseirbhís 蓝桥.
 Éireoidh an feidhmchlár as anois.</translation>
     </message>
     <message>
@@ -2384,9 +2384,9 @@ The application will now exit.</source>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="538"/>
-        <source>Do you want to create a Jami account without a username?
+        <source>Do you want to create a 蓝桥 account without a username?
 If yes, only a randomly generated 40-character identifier will be assigned to the account.</source>
-        <translation>Ar mhaith leat cuntas Jami a chruthú gan ainm úsáideora?
+        <translation>Ar mhaith leat cuntas 蓝桥 a chruthú gan ainm úsáideora?
 Más ea, ní shannfar don chuntas ach aitheantóir 40 carachtar a ghintear go randamach.</translation>
     </message>
     <message>
@@ -2503,8 +2503,8 @@ chun ceangal chun an comhrá a shioncronú…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1059"/>
-        <source>If you enjoy using Jami and believe in our mission, do you want to make a donation?</source>
-        <translation>Má bhaineann tú taitneamh as Jami a úsáid agus má chreideann tú inár misean, ar mhaith leat síntiús a thabhairt?</translation>
+        <source>If you enjoy using 蓝桥 and believe in our mission, do you want to make a donation?</source>
+        <translation>Má bhaineann tú taitneamh as 蓝桥 a úsáid agus má chreideann tú inár misean, ar mhaith leat síntiús a thabhairt?</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1070"/>
@@ -2563,8 +2563,8 @@ chun ceangal chun an comhrá a shioncronú…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="857"/>
-        <source>Share freely and privately with Jami</source>
-        <translation>A roinnt go saor in aisce agus go príobháideach le Jami</translation>
+        <source>Share freely and privately with 蓝桥</source>
+        <translation>A roinnt go saor in aisce agus go príobháideach le 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="888"/>
@@ -3324,13 +3324,13 @@ chun ceangal chun an comhrá a shioncronú…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="567"/>
-        <source>Your Jami account is registered only on this device as an archive containing the keys of your account. Access to this archive can be protected with a password.</source>
-        <translation>Tá do chuntas Jami cláraithe ar an ngléas seo amháin mar chartlann a bhfuil eochracha do chuntais inti. Is féidir rochtain ar an gcartlann seo a chosaint le pasfhocal.</translation>
+        <source>Your 蓝桥 account is registered only on this device as an archive containing the keys of your account. Access to this archive can be protected with a password.</source>
+        <translation>Tá do chuntas 蓝桥 cláraithe ar an ngléas seo amháin mar chartlann a bhfuil eochracha do chuntais inti. Is féidir rochtain ar an gcartlann seo a chosaint le pasfhocal.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="569"/>
-        <source>This Jami account exists only on this device. The account will be lost if this device is lost or the application is uninstalled. It is recommended to make a backup of this account.</source>
-        <translation>Níl an cuntas Jami seo ann ach ar an ngléas seo. Caillfear an cuntas má chailltear an gléas seo nó má dhíshuiteáiltear an feidhmchlár. Moltar cúltaca a dhéanamh den chuntas seo.</translation>
+        <source>This 蓝桥 account exists only on this device. The account will be lost if this device is lost or the application is uninstalled. It is recommended to make a backup of this account.</source>
+        <translation>Níl an cuntas 蓝桥 seo ann ach ar an ngléas seo. Caillfear an cuntas má chailltear an gléas seo nó má dhíshuiteáiltear an feidhmchlár. Moltar cúltaca a dhéanamh den chuntas seo.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="576"/>
@@ -3454,8 +3454,8 @@ chun ceangal chun an comhrá a shioncronú…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="347"/>
-        <source>Jami account (*.jac)</source>
-        <translation>Cuntas Jami (*.jac)</translation>
+        <source>蓝桥 account (*.jac)</source>
+        <translation>Cuntas 蓝桥 (*.jac)</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="357"/>
@@ -3658,8 +3658,8 @@ Is féidir suíomh na mball eile a fháil fós.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="566"/>
-        <source>A chosen username can help to be found more easily on Jami. If a username is not chosen, a randomly generated 40-character identifier will be assigned to this account as a username. It is more difficult to be found and reached with this identifier.</source>
-        <translation>Is féidir le hainm úsáideora roghnaithe cabhrú le go n-aimseofar tú níos éasca ar Jami. Mura roghnaítear ainm úsáideora, sannfar aitheantóir 40 carachtar a ghintear go randamach don chuntas seo mar ainm úsáideora. Tá sé níos deacra tú a aimsiú agus teagmháil a dhéanamh leat leis an aitheantóir seo.</translation>
+        <source>A chosen username can help to be found more easily on 蓝桥. If a username is not chosen, a randomly generated 40-character identifier will be assigned to this account as a username. It is more difficult to be found and reached with this identifier.</source>
+        <translation>Is féidir le hainm úsáideora roghnaithe cabhrú le go n-aimseofar tú níos éasca ar 蓝桥. Mura roghnaítear ainm úsáideora, sannfar aitheantóir 40 carachtar a ghintear go randamach don chuntas seo mar ainm úsáideora. Tá sé níos deacra tú a aimsiú agus teagmháil a dhéanamh leat leis an aitheantóir seo.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="568"/>
@@ -3688,8 +3688,8 @@ Is féidir suíomh na mball eile a fháil fós.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="593"/>
-        <source>A Jami account is created and stored locally only on this device, as an archive containing your account keys. Access to this archive can optionally be protected with a password.</source>
-        <translation>Cruthaítear agus stóráiltear cuntas Jami go háitiúil ar an ngléas seo amháin, mar chartlann a bhfuil eochracha do chuntais inti. Is féidir rochtain ar an gcartlann seo a chosaint le pasfhocal go roghnach.</translation>
+        <source>A 蓝桥 account is created and stored locally only on this device, as an archive containing your account keys. Access to this archive can optionally be protected with a password.</source>
+        <translation>Cruthaítear agus stóráiltear cuntas 蓝桥 go háitiúil ar an ngléas seo amháin, mar chartlann a bhfuil eochracha do chuntais inti. Is féidir rochtain ar an gcartlann seo a chosaint le pasfhocal go roghnach.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="596"/>
@@ -3809,8 +3809,8 @@ Is féidir suíomh na mball eile a fháil fós.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="697"/>
-        <source>This will replace the Release version with the Beta version on this device. The latest Release version can always be downloaded from the Jami website.</source>
-        <translation>Cuirfidh sé seo an leagan Beta in ionad an leagain Release ar an ngléas seo. Is féidir an leagan Release is déanaí a íoslódáil i gcónaí ó shuíomh gréasáin Jami.</translation>
+        <source>This will replace the Release version with the Beta version on this device. The latest Release version can always be downloaded from the 蓝桥 website.</source>
+        <translation>Cuirfidh sé seo an leagan Beta in ionad an leagain Release ar an ngléas seo. Is féidir an leagan Release is déanaí a íoslódáil i gcónaí ó shuíomh gréasáin 蓝桥.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="699"/>
@@ -3954,8 +3954,8 @@ Nuair atá tú réidh, scan an cód QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="794"/>
-        <source>The Jami Extension Store is currently unavailable. Please try again later.</source>
-        <translation>Níl Siopa Breiseán Jami ar fáil faoi láthair. Bain triail eile as níos déanaí le do thoil.</translation>
+        <source>The 蓝桥 Extension Store is currently unavailable. Please try again later.</source>
+        <translation>Níl Siopa Breiseán 蓝桥 ar fáil faoi láthair. Bain triail eile as níos déanaí le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="816"/>
@@ -4009,8 +4009,8 @@ Nuair atá tú réidh, scan an cód QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="853"/>
-        <source>Create Jami account</source>
-        <translation>Creidigh cuntas Jami</translation>
+        <source>Create 蓝桥 account</source>
+        <translation>Creidigh cuntas 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="895"/>
@@ -4179,13 +4179,13 @@ Nuair atá tú réidh, scan an cód QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1017"/>
-        <source>Share your Jami identifier in order to be contacted more easily!</source>
-        <translation>Roinn d&apos;aitheantóir Jami chun teagmháil a dhéanamh leat níos éasca!</translation>
+        <source>Share your 蓝桥 identifier in order to be contacted more easily!</source>
+        <translation>Roinn d&apos;aitheantóir 蓝桥 chun teagmháil a dhéanamh leat níos éasca!</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1018"/>
-        <source>Jami identity</source>
-        <translation>Ainmniú Jami</translation>
+        <source>蓝桥 identity</source>
+        <translation>Ainmniú 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1019"/>
@@ -4204,8 +4204,8 @@ Nuair atá tú réidh, scan an cód QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1026"/>
-        <source>Enabling your account allows you to be contacted on Jami</source>
-        <translation>Ceadaíonn sé a chumasú do chuntas a bheith i dteagmháil leat ar Jami</translation>
+        <source>Enabling your account allows you to be contacted on 蓝桥</source>
+        <translation>Ceadaíonn sé a chumasú do chuntas a bheith i dteagmháil leat ar 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1036"/>
@@ -4349,8 +4349,8 @@ Nuair atá tú réidh, scan an cód QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1138"/>
-        <source>Open the advice popup that contains information about Jami</source>
-        <translation>Oscail an preabfhuinneog chomhairle ina bhfuil faisnéis faoi Jami</translation>
+        <source>Open the advice popup that contains information about 蓝桥</source>
+        <translation>Oscail an preabfhuinneog chomhairle ina bhfuil faisnéis faoi 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1139"/>
@@ -4399,8 +4399,8 @@ Nuair atá tú réidh, scan an cód QR.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1148"/>
-        <source>Tips to help you use Jami more effectively</source>
-        <translation>Leideanna chun cabhrú leat Jami a úsáid níos éifeachtaí</translation>
+        <source>Tips to help you use 蓝桥 more effectively</source>
+        <translation>Leideanna chun cabhrú leat 蓝桥 a úsáid níos éifeachtaí</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1149"/>
@@ -4899,8 +4899,8 @@ Deimhnigh an iompórtáil ar an ngléas nua le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="854"/>
-        <source>Create new Jami account</source>
-        <translation>Cunntas Jami nua a chruthú</translation>
+        <source>Create new 蓝桥 account</source>
+        <translation>Cunntas 蓝桥 nua a chruthú</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="855"/>
@@ -4909,8 +4909,8 @@ Deimhnigh an iompórtáil ar an ngléas nua le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="856"/>
-        <source>About Jami</source>
-        <translation>Maidir le Jami</translation>
+        <source>About 蓝桥</source>
+        <translation>Maidir le 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="858"/>
@@ -4919,13 +4919,13 @@ Deimhnigh an iompórtáil ar an ngléas nua le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="859"/>
-        <source>Use existing Jami account</source>
-        <translation>Úsáid cuntas Jami atá ann cheana féin</translation>
+        <source>Use existing 蓝桥 account</source>
+        <translation>Úsáid cuntas 蓝桥 atá ann cheana féin</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="860"/>
-        <source>Welcome to Jami</source>
-        <translation>Fáilte go Jami</translation>
+        <source>Welcome to 蓝桥</source>
+        <translation>Fáilte go 蓝桥</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="864"/>
@@ -5062,8 +5062,8 @@ Deimhnigh an iompórtáil ar an ngléas nua le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="741"/>
-        <source>Import Jami account from local archive file.</source>
-        <translation>Cúltas Jami a allmhairí ó charrlann archiv áitiúil.</translation>
+        <source>Import 蓝桥 account from local archive file.</source>
+        <translation>Cúltas 蓝桥 a allmhairí ó charrlann archiv áitiúil.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="945"/>
@@ -5358,8 +5358,8 @@ Deimhnigh an iompórtáil ar an ngléas nua le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/mainapplication.cpp" line="557"/>
-        <source>&amp;Show Jami</source>
-        <translation>&amp;Show Jami</translation>
+        <source>&amp;Show 蓝桥</source>
+        <translation>&amp;Show 蓝桥</translation>
     </message>
 </context>
 <context>
@@ -5959,8 +5959,8 @@ Deimhnigh an iompórtáil ar an ngléas nua le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/utils.cpp" line="605"/>
-        <source>This is a list of people who have made a significant investment of time, with useful results, into Jami. Any such contributors who want to be added to the list should contact us.</source>
-        <translation>Seo liosta daoine a rinne infheistíocht shuntasach ama, le torthaí úsáideacha, i Jami. Ba chóir d&apos;aon ranníocóir den sórt sin ar mhaith leis a chur leis an liosta teagmháil a dhéanamh linn.</translation>
+        <source>This is a list of people who have made a significant investment of time, with useful results, into the upstream project. Any such contributors who want to be added to the list should contact us.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/linkdevicemodel.cpp" line="63"/>
@@ -6066,13 +6066,13 @@ Deimhnigh an iompórtáil ar an ngléas nua le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="87"/>
-        <source>What does Jami mean?</source>
-        <translation>Cad a chiallaíonn Jami?</translation>
+        <source>How can I send a message to myself?</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="89"/>
-        <source>The choice of the name Jami was inspired by the Swahili word “jamii”, which means “community” as a noun and “together” as an adverb.</source>
-        <translation>Spreag rogha an ainm Jami an focal Svahaílise “jamii”, a chiallaíonn “pobal” mar ainmfhocal agus “le chéile” mar dhobhriathar.</translation>
+        <source>Open your own entry at the top of the conversation list to share messages and files between your devices.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="93"/>
@@ -6101,8 +6101,8 @@ Deimhnigh an iompórtáil ar an ngléas nua le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="101"/>
-        <source>Jami is distributed and your account is only stored locally on your device. If you lose your password or your local account data, you WILL NOT be able to recover your account if you did not back it up earlier.</source>
-        <translation>Tá Jami dháileadh agus tá do chuntas a stóráil go háitiúil ar do ghléas amháin. Má chailleann tú do phasfhocal nó do chuid sonraí cuntas áitiúil, ní bheidh tú in ann do chuntas a aisghabháil mura ndearna tú bacadh suas é níos luaithe.</translation>
+        <source>蓝桥 is distributed and your account is only stored locally on your device. If you lose your password or your local account data, you WILL NOT be able to recover your account if you did not back it up earlier.</source>
+        <translation>Tá 蓝桥 dháileadh agus tá do chuntas a stóráil go háitiúil ar do ghléas amháin. Má chailleann tú do phasfhocal nó do chuid sonraí cuntas áitiúil, ní bheidh tú in ann do chuntas a aisghabháil mura ndearna tú bacadh suas é níos luaithe.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="106"/>
@@ -6116,23 +6116,23 @@ Deimhnigh an iompórtáil ar an ngléas nua le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="110"/>
-        <source>What is a Jami account?</source>
-        <translation>Cad é cuntas Jami?</translation>
+        <source>What is a 蓝桥 account?</source>
+        <translation>Cad é cuntas 蓝桥?</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="112"/>
-        <source>A Jami account is an asymmetric encryption key. Your account is identified by a Jami ID, which is a fingerprint of your public key.</source>
-        <translation>Is é an cunntas Jami le cleas cifrithe neamhchreidmheach. Tá do chuntas aitheanta ag ID Jami, atá ina léargas uiscí do chlé poiblí.</translation>
+        <source>A 蓝桥 account is an asymmetric encryption key. Your account is identified by a 蓝桥 ID, which is a fingerprint of your public key.</source>
+        <translation>Is é an cunntas 蓝桥 le cleas cifrithe neamhchreidmheach. Tá do chuntas aitheanta ag ID 蓝桥, atá ina léargas uiscí do chlé poiblí.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="116"/>
-        <source>What information do I need to provide to create a Jami account?</source>
-        <translation>Cad iad na faisnéise a theastaíonn uaim a sholáthar chun cuntas Jami a chruthú?</translation>
+        <source>What information do I need to provide to create a 蓝桥 account?</source>
+        <translation>Cad iad na faisnéise a theastaíonn uaim a sholáthar chun cuntas 蓝桥 a chruthú?</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="118"/>
-        <source>When you create a new Jami account, you do not have to provide any private information like an email, address, or phone number.</source>
-        <translation>Nuair a chruthaíonn tú cuntas Jami nua, ní gá duit aon fhaisnéis phríobháideach a chur ar fáil mar ríomhphost, seoladh, nó uimhir teileafóin.</translation>
+        <source>When you create a new 蓝桥 account, you do not have to provide any private information like an email, address, or phone number.</source>
+        <translation>Nuair a chruthaíonn tú cuntas 蓝桥 nua, ní gá duit aon fhaisnéis phríobháideach a chur ar fáil mar ríomhphost, seoladh, nó uimhir teileafóin.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="122"/>
@@ -6141,8 +6141,8 @@ Deimhnigh an iompórtáil ar an ngléas nua le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="124"/>
-        <source>With Jami, your account is stored in a directory on your device. The password is only used to encrypt your account in order to protect you from someone who has physical access to your device.</source>
-        <translation>Le Jami, tá do chuntas á stóráil i réitigh ar do ghléas.</translation>
+        <source>With 蓝桥, your account is stored in a directory on your device. The password is only used to encrypt your account in order to protect you from someone who has physical access to your device.</source>
+        <translation>Le 蓝桥, tá do chuntas á stóráil i réitigh ar do ghléas.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="129"/>
@@ -6166,8 +6166,8 @@ Deimhnigh an iompórtáil ar an ngléas nua le do thoil.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="131"/>
-        <source>The most permanent, secure identifier is your Jami ID, but since these are difficult to use for some people, you also have the option of registering a username.</source>
-        <translation>Is é an t-aithne is stairiúla agus is sábháilte do ID Jami, ach ós rud é go bhfuil sé deacair iad seo a úsáid do roinnt daoine, tá rogha agat ainm úsáideora a chlárú freisin.</translation>
+        <source>The most permanent, secure identifier is your 蓝桥 ID, but since these are difficult to use for some people, you also have the option of registering a username.</source>
+        <translation>Is é an t-aithne is stairiúla agus is sábháilte do ID 蓝桥, ach ós rud é go bhfuil sé deacair iad seo a úsáid do roinnt daoine, tá rogha agat ainm úsáideora a chlárú freisin.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="135"/>

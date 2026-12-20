@@ -638,8 +638,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="38"/>
-        <source>Jami is a universal communication platform, with privacy as its foundation, that relies on a free distributed network for everyone.</source>
-        <translation>Jami on viestintäväline, joka luottaa ilmaiseen hajautettuun verkkoon. Yksityisyyttä kaikille.</translation>
+        <source>蓝桥 is a universal communication platform, with privacy as its foundation, that relies on a free distributed network for everyone.</source>
+        <translation>蓝桥 on viestintäväline, joka luottaa ilmaiseen hajautettuun verkkoon. Yksityisyyttä kaikille.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="39"/>
@@ -654,8 +654,8 @@
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="45"/>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="909"/>
-        <source>Jami daemon (jamid) reconnection is in progress. Please wait…</source>
-        <translation>Jami (jamid) palvelun yhdistäminen on käynnissä. Odota hetkinen…</translation>
+        <source>蓝桥 daemon reconnection is in progress. Please wait…</source>
+        <translation>蓝桥 palvelun yhdistäminen on käynnissä. Odota hetkinen…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="33"/>
@@ -669,8 +669,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="59"/>
-        <source>Jami has recovered from a crash. Do you want to send a crash report to help fix the issue?</source>
-        <translation>Jami toipui kaatumisesta. Haluatko lähettää virheraportin?</translation>
+        <source>蓝桥 has recovered from a crash. Do you want to send a crash report to help fix the issue?</source>
+        <translation>蓝桥 toipui kaatumisesta. Haluatko lähettää virheraportin?</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="63"/>
@@ -1203,7 +1203,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="233"/>
-        <source>Add **%1** on Jami!
+        <source>Add **%1** on 蓝桥!
  Account ID: ```%2```</source>
         <translation>Lisää **%1** Jamiin
  Tili-idtunnus: ```%2```</translation>
@@ -1230,8 +1230,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="242"/>
-        <source>A bot account is a regular Jami account with additional properties.</source>
-        <translation>Bottitili on tavallinen Jami-tili, jossa on lisäominaisuuksia.</translation>
+        <source>A bot account is a regular 蓝桥 account with additional properties.</source>
+        <translation>Bottitili on tavallinen 蓝桥-tili, jossa on lisäominaisuuksia.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="243"/>
@@ -1252,7 +1252,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="248"/>
-        <source>Expose local TCP services or a local folder over Jami so trusted contacts can reach them as if they were running on their own machine.</source>
+        <source>Expose local TCP services or a local folder over 蓝桥 so trusted contacts can reach them as if they were running on their own machine.</source>
         <translation>Tarjoa paikallisia TCP-palveluita tai paikallinen kansio Jamin kautta, jotta luotetut yhteystiedot voivat tavoittaa ne ikään kuin ne olisivat käynnissä heidän omalla koneellaan.</translation>
     </message>
     <message>
@@ -1318,8 +1318,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="262"/>
-        <source>Suggest a fixed port for peers. If busy, Jami uses a random port.</source>
-        <translation>Ehdota kiinteää porttia vertaiskoneille. Jos ne ovat varattuja, Jami käyttää satunnaista porttia.</translation>
+        <source>Suggest a fixed port for peers. If busy, 蓝桥 uses a random port.</source>
+        <translation>Ehdota kiinteää porttia vertaiskoneille. Jos ne ovat varattuja, 蓝桥 käyttää satunnaista porttia.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="263"/>
@@ -1744,8 +1744,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="531"/>
-        <source>You can choose a username to help others more easily find and reach you on Jami.</source>
-        <translation>Voit valita käyttäjänimen helpottamaan muita löytämään sinut Jami&apos;sta.</translation>
+        <source>You can choose a username to help others more easily find and reach you on 蓝桥.</source>
+        <translation>Voit valita käyttäjänimen helpottamaan muita löytämään sinut 蓝桥&apos;sta.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="548"/>
@@ -1804,7 +1804,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="646"/>
-        <source>Start a local HTTP server that external applications can use to interact with Jami</source>
+        <source>Start a local HTTP server that external applications can use to interact with 蓝桥</source>
         <translation>Käynnistä paikallinen HTTP-palvelin, jota ulkoiset sovellukset voivat käyttää vuorovaikutukseen Jamin kanssa</translation>
     </message>
     <message>
@@ -1849,7 +1849,7 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="690"/>
-        <source>A new version of the Jami application is available. Do you want to update now? To continue, click Update.</source>
+        <source>A new version of the 蓝桥 application is available. Do you want to update now? To continue, click Update.</source>
         <translation>Jamista on saatavilla uusi versio. Jos haluat päivittää, jatka painamalla Päivitä.</translation>
     </message>
     <message>
@@ -1909,8 +1909,8 @@
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="795"/>
-        <source>There are no extensions for the platform to display in the Jami Extension Store. Please try again later.</source>
-        <translation>Jami Extension Store:sta ei ole laajennuksia tälle alustalle. Tarkista myöhemmin uudelleen.</translation>
+        <source>There are no extensions for the platform to display in the 蓝桥 Extension Store. Please try again later.</source>
+        <translation>蓝桥 Extension Store:sta ei ole laajennuksia tälle alustalle. Tarkista myöhemmin uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="918"/>
@@ -2363,10 +2363,10 @@
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="44"/>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="910"/>
-        <source>An error occurred while reconnecting to the Jami daemon (jamid).
+        <source>An error occurred while reconnecting to the 蓝桥 daemon.
 The application will now exit.</source>
-        <translation>Tapahtui virhe (jamid) palvelun yhdistämisessä.
-Jami sovellus suljetaan.</translation>
+        <translation>Tapahtui virhe palvelun yhdistämisessä.
+蓝桥 sovellus suljetaan.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="514"/>
@@ -2385,9 +2385,9 @@ Jami sovellus suljetaan.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="538"/>
-        <source>Do you want to create a Jami account without a username?
+        <source>Do you want to create a 蓝桥 account without a username?
 If yes, only a randomly generated 40-character identifier will be assigned to the account.</source>
-        <translation>Haluatko luoda Jami-tilin ilman käyttäjätunnusta?Jos kyllä, tilille määritetään vain satunnaisesti luotu 40-merkkinen tunniste.</translation>
+        <translation>Haluatko luoda 蓝桥-tilin ilman käyttäjätunnusta?Jos kyllä, tilille määritetään vain satunnaisesti luotu 40-merkkinen tunniste.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="613"/>
@@ -2503,7 +2503,7 @@ synkronoi keskustelun…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1059"/>
-        <source>If you enjoy using Jami and believe in our mission, do you want to make a donation?</source>
+        <source>If you enjoy using 蓝桥 and believe in our mission, do you want to make a donation?</source>
         <translation>Jos pidät Jamista ja uskot tehtäväämme, Haluatko tehdä lahjoituksen?</translation>
     </message>
     <message>
@@ -2563,8 +2563,8 @@ synkronoi keskustelun…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="857"/>
-        <source>Share freely and privately with Jami</source>
-        <translation>Jaa vapaasti ja yksityisesti Jami&apos;lla</translation>
+        <source>Share freely and privately with 蓝桥</source>
+        <translation>Jaa vapaasti ja yksityisesti 蓝桥&apos;lla</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="888"/>
@@ -3324,13 +3324,13 @@ synkronoi keskustelun…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="567"/>
-        <source>Your Jami account is registered only on this device as an archive containing the keys of your account. Access to this archive can be protected with a password.</source>
-        <translation>Jami-tilisi on rekisteröity vain tälle laitteelle sisältäen pakatun tiedoston, joka sisältää tilisi avaimet. Pääsy tähän pakettiin voidaan suojata salasanalla.</translation>
+        <source>Your 蓝桥 account is registered only on this device as an archive containing the keys of your account. Access to this archive can be protected with a password.</source>
+        <translation>蓝桥-tilisi on rekisteröity vain tälle laitteelle sisältäen pakatun tiedoston, joka sisältää tilisi avaimet. Pääsy tähän pakettiin voidaan suojata salasanalla.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="569"/>
-        <source>This Jami account exists only on this device. The account will be lost if this device is lost or the application is uninstalled. It is recommended to make a backup of this account.</source>
-        <translation>Tämä Jami-tili on olemassa vain tällä laitteella. Tili menetetään, jos laite katoaa tai sovellus poistetaan. Tästä tilistä kannattaa tehdä varmuuskopio.</translation>
+        <source>This 蓝桥 account exists only on this device. The account will be lost if this device is lost or the application is uninstalled. It is recommended to make a backup of this account.</source>
+        <translation>Tämä 蓝桥-tili on olemassa vain tällä laitteella. Tili menetetään, jos laite katoaa tai sovellus poistetaan. Tästä tilistä kannattaa tehdä varmuuskopio.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="576"/>
@@ -3454,8 +3454,8 @@ synkronoi keskustelun…</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="347"/>
-        <source>Jami account (*.jac)</source>
-        <translation>Jami-tili (*.jac)</translation>
+        <source>蓝桥 account (*.jac)</source>
+        <translation>蓝桥-tili (*.jac)</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="357"/>
@@ -3658,8 +3658,8 @@ Muiden jäsenten sijainnit voidaan edelleen vastaanottaa.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="566"/>
-        <source>A chosen username can help to be found more easily on Jami. If a username is not chosen, a randomly generated 40-character identifier will be assigned to this account as a username. It is more difficult to be found and reached with this identifier.</source>
-        <translation>Valittu nimi auttaa muita löytämään sinut helpommin Jami&apos;sta. Jos nimeä ei valita, tehdään satunnaisesti luotu 40-merkkinen tunniste. Tunnisteella on vaikeampi tavoittaa sinua.</translation>
+        <source>A chosen username can help to be found more easily on 蓝桥. If a username is not chosen, a randomly generated 40-character identifier will be assigned to this account as a username. It is more difficult to be found and reached with this identifier.</source>
+        <translation>Valittu nimi auttaa muita löytämään sinut helpommin 蓝桥&apos;sta. Jos nimeä ei valita, tehdään satunnaisesti luotu 40-merkkinen tunniste. Tunnisteella on vaikeampi tavoittaa sinua.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="568"/>
@@ -3688,8 +3688,8 @@ Muiden jäsenten sijainnit voidaan edelleen vastaanottaa.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="593"/>
-        <source>A Jami account is created and stored locally only on this device, as an archive containing your account keys. Access to this archive can optionally be protected with a password.</source>
-        <translation>Jami-tili luodaan ja tallennetaan paikallisesti vain tälle laitteelle. Tilin avaimet on pakatussa tiedostossa ja pääsy tähän voidaan valinnaisesti suojata salasanalla.</translation>
+        <source>A 蓝桥 account is created and stored locally only on this device, as an archive containing your account keys. Access to this archive can optionally be protected with a password.</source>
+        <translation>蓝桥-tili luodaan ja tallennetaan paikallisesti vain tälle laitteelle. Tilin avaimet on pakatussa tiedostossa ja pääsy tähän voidaan valinnaisesti suojata salasanalla.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="596"/>
@@ -3809,7 +3809,7 @@ Muiden jäsenten sijainnit voidaan edelleen vastaanottaa.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="697"/>
-        <source>This will replace the Release version with the Beta version on this device. The latest Release version can always be downloaded from the Jami website.</source>
+        <source>This will replace the Release version with the Beta version on this device. The latest Release version can always be downloaded from the 蓝桥 website.</source>
         <translation>Tämä korvaa tämän laitteen ohjelma-version beta-versiolla. Uusin julkaisu on aina ladattavissa Jamin verkkosivuilta.</translation>
     </message>
     <message>
@@ -3954,8 +3954,8 @@ Kun olet valmis, skannaa QR-koodi.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="794"/>
-        <source>The Jami Extension Store is currently unavailable. Please try again later.</source>
-        <translation>Jami Extension Store ei ole saatavilla tällä hetkellä. Yritä myöhemmin uudelleen.</translation>
+        <source>The 蓝桥 Extension Store is currently unavailable. Please try again later.</source>
+        <translation>蓝桥 Extension Store ei ole saatavilla tällä hetkellä. Yritä myöhemmin uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="816"/>
@@ -4009,8 +4009,8 @@ Kun olet valmis, skannaa QR-koodi.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="853"/>
-        <source>Create Jami account</source>
-        <translation>Luo Jami-tili</translation>
+        <source>Create 蓝桥 account</source>
+        <translation>Luo 蓝桥-tili</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="895"/>
@@ -4179,13 +4179,13 @@ Kun olet valmis, skannaa QR-koodi.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1017"/>
-        <source>Share your Jami identifier in order to be contacted more easily!</source>
-        <translation>Jaa Jami-tunnuksesi, jotta sinuun saa helpommin yhteyttä!</translation>
+        <source>Share your 蓝桥 identifier in order to be contacted more easily!</source>
+        <translation>Jaa 蓝桥-tunnuksesi, jotta sinuun saa helpommin yhteyttä!</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1018"/>
-        <source>Jami identity</source>
-        <translation>Jami-identiteetti</translation>
+        <source>蓝桥 identity</source>
+        <translation>蓝桥-identiteetti</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1019"/>
@@ -4204,8 +4204,8 @@ Kun olet valmis, skannaa QR-koodi.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1026"/>
-        <source>Enabling your account allows you to be contacted on Jami</source>
-        <translation>Kun otat tilin käyttöön, sinuun voidaan ottaa yhteyttä Jami&apos;ssa</translation>
+        <source>Enabling your account allows you to be contacted on 蓝桥</source>
+        <translation>Kun otat tilin käyttöön, sinuun voidaan ottaa yhteyttä 蓝桥&apos;ssa</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1036"/>
@@ -4349,7 +4349,7 @@ Kun olet valmis, skannaa QR-koodi.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1138"/>
-        <source>Open the advice popup that contains information about Jami</source>
+        <source>Open the advice popup that contains information about 蓝桥</source>
         <translation>Avaa Jamia koskevia neuvoja</translation>
     </message>
     <message>
@@ -4399,7 +4399,7 @@ Kun olet valmis, skannaa QR-koodi.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="1148"/>
-        <source>Tips to help you use Jami more effectively</source>
+        <source>Tips to help you use 蓝桥 more effectively</source>
         <translation>Vihjeitä Jamin käyttöön</translation>
     </message>
     <message>
@@ -4899,8 +4899,8 @@ Vahvista tuonti uudella laitteella.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="854"/>
-        <source>Create new Jami account</source>
-        <translation>Luo uusi Jami-tili</translation>
+        <source>Create new 蓝桥 account</source>
+        <translation>Luo uusi 蓝桥-tili</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="855"/>
@@ -4909,8 +4909,8 @@ Vahvista tuonti uudella laitteella.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="856"/>
-        <source>About Jami</source>
-        <translation>Tietoja Jami&apos;sta</translation>
+        <source>About 蓝桥</source>
+        <translation>Tietoja 蓝桥&apos;sta</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="858"/>
@@ -4919,12 +4919,12 @@ Vahvista tuonti uudella laitteella.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="859"/>
-        <source>Use existing Jami account</source>
-        <translation>Käytä olemassa olevaa Jami-tiliä</translation>
+        <source>Use existing 蓝桥 account</source>
+        <translation>Käytä olemassa olevaa 蓝桥-tiliä</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="860"/>
-        <source>Welcome to Jami</source>
+        <source>Welcome to 蓝桥</source>
         <translation>Tervetuloa Jamiin</translation>
     </message>
     <message>
@@ -5062,8 +5062,8 @@ Vahvista tuonti uudella laitteella.</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="741"/>
-        <source>Import Jami account from local archive file.</source>
-        <translation>Tuo Jami-tili varmuuskopiosta</translation>
+        <source>Import 蓝桥 account from local archive file.</source>
+        <translation>Tuo 蓝桥-tili varmuuskopiosta</translation>
     </message>
     <message>
         <location filename="../src/app/net/jami/Constants/JamiStrings.qml" line="945"/>
@@ -5358,8 +5358,8 @@ Vahvista tuonti uudella laitteella.</translation>
     </message>
     <message>
         <location filename="../src/app/mainapplication.cpp" line="557"/>
-        <source>&amp;Show Jami</source>
-        <translation>&amp;Näytä Jami</translation>
+        <source>&amp;Show 蓝桥</source>
+        <translation>&amp;Näytä 蓝桥</translation>
     </message>
 </context>
 <context>
@@ -5959,8 +5959,8 @@ Vahvista tuonti uudella laitteella.</translation>
     </message>
     <message>
         <location filename="../src/app/utils.cpp" line="605"/>
-        <source>This is a list of people who have made a significant investment of time, with useful results, into Jami. Any such contributors who want to be added to the list should contact us.</source>
-        <translation>Luettelo ihmisistä, jotka ovat investoineet aikaa merkittävästi Jamiin. Kaikki, jotka haluavat päästä listalle, tulee ottaa yhteyttä meihin.</translation>
+        <source>This is a list of people who have made a significant investment of time, with useful results, into the upstream project. Any such contributors who want to be added to the list should contact us.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/linkdevicemodel.cpp" line="63"/>
@@ -6066,13 +6066,13 @@ Vahvista tuonti uudella laitteella.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="87"/>
-        <source>What does Jami mean?</source>
-        <translation>Mitä Jami tarkoittaa?</translation>
+        <source>How can I send a message to myself?</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="89"/>
-        <source>The choice of the name Jami was inspired by the Swahili word “jamii”, which means “community” as a noun and “together” as an adverb.</source>
-        <translation>Jami-nimen valinta on saanut inspiraationsa swahilista sanasta &apos;jamii&apos;, joka tarkoittaa substantiivina &quot;yhteisöä&quot; ja &quot;yhdessä&quot; adverbina.</translation>
+        <source>Open your own entry at the top of the conversation list to share messages and files between your devices.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="93"/>
@@ -6101,8 +6101,8 @@ Vahvista tuonti uudella laitteella.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="101"/>
-        <source>Jami is distributed and your account is only stored locally on your device. If you lose your password or your local account data, you WILL NOT be able to recover your account if you did not back it up earlier.</source>
-        <translation>Jami tilisi tallennetaan vain sinun laitteellesi. Jos kadotat salasanasi tai paikalliset tiedostot, et voi palauttaa tiliäsi, ellet ole varmuuskopioinut sitä aiemmin talteen.</translation>
+        <source>蓝桥 is distributed and your account is only stored locally on your device. If you lose your password or your local account data, you WILL NOT be able to recover your account if you did not back it up earlier.</source>
+        <translation>蓝桥 tilisi tallennetaan vain sinun laitteellesi. Jos kadotat salasanasi tai paikalliset tiedostot, et voi palauttaa tiliäsi, ellet ole varmuuskopioinut sitä aiemmin talteen.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="106"/>
@@ -6116,23 +6116,23 @@ Vahvista tuonti uudella laitteella.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="110"/>
-        <source>What is a Jami account?</source>
-        <translation>Mikä on Jami-tili?</translation>
+        <source>What is a 蓝桥 account?</source>
+        <translation>Mikä on 蓝桥-tili?</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="112"/>
-        <source>A Jami account is an asymmetric encryption key. Your account is identified by a Jami ID, which is a fingerprint of your public key.</source>
-        <translation>Jami-tili on epäsymmetrinen salausavain. Tilisi tunnistetaan Jami ID:llä, joka on julkisen avaimen sormenjälki.</translation>
+        <source>A 蓝桥 account is an asymmetric encryption key. Your account is identified by a 蓝桥 ID, which is a fingerprint of your public key.</source>
+        <translation>蓝桥-tili on epäsymmetrinen salausavain. Tilisi tunnistetaan 蓝桥 ID:llä, joka on julkisen avaimen sormenjälki.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="116"/>
-        <source>What information do I need to provide to create a Jami account?</source>
-        <translation>Mitä tietoja minun on annettava, jotta voin luoda Jami-tilin?</translation>
+        <source>What information do I need to provide to create a 蓝桥 account?</source>
+        <translation>Mitä tietoja minun on annettava, jotta voin luoda 蓝桥-tilin?</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="118"/>
-        <source>When you create a new Jami account, you do not have to provide any private information like an email, address, or phone number.</source>
-        <translation>Kun luot uuden Jami-tilin, sinun ei tarvitse antaa henkilökohtaisia tietoja, kuten sähköpostiosoitetta, kotiosoitetta tai puhelinnumeroa.</translation>
+        <source>When you create a new 蓝桥 account, you do not have to provide any private information like an email, address, or phone number.</source>
+        <translation>Kun luot uuden 蓝桥-tilin, sinun ei tarvitse antaa henkilökohtaisia tietoja, kuten sähköpostiosoitetta, kotiosoitetta tai puhelinnumeroa.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="122"/>
@@ -6141,8 +6141,8 @@ Vahvista tuonti uudella laitteella.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="124"/>
-        <source>With Jami, your account is stored in a directory on your device. The password is only used to encrypt your account in order to protect you from someone who has physical access to your device.</source>
-        <translation>Jami-tili tallennetaan laitteesi hakemistoon. Salasanaa käytetään vain tilisi salaamiseen siltä varalta, että kadotat laitteen ja joku saa sen haltuunsa.</translation>
+        <source>With 蓝桥, your account is stored in a directory on your device. The password is only used to encrypt your account in order to protect you from someone who has physical access to your device.</source>
+        <translation>蓝桥-tili tallennetaan laitteesi hakemistoon. Salasanaa käytetään vain tilisi salaamiseen siltä varalta, että kadotat laitteen ja joku saa sen haltuunsa.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="129"/>
@@ -6166,8 +6166,8 @@ Vahvista tuonti uudella laitteella.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="131"/>
-        <source>The most permanent, secure identifier is your Jami ID, but since these are difficult to use for some people, you also have the option of registering a username.</source>
-        <translation>Turvallisin tunniste on Jami-id. Koska id:tä on ihmisen vaikea muistaa, sinulla on myös mahdollisuus rekisteröidä käyttäjänimi.</translation>
+        <source>The most permanent, secure identifier is your 蓝桥 ID, but since these are difficult to use for some people, you also have the option of registering a username.</source>
+        <translation>Turvallisin tunniste on 蓝桥-id. Koska id:tä on ihmisen vaikea muistaa, sinulla on myös mahdollisuus rekisteröidä käyttäjänimi.</translation>
     </message>
     <message>
         <location filename="../src/app/tipsmodel.cpp" line="135"/>

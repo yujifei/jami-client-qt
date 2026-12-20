@@ -138,7 +138,7 @@ ApplicationWindow {
                                     return (parent.width / 2 - 18) * 2;
                                 }
 
-                                text: JamiString.optionOk
+                                text: JamiStrings.optionOk
 
                                 color: {
                                     if (btnOk.hovered)
