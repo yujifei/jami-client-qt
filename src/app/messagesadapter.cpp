@@ -268,6 +268,25 @@ MessagesAdapter::copyToDownloads(const QString& interactionId, const QString& di
 void
 MessagesAdapter::openUrl(const QString& url)
 {
+    const QUrl source(url);
+    if (source.isLocalFile() && source.host().isEmpty()) {
+        const QFileInfo file(source.toLocalFile());
+        if (file.isFile()) {
+            const auto mime = QMimeDatabase().mimeTypeForFile(file).name();
+            static const QRegularExpression audio("\\.(opus|oga|ogg|weba|wav|aac|amr|m4a|mka|mp3|flac|wma|aiff)$",
+                                                  QRegularExpression::CaseInsensitiveOption);
+            static const QRegularExpression video("\\.(mp4|m4v|mov|webm|mkv|avi|3gp|3gpp|mpg|mpeg|wmv|ts|ogv)$",
+                                                  QRegularExpression::CaseInsensitiveOption);
+            const bool isAudio = mime.startsWith("audio/") || audio.match(file.fileName()).hasMatch();
+            const bool isVideo = mime.startsWith("video/") || video.match(file.fileName()).hasMatch();
+            if (isVideo || isAudio) {
+                Q_EMIT playAttachment(QUrl::fromLocalFile(file.absoluteFilePath()),
+                                      file.fileName(),
+                                      isVideo && !isAudio);
+                return;
+            }
+        }
+    }
     if (!QDesktopServices::openUrl(url)) {
         qDebug() << "Couldn't open url: " << url;
     }
@@ -714,8 +733,7 @@ MessagesAdapter::getMediaInfo(const QString& msg)
             {"isAudio", false},
         };
     } else {
-        static const QRegularExpression aPattern("(audio/)(ogg|flac|wav|mpeg|mp3)$",
-                                                 QRegularExpression::CaseInsensitiveOption);
+        static const QRegularExpression aPattern("(audio/)([^/]+)$", QRegularExpression::CaseInsensitiveOption);
         match = aPattern.match(mime.name());
         captured = match.capturedTexts();
         type = captured.size() == 3 ? captured[1] : "";

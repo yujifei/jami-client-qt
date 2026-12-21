@@ -16,6 +16,7 @@
  */
 import QtQuick
 import QtQuick.Window
+import QtMultimedia
 import QtQuick.Controls
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -33,6 +34,125 @@ import QWindowKit
 
 Window {
     id: appWindow
+
+    Popup {
+        id: attachmentPlayer
+        objectName: "attachmentPlayer"
+        parent: appWindow.contentItem
+        anchors.centerIn: parent
+        modal: true
+        focus: true
+        padding: 16
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        width: Math.min(parent.width - 24, videoMode ? 840 : 510)
+        height: Math.min(parent.height - 24, videoMode ? width * 0.5625 + 140 : 204)
+        property bool videoMode: false
+        property string titleText: ""
+        property string failure: ""
+        function showFile(url, name, video) {
+            if (!media.source.toString() || media.source.toString() !== url.toString()) {
+                media.stop();
+                failure = "";
+                videoMode = video;
+                titleText = name;
+                media.source = url;
+            }
+            open();
+            media.play();
+        }
+        function elapsed(ms) {
+            let s = Math.floor(Math.max(0, ms) / 1000);
+            return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2);
+        }
+        onClosed: {
+            media.stop();
+            media.source = "";
+            titleText = "";
+        }
+        background: Rectangle { radius: 14; color: "#142339" }
+        MediaPlayer {
+            id: media
+            objectName: "chatMedia"
+            audioOutput: AudioOutput { id: sound }
+            videoOutput: picture
+            onErrorOccurred: (error, message) => {
+                if (source.toString()) attachmentPlayer.failure = qsTr("无法播放此文件，请检查下载是否完整或格式是否受支持。");
+            }
+        }
+        ColumnLayout {
+            anchors.fill: parent
+            spacing: 6
+            RowLayout {
+                Layout.fillWidth: true
+                Label {
+                    text: attachmentPlayer.titleText
+                    textFormat: Text.PlainText
+                    color: "white"
+                    elide: Text.ElideMiddle
+                    Layout.fillWidth: true
+                }
+                ToolButton {
+                    text: "✕"
+                    Accessible.name: qsTr("关闭播放")
+                    palette.buttonText: "white"
+                    onClicked: attachmentPlayer.close()
+                }
+            }
+            Item {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                VideoOutput {
+                    id: picture
+                    anchors.fill: parent
+                    visible: media.hasVideo
+                    fillMode: VideoOutput.PreserveAspectFit
+                }
+                Label {
+                    anchors.centerIn: parent
+                    width: parent.width
+                    text: attachmentPlayer.failure || (media.mediaStatus === MediaPlayer.LoadingMedia ? qsTr("正在加载…") : "♫")
+                    font.pixelSize: attachmentPlayer.failure ? 13 : 22
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.Wrap
+                    visible: !media.hasVideo || !!attachmentPlayer.failure
+                    color: "#b3daff"
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 6
+                Button {
+                    objectName: "togglePlayback"
+                    text: media.playbackState === MediaPlayer.PlayingState ? qsTr("暂停") : qsTr("播放")
+                    enabled: !attachmentPlayer.failure
+                    onClicked: media.playbackState === MediaPlayer.PlayingState ? media.pause() : media.play()
+                }
+                Label { color: "white"; text: attachmentPlayer.elapsed(media.position) }
+                Slider {
+                    Layout.fillWidth: true
+                    from: 0
+                    to: Math.max(1, media.duration)
+                    value: media.position
+                    enabled: media.seekable
+                    Accessible.name: qsTr("播放进度")
+                    onMoved: media.position = Math.round(value)
+                }
+                Label { color: "#b3daff"; text: attachmentPlayer.elapsed(media.duration) }
+                Button {
+                    text: sound.muted ? qsTr("恢复声音") : qsTr("静音")
+                    onClicked: sound.muted = !sound.muted
+                }
+            }
+        }
+    }
+
+    Connections {
+        target: MessagesAdapter
+        function onPlayAttachment(source, name, video) {
+            attachmentPlayer.showFile(source, name, video);
+        }
+    }
+    onVisibleChanged: if (!visible) attachmentPlayer.close()
 
     // Start hidden; LayoutManager.restoreWindowSettings() will set the
     // correct visibility once geometry has been applied.

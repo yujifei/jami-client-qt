@@ -197,7 +197,9 @@ Loader {
                             switch (rootDelegate.transferStatus) {
                             case Interaction.TransferStatus.TRANSFER_CREATED:
                             case Interaction.TransferStatus.TRANSFER_FINISHED:
-                                iconSource = JamiResources.link_black_24dp_svg;
+                                const media = rootDelegate.mediaInfo;
+                                iconSource = media && (media.isAudio || media.isVideo)
+                                    ? JamiResources.play_circle_outline_24dp_svg : JamiResources.link_black_24dp_svg;
                                 return terminatedComp;
                             case Interaction.TransferStatus.TRANSFER_CANCELED:
                             case Interaction.TransferStatus.TRANSFER_ERROR:
@@ -218,6 +220,10 @@ Loader {
                             id: terminatedComp
 
                             Control {
+                                TapHandler {
+                                    enabled: dataTransferItem.canOpen
+                                    onTapped: MessagesAdapter.openUrl(UtilsAdapter.urlFromLocalPath(dataTransferItem.location).toString())
+                                }
                                 width: 50
                                 height: 50
                                 padding: 13
@@ -269,7 +275,7 @@ Loader {
                                 onClicked: function (mouse) {
                                     if (canOpen) {
                                         dataTransferItem.hoveredLink = UtilsAdapter.urlFromLocalPath(location);
-                                        Qt.openUrlExternally(new URL(dataTransferItem.hoveredLink));
+                                        MessagesAdapter.openUrl(dataTransferItem.hoveredLink);
                                     } else {
                                         dataTransferItem.hoveredLink = "";
                                     }

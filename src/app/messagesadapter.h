@@ -27,6 +27,7 @@
 #include <QObject>
 #include <QString>
 #include <QTimer>
+#include <QUrl>
 
 #include <QSortFilterProxyModel>
 #include <QQmlEngine>   // QML registration
@@ -169,6 +170,7 @@ public:
 
 Q_SIGNALS:
     void newInteraction(const QString& id, int type);
+    void playAttachment(const QUrl& source, const QString& name, bool video);
     void newFilePasted(const QString& filePath);
     void newTextPasted();
     void moreMessagesLoaded(qint32 loadingRequestId);

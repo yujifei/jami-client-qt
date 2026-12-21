@@ -285,4 +285,30 @@ TEST_F(PasteFixture, OpenDirectoryEncodesReservedCharacters)
     }
 }
 
+TEST_F(PasteFixture, LocalMediaUsesChatPlayer)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    QDesktopServices::setUrlHandler("file", this, "recordOpenedUrl");
+    const auto resetUrlHandler = qScopeGuard([] { QDesktopServices::unsetUrlHandler("file"); });
+    QSignalSpy playback(messagesAdapter.data(), &MessagesAdapter::playAttachment);
+    for (const auto& name : {"voice #1.m4a", "audio.opus", "video.MP4", "clip.webm", "doc.pdf"}) {
+        QFile file(dir.filePath(name));
+        ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+        file.close();
+        const auto url = QUrl::fromLocalFile(file.fileName());
+        playback.clear();
+        openedUrl.clear();
+        messagesAdapter->openUrl(url.toString(QUrl::FullyEncoded));
+        if (file.fileName().endsWith(".pdf")) {
+            EXPECT_EQ(openedUrl, url);
+            EXPECT_TRUE(playback.isEmpty());
+        } else {
+            EXPECT_TRUE(openedUrl.isEmpty());
+            ASSERT_EQ(playback.count(), 1);
+            EXPECT_EQ(playback.first().first().toUrl(), url);
+        }
+    }
+}
+
 #include "paste_unittest.moc"
