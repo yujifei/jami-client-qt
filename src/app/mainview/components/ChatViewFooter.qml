@@ -49,7 +49,38 @@ Rectangle {
 
     color: JamiTheme.transparentColor
 
+    function cancelCapture() {
+        messageBar.fileContainer.filesToSendListModel.cancelCapture();
+    }
+
+    onVisibleChanged: {
+        if (!visible)
+            cancelCapture();
+    }
+
+    Connections {
+        target: root.convContext
+        function onIdChanged() { root.cancelCapture(); }
+    }
+
+    Connections {
+        target: CurrentAccount
+        function onIdChanged() { root.cancelCapture(); }
+    }
+
+    Connections {
+        target: messageBar.fileContainer.filesToSendListModel
+        function onCaptureFailed() { captureWarning.open(); }
+    }
+
+    ToolTip {
+        id: captureWarning
+        timeout: 3500
+        text: Qt.locale().name.startsWith("zh") ? "截图失败，请重试" : "Unable to capture the screen. Please try again."
+    }
+
     function updateMessageDraft() {
+        cancelCapture();
         // Store the current files that have not been sent, if any. Do the same for the message draft.
         var filePathDraft = [];
         while (messageBar.fileContainer.filesToSendCount > 0) {

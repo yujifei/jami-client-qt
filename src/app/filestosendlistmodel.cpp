@@ -18,8 +18,13 @@
 #include "filestosendlistmodel.h"
 
 #include "utils.h"
+#include "regionselector.h"
 
+#include <QApplication>
 #include <QFileInfo>
+#include <QTemporaryDir>
+#include <QTemporaryFile>
+#include <QTimer>
 #include <QImageReader>
 
 FilesToSendListModel::FilesToSendListModel(QObject* parent)
@@ -102,4 +107,69 @@ FilesToSendListModel::data(const QModelIndex& index, int role) const
         return QVariant(item.isImage);
     }
     return QVariant();
+}
+
+void
+FilesToSendListModel::cancelCapture()
+{
+    if (auto* session = capture_.data()) {
+        capture_.clear();
+        session->deleteLater();
+    }
+}
+
+void
+FilesToSendListModel::captureRegion()
+{
+    if (capture_)
+        return;
+    auto* session = new QObject(this);
+    capture_ = session;
+    // Other open conversations must never receive a copy of this image.
+    const auto finish = [this, session](QPixmap image) {
+        if (capture_ != session)
+            return;
+        cancelCapture();
+        if (image.isNull())
+            return;
+        // Drafts reference paths even after switching chats. Keep these
+        // temporary files until normal application exit.
+        static QTemporaryDir folder;
+        if (!folder.isValid()) {
+            Q_EMIT captureFailed();
+            return;
+        }
+        QTemporaryFile file(folder.filePath("Screenshot_XXXXXX.png"));
+        if (!file.open() || !image.save(&file, "PNG") || !file.flush()) {
+            Q_EMIT captureFailed();
+            return;
+        }
+        file.setAutoRemove(false);
+        file.close();
+        addToPending(file.fileName());
+    };
+
+    QList<RegionSelector*> overlays;
+    for (auto* screen : QGuiApplication::screens()) {
+        auto frame = screen->grabWindow(0);
+        if (frame.isNull())
+            continue;
+        auto* overlay = new RegionSelector(screen, std::move(frame), finish);
+        connect(session, &QObject::destroyed, overlay, [overlay] { delete overlay; });
+        overlays.append(overlay);
+    }
+    if (overlays.isEmpty()) {
+        cancelCapture();
+        Q_EMIT captureFailed();
+        return;
+    }
+    connect(qApp, &QGuiApplication::screenRemoved, session, [finish] { finish({}); });
+    connect(qApp, &QGuiApplication::applicationStateChanged, session, [finish](Qt::ApplicationState state) {
+        if (state == Qt::ApplicationInactive)
+            finish({});
+    });
+    QTimer::singleShot(120000, session, [finish] { finish({}); });
+    for (auto* overlay : overlays)
+        overlay->show();
+    overlays.first()->activateWindow();
 }

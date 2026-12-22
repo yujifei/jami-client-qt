@@ -17,7 +17,6 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Shapes
 import QtQuick.Controls
 
 import net.jami.Adapters 1.1
@@ -479,28 +478,28 @@ Rectangle {
             ComposerTool {
                 label: JamiStrings.addEmoji
                 active: rectangle.isEmojiPickerOpen
-                glyph: "M12 1.7A10.3 10.3 0 1 1 12 22.3A10.3 10.3 0 1 1 12 1.7 M7 13H17C16.4 19.5 7.6 19.5 7 13Z M8.5 8.6a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0 -1.4 0 M14.2 8.6a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0 -1.4 0"
+                iconFile: JamiTheme.darkTheme ? "lq_smile_dark.svg" : "lq_smile.svg"
                 enabled: !rectangle.showPreview
                 onClicked: rectangle.emojiButtonClicked()
             }
             ComposerTool {
                 label: JamiStrings.sendFile
-                glyph: "M1.6 3.5H8L11 6.4H22.4V20.6H1.6Z M1.6 9.5H22.4"
+                iconFile: JamiTheme.darkTheme ? "lq_folder_dark.svg" : "lq_folder.svg"
                 visible: !rectangle.convContext.isSip
                 onClicked: rectangle.sendFileButtonClicked()
             }
             ComposerTool {
-                label: Qt.locale().name.startsWith("zh") ? "截图，完成后按 Ctrl+V 粘贴" : "Screen snip, then paste with Ctrl+V"
-                glyph: "M9.5 17.7a3.4 4 0 1 1 -6.8 0a3.4 4 0 1 1 6.8 0 M20.8 17.7a3.4 4 0 1 1 -6.8 0a3.4 4 0 1 1 6.8 0 M8.9 15.5L18 2 M14.9 15.5L5.9 2"
+                label: Qt.locale().name.startsWith("zh") ? "截图，框选后加入草稿，Esc 取消" : "Drag to attach a screenshot, Esc to cancel"
+                iconFile: JamiTheme.darkTheme ? "lq_cut_dark.svg" : "lq_cut.svg"
                 visible: Qt.platform.os === "windows" && !rectangle.convContext.isSip
                 onClicked: {
                     messageBarTextArea.forceActiveFocus();
-                    Qt.openUrlExternally("ms-screenclip:");
+                    rectangle.fileContainer.filesToSendListModel.captureRegion();
                 }
             }
             ComposerTool {
                 label: JamiStrings.search
-                glyph: "M12 2.6C5.7 2.6 1.6 6.8 1.6 11.4Q1.6 16.2 6.1 18.7L5.1 22L9.6 20Q11 20.3 12 20.3C18.1 20.3 22.4 16.3 22.4 11.4C22.4 6.5 18 2.6 12 2.6Z M7.4 11.4h.5 M11.75 11.4h.5 M16.1 11.4h.5"
+                iconFile: JamiTheme.darkTheme ? "lq_history_dark.svg" : "lq_history.svg"
                 visible: rectangle.canSearch
                 onClicked: rectangle.searchRequested()
             }
@@ -508,13 +507,13 @@ Rectangle {
             ComposerTool {
                 label: JamiStrings.leaveAudioMessage
                 visible: !rectangle.convContext.isSip && !rectangle.compact
-                glyph: "M8 6a4 4 0 1 1 8 0v6a4 4 0 1 1 -8 0Z M4.5 11a7.5 8 0 0 0 15 0 M12 19V22 M9 22H15"
+                iconFile: JamiTheme.darkTheme ? "lq_mic_dark.svg" : "lq_mic.svg"
                 onClicked: rectangle.audioRecordMessageButtonClicked()
             }
             ComposerTool {
                 id: moreTools
                 label: JamiStrings.moreOptions
-                glyph: "M3 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0 M10.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0 M18.6 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0"
+                iconFile: JamiTheme.darkTheme ? "lq_more_dark.svg" : "lq_more.svg"
                 active: toolsMenu.opened
                 onClicked: toolsMenu.open()
                 Menu {
@@ -607,7 +606,7 @@ Rectangle {
 
     component ComposerTool: AbstractButton {
         id: tool
-        required property string glyph
+        required property string iconFile
         required property string label
         property bool active: false
         implicitWidth: 34
@@ -622,19 +621,15 @@ Rectangle {
             color: tool.down ? "#25888888" : tool.hovered || tool.active || tool.visualFocus ? "#18888888" : "transparent"
         }
         contentItem: Item {
-            Shape {
+            Image {
                 anchors.centerIn: parent
-                width: 24
-                height: 24
-                scale: 0.91
-                ShapePath {
-                    strokeColor: tool.active ? "#07b75d" : JamiTheme.darkTheme ? "#ddd" : "#505050"
-                    strokeWidth: 1.45
-                    fillColor: "transparent"
-                    capStyle: ShapePath.RoundCap
-                    joinStyle: ShapePath.RoundJoin
-                    PathSvg { path: tool.glyph }
-                }
+                width: 22
+                height: 22
+                source: "qrc:/icons/" + tool.iconFile
+                sourceSize.width: Math.ceil(width * Screen.devicePixelRatio * 2)
+                sourceSize.height: Math.ceil(height * Screen.devicePixelRatio * 2)
+                smooth: true
+                mipmap: true
             }
         }
     }

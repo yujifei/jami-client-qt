@@ -19,6 +19,7 @@
 
 #include <QAbstractListModel>
 #include <QObject>
+#include <QPointer>
 
 #define FS_ROLES \
     X(FileName) \
@@ -68,7 +69,13 @@ public:
     Q_INVOKABLE void addToPending(QString filePath);
     Q_INVOKABLE void removeFromPending(int index);
     Q_INVOKABLE void flush();
+    Q_INVOKABLE void captureRegion();
+    Q_INVOKABLE void cancelCapture();
+
+Q_SIGNALS:
+    void captureFailed();
 
 private:
     QList<FilesToSend::Item> pendingFiles_;
+    QPointer<QObject> capture_;
 };
