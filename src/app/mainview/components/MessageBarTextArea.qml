@@ -155,7 +155,7 @@ JamiFlickable {
         bottomPadding: underlineHeight
 
         persistentSelection: true
-        verticalAlignment: TextEdit.AlignVCenter
+        verticalAlignment: TextEdit.AlignTop
         font.pointSize: JamiTheme.textFontSize + 2
         font.hintingPreference: Font.PreferNoHinting
         color: JamiTheme.textColor

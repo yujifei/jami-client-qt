@@ -17,6 +17,7 @@
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Shapes
 import QtQuick.Controls
 
 import net.jami.Adapters 1.1
@@ -34,16 +35,13 @@ Rectangle {
     property var textAreaObj: messageBarTextArea
     property real marginSize: JamiTheme.messageBarMarginSize
     property bool sendButtonVisibility: true
-    property bool animate: false
-    property bool showDefault: !UtilsAdapter.getAppValue(Settings.Key.ShowSendOption)
+    property bool canSearch: false
+    signal searchRequested()
     property bool showTypo: UtilsAdapter.getAppValue(Settings.Key.ShowMardownOption)
     property bool showTypoSecond: false
     property bool showPreview: false
     property bool isEmojiPickerOpen: false
     property var convContext: CurrentConversation
-
-    property bool maximized: (showTypo || dataTransferSendContainer.visible)
-    property int messageBarLayoutMaximumWidth: 486
 
     readonly property bool isFullScreen: typeof visibility !== "undefined" ? visibility === Window.FullScreen : false
 
@@ -65,12 +63,19 @@ Rectangle {
 
     Layout.fillWidth: true
     Layout.alignment: Qt.AlignBottom
-    height: Math.min(JamiTheme.chatViewFooterTextAreaMaximumHeight + 2 * marginSize, colLayout.height + 2 * marginSize)
+    readonly property bool compact: width < 400
+    readonly property int inset: compact ? 10 : 20
+    readonly property int editorHeight: Math.max(52, Math.min(118, Math.max(
+        (Window.height > 0 && Window.height < 580) ? 52 : 78, messageBarTextArea.contentHeight + 6)))
+    implicitHeight: colLayout.implicitHeight + 18
+    height: implicitHeight
+    color: JamiTheme.darkTheme ? "#202020" : "#f5f5f5"
 
-    radius: 5
-    color: JamiTheme.darkTheme ? "#222222" : "#ffffff"
-    border.color: JamiTheme.chatViewFooterRectangleBorderColor
-    border.width: 1
+    Rectangle {
+        width: parent.width
+        height: 1
+        color: JamiTheme.darkTheme ? "#393939" : "#e5e5e5"
+    }
 
     onWidthChanged: {
         if (width < JamiTheme.showTypoSecondToggleWidth) {
@@ -83,13 +88,14 @@ Rectangle {
     GridLayout {
         id: colLayout
         columns: 2
-        rows: 4
-
+        rows: 6
+        rowSpacing: 0
+        columnSpacing: 0
         anchors {
             left: parent.left
             right: parent.right
             top: parent.top
-            margins: marginSize
+            topMargin: 6
         }
 
         Rectangle {
@@ -109,11 +115,11 @@ Rectangle {
 
             Rectangle {
                 anchors.left: parent.left
-                anchors.leftMargin: -marginSize + rectangle.border.width
+                anchors.leftMargin: 0
                 anchors.right: parent.right
-                anchors.rightMargin: -marginSize + rectangle.border.width
+                anchors.rightMargin: 0
                 anchors.top: parent.top
-                anchors.topMargin: -marginSize + rectangle.border.width
+                anchors.topMargin: 0
 
                 height: 50
 
@@ -247,30 +253,28 @@ Rectangle {
         Rectangle {
             id: messageRow
 
-            property bool isExpanding: !(showTypo && dataTransferSendContainer.visible) && (textAreaObj.textWidth >= rectangle.width - formatRow.width - 8 * marginSize)
-
             Layout.fillWidth: true
-            Layout.row: (!dataTransferSendContainer.visible && (maximized || isExpanding)) ? 1 : 2
+            Layout.row: 4
             Layout.column: 0
-            Layout.columnSpan: maximized || isExpanding ? 2 : 1
-
-            Layout.alignment: Qt.AlignTop
-            Layout.rightMargin: 0
-            Layout.leftMargin: marginSize / 2
-            Layout.preferredHeight: Math.max(messageBarTextArea.contentHeight + 4, 36)
-            Layout.maximumHeight: JamiTheme.messageBarMaximumHeight
-            color: JamiTheme.transparentColor
+            Layout.columnSpan: 2
+            Layout.leftMargin: rectangle.inset + 3
+            Layout.rightMargin: rectangle.inset
+            Layout.preferredHeight: Math.min(rectangle.editorHeight, 132
+                - (replyOrEditContainer.visible ? 32 : 0)
+                - (dataTransferSendContainer.visible ? 32 : 0)
+                - (showTypo ? 20 : 0))
+            color: "transparent"
 
             MessageBarTextArea {
                 id: messageBarTextArea
                 objectName: "messageBarTextArea"
 
-                placeholderText: convContext.isTemporary ? JamiStrings.writeToNewContact.arg(convContext.title) : JamiStrings.writeTo.arg(convContext.title)
+                placeholderText: convContext.isTemporary ? JamiStrings.writeToNewContact.arg(convContext.title) : ""
 
                 anchors {
                     right: (showTypo) ? previewButton.left : messageRow.right
                     left: parent.left
-                    verticalCenter: parent.verticalCenter
+                    bottom: parent.bottom
                     top: parent.top
                 }
 
@@ -289,52 +293,47 @@ Rectangle {
                 property var markdownShortCut: {
                     "Bold": function () {
                         if (!showPreview) {
-                            formatRow.listViewTypoFirst.itemAtIndex(0).action.triggered();
+                            formatRow.applyStyle(0);
                         }
                     },
                     "Italic": function () {
                         if (!showPreview) {
-                            formatRow.listViewTypoFirst.itemAtIndex(1).action.triggered();
+                            formatRow.applyStyle(1);
                         }
                     },
                     "Strikethrough": function () {
                         if (!showPreview) {
-                            formatRow.listViewTypoFirst.itemAtIndex(2).action.triggered();
+                            formatRow.applyStyle(2);
                         }
                     },
                     "Heading": function () {
                         if (!showPreview) {
-                            formatRow.listViewTypoFirst.itemAtIndex(3).action.triggered();
+                            formatRow.applyStyle(3);
                         }
                     },
                     "Link": function () {
                         if (!showPreview) {
-                            formatRow.listViewTypoFirst.itemAtIndex(4).action.triggered();
+                            formatRow.applyStyle(4);
                         }
                     },
                     "Code": function () {
                         if (!showPreview) {
-                            formatRow.listViewTypoFirst.itemAtIndex(5).action.triggered();
+                            formatRow.applyStyle(5);
                         }
                     },
                     "Quote": function () {
                         if (!showPreview) {
-                            listViewTypoSecond.itemAtIndex(0).action.triggered();
+                            formatRow.applyStyle(6);
                         }
                     },
                     "Unordered list": function () {
                         if (!showPreview) {
-                            listViewTypoSecond.itemAtIndex(1).action.triggered();
+                            formatRow.applyStyle(7);
                         }
                     },
                     "Ordered list": function () {
                         if (!showPreview) {
-                            listViewTypoSecond.itemAtIndex(2).action.triggered();
-                        }
-                    },
-                    "Enter is new line": function () {
-                        if (!showPreview) {
-                            listViewTypoSecond.itemAtIndex(3).action.triggered();
+                            formatRow.applyStyle(8);
                         }
                     }
                 }
@@ -465,21 +464,178 @@ Rectangle {
             Layout.columnSpan: 2
         }
 
+        RowLayout {
+            id: composerTools
+            objectName: "composerTools"
+            Layout.row: 2
+            Layout.column: 0
+            Layout.columnSpan: 2
+            Layout.fillWidth: true
+            Layout.preferredHeight: 38
+            Layout.leftMargin: rectangle.inset
+            Layout.rightMargin: rectangle.inset
+            spacing: rectangle.compact ? 1 : 5
+
+            ComposerTool {
+                label: JamiStrings.addEmoji
+                active: rectangle.isEmojiPickerOpen
+                glyph: "M12 1.7A10.3 10.3 0 1 1 12 22.3A10.3 10.3 0 1 1 12 1.7 M7 13H17C16.4 19.5 7.6 19.5 7 13Z M8.5 8.6a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0 -1.4 0 M14.2 8.6a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0 -1.4 0"
+                enabled: !rectangle.showPreview
+                onClicked: rectangle.emojiButtonClicked()
+            }
+            ComposerTool {
+                label: JamiStrings.sendFile
+                glyph: "M1.6 3.5H8L11 6.4H22.4V20.6H1.6Z M1.6 9.5H22.4"
+                visible: !rectangle.convContext.isSip
+                onClicked: rectangle.sendFileButtonClicked()
+            }
+            ComposerTool {
+                label: Qt.locale().name.startsWith("zh") ? "截图，完成后按 Ctrl+V 粘贴" : "Screen snip, then paste with Ctrl+V"
+                glyph: "M9.5 17.7a3.4 4 0 1 1 -6.8 0a3.4 4 0 1 1 6.8 0 M20.8 17.7a3.4 4 0 1 1 -6.8 0a3.4 4 0 1 1 6.8 0 M8.9 15.5L18 2 M14.9 15.5L5.9 2"
+                visible: Qt.platform.os === "windows" && !rectangle.convContext.isSip
+                onClicked: {
+                    messageBarTextArea.forceActiveFocus();
+                    Qt.openUrlExternally("ms-screenclip:");
+                }
+            }
+            ComposerTool {
+                label: JamiStrings.search
+                glyph: "M12 2.6C5.7 2.6 1.6 6.8 1.6 11.4Q1.6 16.2 6.1 18.7L5.1 22L9.6 20Q11 20.3 12 20.3C18.1 20.3 22.4 16.3 22.4 11.4C22.4 6.5 18 2.6 12 2.6Z M7.4 11.4h.5 M11.75 11.4h.5 M16.1 11.4h.5"
+                visible: rectangle.canSearch
+                onClicked: rectangle.searchRequested()
+            }
+            Item { Layout.fillWidth: true }
+            ComposerTool {
+                label: JamiStrings.leaveAudioMessage
+                visible: !rectangle.convContext.isSip && !rectangle.compact
+                glyph: "M8 6a4 4 0 1 1 8 0v6a4 4 0 1 1 -8 0Z M4.5 11a7.5 8 0 0 0 15 0 M12 19V22 M9 22H15"
+                onClicked: rectangle.audioRecordMessageButtonClicked()
+            }
+            ComposerTool {
+                id: moreTools
+                label: JamiStrings.moreOptions
+                glyph: "M3 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0 M10.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0 M18.6 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0"
+                active: toolsMenu.opened
+                onClicked: toolsMenu.open()
+                Menu {
+                    id: toolsMenu
+                    x: moreTools.width - width
+                    y: -height
+                    MenuItem {
+                        text: JamiStrings.leaveAudioMessage
+                        height: visible ? implicitHeight : 0
+                        visible: !rectangle.convContext.isSip && rectangle.compact
+                        onTriggered: rectangle.audioRecordMessageButtonClicked()
+                    }
+                    MenuItem {
+                        text: JamiStrings.leaveVideoMessage
+                        height: visible ? implicitHeight : 0
+                        visible: !rectangle.convContext.isSip && VideoDevices.listSize > 0
+                        onTriggered: rectangle.videoRecordMessageButtonClicked()
+                    }
+                    MenuItem {
+                        text: JamiStrings.shareLocation
+                        height: visible ? implicitHeight : 0
+                        visible: !rectangle.convContext.isSip && WITH_WEBENGINE
+                        onTriggered: rectangle.showMapClicked()
+                    }
+                    MenuItem {
+                        text: rectangle.showTypo ? JamiStrings.hideFormatting : JamiStrings.showFormatting
+                        onTriggered: {
+                            rectangle.showTypo = !rectangle.showTypo;
+                            messageBarTextArea.isShowTypo = rectangle.showTypo;
+                            UtilsAdapter.setAppValue(Settings.Key.ShowMardownOption, rectangle.showTypo);
+                        }
+                    }
+                }
+            }
+        }
+
         MessageFormatBar {
             id: formatRow
-            color: JamiTheme.transparentColor
-            convContext: rectangle.convContext
-
-            isEmojiPickerOpen: rectangle.isEmojiPickerOpen
-
-            Layout.alignment: Qt.AlignBottom
-            Layout.fillWidth: maximized ? true : false
-            Layout.rightMargin: 0
-            Layout.leftMargin: marginSize / 2
+            visible: rectangle.showTypo
+            color: "transparent"
+            Layout.row: 3
+            Layout.column: 0
+            Layout.columnSpan: 2
+            Layout.leftMargin: rectangle.inset
+            Layout.fillWidth: true
             Layout.preferredHeight: JamiTheme.chatViewFooterButtonSize
-            Layout.row: dataTransferSendContainer.visible ? 3 : 2
-            Layout.column: maximized ? 0 : 1
-            Layout.columnSpan: maximized ? 2 : 1
+        }
+
+        Button {
+            id: sendTextButton
+            objectName: "sendMessageButton"
+            Layout.row: 5
+            Layout.column: 0
+            Layout.columnSpan: 2
+            Layout.rightMargin: rectangle.compact ? 16 : 36
+            Layout.alignment: Qt.AlignRight
+            Layout.preferredWidth: Math.max(118, contentItem.implicitWidth + 32)
+            Layout.preferredHeight: 38
+            enabled: rectangle.sendButtonVisibility
+            hoverEnabled: true
+            text: MessagesAdapter.editId !== "" ? JamiStrings.edit
+                : MessagesAdapter.replyToId !== "" ? JamiStrings.reply : JamiStrings.send + "(S)"
+            contentItem: Text {
+                text: sendTextButton.text
+                color: sendTextButton.enabled && sendTextButton.hovered ? "white"
+                    : JamiTheme.darkTheme ? "#38cf84" : "#06ad56"
+                font.pixelSize: 16
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+            }
+            background: Rectangle {
+                radius: 4
+                color: sendTextButton.down ? "#059c4e"
+                    : sendTextButton.enabled && sendTextButton.hovered ? "#07c160"
+                    : JamiTheme.darkTheme ? "#353535" : "#e9e9e9"
+                border.width: sendTextButton.visualFocus ? 1 : 0
+                border.color: "#07c160"
+            }
+            onClicked: {
+                rectangle.showPreview = false;
+                rectangle.sendMessageButtonClicked();
+            }
+            Shortcut {
+                sequence: "Alt+S"
+                enabled: sendTextButton.visible && sendTextButton.enabled && messageBarTextArea.textAreaObj.activeFocus
+                onActivated: sendTextButton.clicked()
+            }
+        }
+    }
+
+    component ComposerTool: AbstractButton {
+        id: tool
+        required property string glyph
+        required property string label
+        property bool active: false
+        implicitWidth: 34
+        implicitHeight: 34
+        hoverEnabled: true
+        Accessible.name: label
+        ToolTip.text: label
+        ToolTip.visible: hovered
+        ToolTip.delay: 480
+        background: Rectangle {
+            radius: 4
+            color: tool.down ? "#25888888" : tool.hovered || tool.active || tool.visualFocus ? "#18888888" : "transparent"
+        }
+        contentItem: Item {
+            Shape {
+                anchors.centerIn: parent
+                width: 24
+                height: 24
+                scale: 0.91
+                ShapePath {
+                    strokeColor: tool.active ? "#07b75d" : JamiTheme.darkTheme ? "#ddd" : "#505050"
+                    strokeWidth: 1.45
+                    fillColor: "transparent"
+                    capStyle: ShapePath.RoundCap
+                    joinStyle: ShapePath.RoundJoin
+                    PathSvg { path: tool.glyph }
+                }
+            }
         }
     }
 }

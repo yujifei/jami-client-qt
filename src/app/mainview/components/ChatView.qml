@@ -611,6 +611,8 @@ Item {
                     ChatViewFooter {
                         id: chatViewFooter
                         objectName: "chatViewFooter"
+                        canSearch: root.swarmDetailsVisibility
+                        onSearchRequested: extrasPanel.switchToPanel(ChatView.MessagesResearchPanel)
                         convContext: root.convContext
 
                         visible: {

@@ -29,7 +29,9 @@ Rectangle {
     property string previousConvId
     property string previousAccountId
     property bool showTypo: messageBar.showTypo
-    property real marginSize: 4
+    property real marginSize: 0
+    property alias canSearch: messageBar.canSearch
+    signal searchRequested()
 
     // Injected conversation context; defaults to the global singleton for
     // the main window.
@@ -60,8 +62,6 @@ Rectangle {
         previousConvId = convContext.id;
         previousAccountId = CurrentAccount.id;
 
-        // turn off the button animations when switching convs
-        messageBar.animate = false;
         messageBar.textAreaObj.clearText();
 
         // restore the draft state of contents for a specific conversation
@@ -71,14 +71,6 @@ Rectangle {
             for (var i = 0; i < restoredContent["files"].length; ++i) {
                 messageBar.fileContainer.filesToSendListModel.addToPending(restoredContent["files"][i]);
             }
-        }
-    }
-
-    Connections {
-        target: convContext
-
-        function onIdChanged() {
-            messageBar.animate = true;
         }
     }
 
@@ -114,19 +106,20 @@ Rectangle {
 
         visible: false
         parent: root
-        x: messageBar.x + 140
+        x: Math.max(0, messageBar.width - 335)
         y: isVideo ? -165 : -65
     }
 
     MessageBar {
         id: messageBar
         convContext: root.convContext
+        onSearchRequested: root.searchRequested()
 
         anchors.bottom: root.bottom
-        anchors.bottomMargin: marginSize
+        anchors.bottomMargin: root.marginSize
         anchors.horizontalCenter: root.horizontalCenter
 
-        width: root.width - 2 * marginSize
+        width: root.width - 2 * root.marginSize
 
         property var emojiPicker
 
@@ -185,14 +178,14 @@ Rectangle {
         }
 
         function setXposition() {
-            return messageBar.width - JamiTheme.emojiPickerWidth;
+            return 8;
         }
 
         function setYposition() {
-            return -JamiTheme.emojiPickerHeight;
+            return WITH_WEBENGINE ? -JamiTheme.emojiPickerHeight : -222;
         }
 
-        sendButtonVisibility: text.trim() || messageBar.fileContainer.filesToSendCount
+        sendButtonVisibility: text.trim().length > 0 || messageBar.fileContainer.filesToSendCount > 0
 
         onEmojiButtonClicked: {
             if (emojiPicker && emojiPicker.opened) {
