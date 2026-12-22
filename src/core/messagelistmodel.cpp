@@ -534,6 +534,7 @@ MessageListModel::data(int idx, int role) const
 QVariant
 MessageListModel::dataForItem(const item_t& item, int, int role) const
 {
+    const bool fromOtherDevice = personal_ && item.second.commit.value("fromOtherDevice") == "1";
     // Used only for reply roles.
     const auto getReplyIndex = [this, &item, &role]() -> int {
         QString replyId = item.second.commit["reply-to"];
@@ -547,13 +548,17 @@ MessageListModel::dataForItem(const item_t& item, int, int role) const
     switch (role) {
     case Role::Id:
         return QVariant(item.first);
+    case Role::FromOtherDevice:
+        return QVariant(fromOtherDevice);
     case Role::Author:
         return QVariant(item.second.authorUri);
     case Role::Body: {
         if (account_) {
             if (item.second.type == lrc::api::interaction::Type::CALL) {
-                return QVariant(interaction::getCallInteractionString(item.second.authorUri == account_->profileInfo.uri,
-                                                                      item.second));
+                return QVariant(
+                    interaction::getCallInteractionString(!fromOtherDevice
+                                                              && item.second.authorUri == account_->profileInfo.uri,
+                                                          item.second));
             } else if (item.second.type == lrc::api::interaction::Type::CONTACT) {
                 auto bestName = item.second.authorUri == account_->profileInfo.uri
                                     ? account_->accountModel->bestNameForAccount(account_->id)
@@ -572,7 +577,7 @@ MessageListModel::dataForItem(const item_t& item, int, int role) const
         return QVariant(item.second.body);
     }
     case Role::IsLastSent:
-        return QVariant(item.first == lastSent_);
+        return QVariant(!fromOtherDevice && item.first == lastSent_);
     case Role::DocumentId:
         return QVariant(item.second.commit["uri"]);
     case Role::Timestamp:

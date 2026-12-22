@@ -64,7 +64,8 @@ struct Info;
     X(IsLastSent) \
     X(Index) \
     X(OriginalBody) \
-    X(ParsedOriginalBody)
+    X(ParsedOriginalBody) \
+    X(FromOtherDevice)
 
 namespace MessageList {
 Q_NAMESPACE

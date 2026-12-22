@@ -34,7 +34,7 @@ SBSMessageBase {
     visible: isActive || root.confId === "" || Duration > 0
     height: visible ? implicitHeight : 0
 
-    isOutgoing: Author === CurrentAccount.uri
+    isOutgoing: Author === CurrentAccount.uri && !FromOtherDevice
     author: Author
     readers: Readers
     formattedTime: MessagesAdapter.getFormattedTime(Timestamp)
@@ -74,7 +74,7 @@ SBSMessageBase {
     Accessible.onPressAction: redial(media)
     Accessible.role: canRedial ? Accessible.Button : Accessible.StaticText
     Accessible.name: {
-        let name = isOutgoing ? JamiStrings.inReplyToYou : UtilsAdapter.getBestNameForUri(CurrentAccount.id, Author);
+        let name = Author === CurrentAccount.uri ? JamiStrings.inReplyToYou : UtilsAdapter.getBestNameForUri(CurrentAccount.id, Author);
         return name + ": " + callLabel.text + " " + formattedDay;
     }
     Accessible.description: {

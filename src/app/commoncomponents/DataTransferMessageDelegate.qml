@@ -88,7 +88,7 @@ Loader {
             id: deletedItem
             convContext: rootDelegate.convContext
 
-            isOutgoing: Author === CurrentAccount.uri
+            isOutgoing: Author === CurrentAccount.uri && !FromOtherDevice
             showTime: rootDelegate.showTime
             showDay: rootDelegate.showDay
             seq: rootDelegate.seq
@@ -140,7 +140,7 @@ Loader {
 
             transferId: Id
             property var transferStats: MessagesAdapter.getTransferStats(transferId, rootDelegate.transferStatus)
-            property bool canOpen: rootDelegate.transferStatus === Interaction.TransferStatus.TRANSFER_FINISHED || isOutgoing
+            property bool canOpen: rootDelegate.transferStatus === Interaction.TransferStatus.TRANSFER_FINISHED || (Author === CurrentAccount.uri && !FromOtherDevice)
             property real maxMsgWidth: rootDelegate.width - senderMargin - 2 * hPadding - avatarBlockWidth - buttonsLoader.width - 24 - 6 - 24
 
             // Timer to update the translation bar
@@ -157,7 +157,7 @@ Loader {
                 }
             }
 
-            isOutgoing: Author === CurrentAccount.uri
+            isOutgoing: Author === CurrentAccount.uri && !FromOtherDevice
             showTime: rootDelegate.showTime
             showDay: rootDelegate.showDay
             seq: rootDelegate.seq
@@ -328,7 +328,7 @@ Loader {
             id: localMediaMsgItem
             convContext: rootDelegate.convContext
 
-            isOutgoing: Author === CurrentAccount.uri
+            isOutgoing: Author === CurrentAccount.uri && !FromOtherDevice
             transferId: Id
             property var transferStats: MessagesAdapter.getTransferStats(transferId, rootDelegate.transferStatus)
             showTime: rootDelegate.showTime

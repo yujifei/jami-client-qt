@@ -39,6 +39,7 @@ Control {
     // these MUST be set but we won't use the 'required' keyword yet
     signal bubbleActivated()
     property bool isOutgoing
+    readonly property bool ownAuthor: Author === CurrentAccount.uri
     property bool showTime: false
     property bool showDay: false
     property int seq
@@ -312,9 +313,9 @@ Control {
                     x: root.isOutgoing ? 12 : 0
                     width: root.avatarSize
                     height: root.avatarSize
-                    mode: root.isOutgoing ? Avatar.Mode.Account : Avatar.Mode.Contact
-                    typePrefix: root.isOutgoing ? "chatAccount" : "chatContact"
-                    imageId: root.isOutgoing ? CurrentAccount.id : root.author
+                    mode: root.ownAuthor ? Avatar.Mode.Account : Avatar.Mode.Contact
+                    typePrefix: root.ownAuthor ? "chatAccount" : "chatContact"
+                    imageId: root.ownAuthor ? CurrentAccount.id : root.author
                     showPresenceIndicator: false
                     layer.enabled: true
                     layer.effect: OpacityMask {
@@ -382,7 +383,7 @@ Control {
                                             "qrc:/commoncomponents/ShowMoreMenu.qml");
                                 obj = component.createObject(more, {
                                                                  "emojiReactions": emojiReactions,
-                                                                 "isOutgoing": isOutgoing,
+                                                                 "isOutgoing": root.ownAuthor,
                                                                  "msgId": Id,
                                                                  "msgBody": Body,
                                                                  "type": root.type,
@@ -452,7 +453,7 @@ Control {
                                     var component = Qt.createComponent(
                                                 "qrc:/commoncomponents/ShareMessageMenu.qml");
                                     obj = component.createObject(share, {
-                                                                     "isOutgoing": isOutgoing,
+                                                                     "isOutgoing": root.ownAuthor,
                                                                      "msgId": Id,
                                                                      "msgBody": Body,
                                                                      "type": root.type,

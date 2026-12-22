@@ -28,7 +28,7 @@ SBSMessageBase {
 
     Accessible.role: Accessible.StaticText
     Accessible.name: {
-        let name = isOutgoing ? JamiStrings.inReplyToYou : UtilsAdapter.getBestNameForUri(CurrentAccount.id, Author);
+        let name = Author === CurrentAccount.uri ? JamiStrings.inReplyToYou : UtilsAdapter.getBestNameForUri(CurrentAccount.id, Author);
         return name + ": " + Body + " " + formattedTime;
     }
     Accessible.description: {
@@ -56,7 +56,7 @@ SBSMessageBase {
         }
     }
 
-    isOutgoing: Author === CurrentAccount.uri
+    isOutgoing: Author === CurrentAccount.uri && !FromOtherDevice
     author: Author
     readers: Readers
     timestamp: Timestamp
