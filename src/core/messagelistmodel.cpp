@@ -604,6 +604,8 @@ MessageListModel::dataForItem(const item_t& item, int, int role) const
         return QVariant(item.second.parsedOriginalBody);
     case Role::ActionUri:
         return QVariant(item.second.commit["uri"]);
+    case Role::CallMedia:
+        return QVariant(item.second.commit.value("callMedia"));
     case Role::ConfId:
         return QVariant(item.second.commit["confId"]);
     case Role::DeviceId:

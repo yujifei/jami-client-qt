@@ -44,6 +44,7 @@ struct Info;
     X(IsRead) \
     X(ContactAction) \
     X(ActionUri) \
+    X(CallMedia) \
     X(ConfId) \
     X(DeviceId) \
     X(LinkPreviewInfo) \

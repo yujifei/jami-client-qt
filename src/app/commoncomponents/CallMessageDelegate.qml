@@ -28,7 +28,7 @@ SBSMessageBase {
     property var confId: ConfId
     property string currentCallId: CurrentCall.id
     property bool isRemoteImage
-    property color baseColor: JamiTheme.messageInBgColor
+    property color baseColor: bubble.color
     property bool isActive: LRCInstance.indexOfActiveCall(root.confId, ActionUri, DeviceId) !== -1
 
     visible: isActive || root.confId === "" || Duration > 0
@@ -39,7 +39,40 @@ SBSMessageBase {
     readers: Readers
     formattedTime: MessagesAdapter.getFormattedTime(Timestamp)
 
-    Accessible.role: Accessible.StaticText
+    readonly property bool canRedial: !isActive && confId === "" && convContext.isCoreDialog
+        && convContext.id === CurrentConversation.id && !convContext.inCall
+        && !convContext.isRequest && !convContext.needsSyncing && !redialCooldown.running
+    readonly property string media: CallMedia || ""
+    function redial(kind) {
+        if (!canRedial || (kind === "video" && !CurrentAccount.videoEnabled_Video))
+            return;
+        if (kind !== "audio" && kind !== "video") {
+            mediaMenu.popup();
+            return;
+        }
+        redialCooldown.start();
+        if (kind === "video")
+            CallAdapter.startCall();
+        else
+            CallAdapter.startAudioOnlyCall();
+    }
+
+    Timer { id: redialCooldown; interval: 1000 }
+    Menu {
+        id: mediaMenu
+        MenuItem {
+            text: JamiStrings.startAudioCall
+            onTriggered: root.redial("audio")
+        }
+        MenuItem {
+            text: JamiStrings.startVideoCall
+            enabled: CurrentAccount.videoEnabled_Video
+            onTriggered: root.redial("video")
+        }
+    }
+    onBubbleActivated: redial(media)
+    Accessible.onPressAction: redial(media)
+    Accessible.role: canRedial ? Accessible.Button : Accessible.StaticText
     Accessible.name: {
         let name = isOutgoing ? JamiStrings.inReplyToYou : UtilsAdapter.getBestNameForUri(CurrentAccount.id, Author);
         return name + ": " + callLabel.text + " " + formattedDay;
@@ -55,7 +88,6 @@ SBSMessageBase {
 
     bubble.border.color: convContext.color
     bubble.border.width: 0
-    bubble.color: JamiTheme.messageInBgColor
     bubble.opacity: 1
 
     Connections {
@@ -68,21 +100,27 @@ SBSMessageBase {
     innerContent.children: [
         RowLayout {
             id: msg
+            layoutDirection: root.isOutgoing && !root.isActive ? Qt.RightToLeft : Qt.LeftToRight
             anchors.right: isOutgoing ? parent.right : undefined
             spacing: 0
 
             Image {
                 id: statusIcon
 
-                Layout.leftMargin: 8
-                width: 10
-                height: 10
+                Layout.leftMargin: root.isOutgoing ? 0 : 10
+                Layout.rightMargin: root.isOutgoing ? 10 : 0
+                Layout.preferredWidth: 20
+                Layout.preferredHeight: 20
 
                 verticalAlignment: Qt.AlignVCenter
 
                 visible: !root.isActive
 
                 source: {
+                    if (root.media === "video")
+                        return JamiResources.videocam_24dp_svg;
+                    if (root.media === "audio" && Duration > 0)
+                        return JamiResources.start_audiocall_24dp_svg;
                     if (root.isOutgoing) {
                         if (Duration > 0)
                             return JamiResources.bidirectional_outgoing_call_24dp_svg;
@@ -128,11 +166,21 @@ SBSMessageBase {
                 bottomPadding: 8
 
                 Layout.fillWidth: true
-                Layout.rightMargin: root.isActive && root.currentCallId !== root.confId ? 0 : root.timeWidth + 16
+                Layout.rightMargin: root.isActive ? 0 : root.isOutgoing ? 6 : 12
 
-                Layout.leftMargin: root.isActive ? 10 : 5
+                Layout.leftMargin: root.isOutgoing || root.isActive ? 12 : 6
 
-                text: root.isActive ? bubble.timestampItem.formattedTime : Body
+                text: {
+                    if (root.isActive)
+                        return bubble.timestampItem.formattedTime;
+                    if (Duration > 0 && root.confId === "" && Qt.locale().name.startsWith("zh")) {
+                        const pad = n => String(n).padStart(2, "0");
+                        const hours = Math.floor(Duration / 3600);
+                        return "通话时长 " + (hours > 0 ? pad(hours) + ":" : "")
+                            + pad(Math.floor(Duration / 60) % 60) + ":" + pad(Duration % 60);
+                    }
+                    return Body;
+                }
 
                 verticalAlignment: Qt.AlignVCenter
                 horizontalAlignment: Qt.AlignHCenter
@@ -167,7 +215,7 @@ SBSMessageBase {
         }
     }
     Component.onCompleted: {
-        bubble.timestampItem.visible = (!root.isActive || root.currentCallId === root.confId) && !isActive;
+        bubble.timestampItem.visible = false;
         opacity = 1;
     }
 }

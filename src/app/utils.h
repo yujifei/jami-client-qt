@@ -81,6 +81,7 @@ QImage imageFromBase64String(const QString& str,
 QImage imageFromBase64Data(const QByteArray& data,
                            bool circleCrop = true,
                            const QSize& circleCropSize = QSize());
+QImage chatPhoto(LRCInstance* instance, const QString& id, const QSize& size, bool own);
 QImage accountPhoto(LRCInstance* instance, const QString& accountId, const QSize& size = defaultAvatarSize);
 QImage contactPhoto(LRCInstance* instance,
                     const QString& contactUri,

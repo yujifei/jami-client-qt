@@ -90,12 +90,13 @@ Loader {
 
             isOutgoing: Author === CurrentAccount.uri
             showTime: rootDelegate.showTime
+            showDay: rootDelegate.showDay
             seq: rootDelegate.seq
             author: Author
             readers: Readers
             timestamp: rootDelegate.timestamp
             formattedTime: rootDelegate.formattedTime
-            formattedDay: rootDelegate.formattedTime
+            formattedDay: rootDelegate.formattedDay
             extraHeight: 0
             textContentWidth: textEditId.width
             textContentHeight: textEditId.height
@@ -158,6 +159,7 @@ Loader {
 
             isOutgoing: Author === CurrentAccount.uri
             showTime: rootDelegate.showTime
+            showDay: rootDelegate.showDay
             seq: rootDelegate.seq
             author: Author
             location: Body
@@ -165,7 +167,7 @@ Loader {
             readers: Readers
             timestamp: rootDelegate.timestamp
             formattedTime: rootDelegate.formattedTime
-            formattedDay: rootDelegate.formattedTime
+            formattedDay: rootDelegate.formattedDay
             extraHeight: progressBar.visible ? 25 : 0
 
             innerContent.children: [
@@ -330,6 +332,7 @@ Loader {
             transferId: Id
             property var transferStats: MessagesAdapter.getTransferStats(transferId, rootDelegate.transferStatus)
             showTime: rootDelegate.showTime
+            showDay: rootDelegate.showDay
             seq: rootDelegate.seq
             author: Author
             location: Body

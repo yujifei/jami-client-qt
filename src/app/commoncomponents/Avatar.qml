@@ -56,6 +56,7 @@ Item {
     property alias fillMode: image.fillMode
 
     onImageIdChanged: image.updateSource()
+    onTypePrefixChanged: if (image) image.updateSource()
 
     Connections {
         target: AvatarRegistry

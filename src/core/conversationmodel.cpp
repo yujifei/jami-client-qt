@@ -831,6 +831,9 @@ ConversationModel::removeConversation(const QString& uid, bool banned, bool keep
         return;
 
     auto& conversation = d_->conversations.at(conversationIdx);
+    if (conversation.isCoreDialog() && conversation.participants.size() == 1
+        && conversation.participants.front().uri == owner.profileInfo.uri)
+        return;
     // Remove contact from daemon
     // NOTE: this will also remove the conversation into the database for non-swarm and remove
     // conversation repository for one-to-one.

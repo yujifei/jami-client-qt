@@ -66,10 +66,10 @@ ListView {
     function computeTimestampVisibility(item1, item1Index, item2, item2Index) {
         if (item1 && item2) {
             if (item1Index < item2Index) {
-                item1.showTime = item1.timestamp - item2.timestamp > JamiTheme.timestampIntervalTime;
+                item1.showTime = Math.abs(item1.timestamp - item2.timestamp) >= 300;
                 item1.showDay = item1.formattedDay !== item2.formattedDay;
             } else {
-                item2.showTime = item2.timestamp - item1.timestamp > JamiTheme.timestampIntervalTime;
+                item2.showTime = Math.abs(item2.timestamp - item1.timestamp) >= 300;
                 item2.showDay = item2.formattedDay !== item1.formattedDay;
             }
             return true;

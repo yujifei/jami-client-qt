@@ -208,8 +208,7 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            color: JamiQmlUtils.mainViewRectObj ? JamiQmlUtils.mainViewRectObj.baseColor : JamiTheme.globalBackgroundColor
-            visible: root.inCallView
+            color: JamiTheme.darkTheme ? "#111111" : "#f5f5f5"
         }
         Connections {
             target: CallAdapter

@@ -218,6 +218,7 @@ Control {
 
             Avatar {
                 id: userAvatar
+                visible: !convContext.isCoreDialog
 
                 width: JamiTheme.iconButtonLarge
                 height: JamiTheme.iconButtonLarge
@@ -300,7 +301,7 @@ Control {
                     Layout.fillWidth: true
                     Layout.alignment: Qt.AlignVCenter | Qt.AlignLeft
 
-                    visible: text.length && convContext.title !== convContext.description
+                    visible: !convContext.isCoreDialog && text.length && convContext.title !== convContext.description
                     font.family: convContext.isCoreDialog && convContext.description.length === 40 ? JamiTheme.ubuntuMonoFontFamily : JamiTheme.ubuntuFontFamily
                     font.pointSize: JamiTheme.textFontSize
                     color: JamiTheme.faddedLastInteractionFontColor
@@ -364,14 +365,14 @@ Control {
     }
 
     background: Rectangle {
-        color: JamiTheme.globalIslandColor
-        radius: height / 2
+        color: JamiTheme.darkTheme ? "#1b1b1b" : "#f5f5f5"
+        radius: 3
 
         layer.enabled: true
         layer.effect: MultiEffect {
             id: conversationTitleMultiEffect
             anchors.fill: parent
-            shadowEnabled: true
+            shadowEnabled: false
             shadowBlur: JamiTheme.shadowBlur
             shadowColor: JamiTheme.shadowColor
             shadowHorizontalOffset: JamiTheme.shadowHorizontalOffset

@@ -37,6 +37,7 @@ Control {
     property real extraHeight: 0
 
     // these MUST be set but we won't use the 'required' keyword yet
+    signal bubbleActivated()
     property bool isOutgoing
     property bool showTime: false
     property bool showDay: false
@@ -53,8 +54,8 @@ Control {
     property var readers: []
     property int timestamp: Timestamp
     readonly property real senderMargin: 64
-    readonly property real avatarSize: 20
-    readonly property real msgRadius: 10
+    readonly property real avatarSize: 36
+    readonly property real msgRadius: 5
     readonly property real hPadding: JamiTheme.sbsMessageBasePreferredPadding
     property bool textHovered: false
     property alias replyAnimation: selectAnimation
@@ -63,7 +64,7 @@ Control {
     property real textContentWidth
     property real textContentHeight
     property bool isReply: ReplyTo !== ""
-    property real timeWidth: timestampItem.width
+    property real timeWidth: type === Interaction.Type.DATA_TRANSFER ? timestampItem.width : 0
     property real editedWidth: 0
     property bool showOriginal: false
     onIdChanged: showOriginal = false
@@ -81,7 +82,8 @@ Control {
     readonly property ListView listView: ListView.view ? ListView.view : parent.ListView.view
 
     function getBaseColor() {
-        var baseColor = isOutgoing ? convContext.color : JamiTheme.messageInBgColor;
+        var sent = isOutgoing && type !== Interaction.Type.DATA_TRANSFER;
+        var baseColor = JamiTheme.darkTheme ? (sent ? "#215f3d" : "#2c2c2c") : (sent ? "#95ec69" : "#ffffff");
         if (Id === MessagesAdapter.replyToId || Id === MessagesAdapter.editId) {
             // If we are replying to or editing the message
             return Qt.darker(baseColor, 1.5);
@@ -109,13 +111,33 @@ Control {
         width: parent.width - hPadding * 2
         spacing: 0
 
-        TimestampInfo {
+        Rectangle {
             id: dateItem
-            showDay: root.showDay
-            formattedDay: root.formattedDay
+            visible: root.showDay || root.showTime
             Layout.alignment: Qt.AlignHCenter
-            Layout.fillWidth: true
-            Layout.fillHeight: true
+            Layout.topMargin: 5
+            Layout.bottomMargin: 14
+            implicitWidth: stamp.implicitWidth + 12
+            implicitHeight: stamp.implicitHeight + 5
+            color: JamiTheme.darkTheme ? "#474747" : "#dedede"
+            radius: 3
+            Label {
+                id: stamp
+                anchors.centerIn: parent
+                color: JamiTheme.darkTheme ? "#eeeeee" : "#565656"
+                font.pixelSize: 12
+                text: {
+                    const date = new Date(root.timestamp * 1000);
+                    const today = new Date();
+                    const yesterday = new Date();
+                    yesterday.setDate(today.getDate() - 1);
+                    let day = "";
+                    if (today.toDateString() !== date.toDateString())
+                        day = (date.toDateString() === yesterday.toDateString() ? root.formattedDay
+                            : Qt.formatDate(date, Qt.locale().name.startsWith("zh") ? "yyyy年M月d日" : "yyyy-MM-dd")) + " ";
+                    return day + Qt.formatTime(date, "HH:mm");
+                }
+            }
         }
 
         Label {
@@ -130,7 +152,7 @@ Control {
                 elideWidth: 200
                 elide: Qt.ElideMiddle
             }
-            visible: (seq === MsgSeq.first || seq === MsgSeq.single) && !isOutgoing && !isReply
+            visible: !convContext.isCoreDialog && (seq === MsgSeq.first || seq === MsgSeq.single) && !isOutgoing && !isReply
 
             font.pointSize: JamiTheme.smallFontSize
             color: JamiTheme.chatviewSecondaryInformationColor
@@ -254,6 +276,8 @@ Control {
 
         RowLayout {
             id: msgRowlayout
+            layoutDirection: root.isOutgoing ? Qt.RightToLeft : Qt.LeftToRight
+            spacing: 0
 
             HoverHandler {
                 id: parenthandler
@@ -265,7 +289,7 @@ Control {
                                           || share.hovered || parenthandler.hovered)
 
             Layout.preferredHeight: {
-                var h = innerContent.height + root.extraHeight;
+                var h = Math.max(root.avatarSize, innerContent.height + root.extraHeight);
                 if (emojiReactions.emojis !== "")
                     h += emojiReactions.height - 8;
                 if ((IsEmojiOnly && (root.seq === MsgSeq.last || root.seq === MsgSeq.single)
@@ -275,24 +299,31 @@ Control {
                     h += 25;
                 return h;
             }
-            Layout.topMargin: ((seq === MsgSeq.first || seq === MsgSeq.single) && !root.isReply)
-                              ? 3.5 : 0
-            Layout.bottomMargin: root.bigMsg ? timestampItem.timeLabel.height : 0
+            Layout.topMargin: root.isReply ? 0 : 2
+            Layout.bottomMargin: 12
 
             Item {
                 id: avatarBlock
-
-                Layout.preferredWidth: isOutgoing ? 0 : avatar.width + hPadding / 3
-                Layout.preferredHeight: isOutgoing ? 0 : bubble.height
+                Layout.preferredWidth: root.avatarSize + 12
+                Layout.preferredHeight: root.avatarSize
+                Layout.alignment: Qt.AlignTop
                 Avatar {
                     id: avatar
-                    visible: !isOutgoing && (seq === MsgSeq.last || seq === MsgSeq.single)
-                    anchors.bottom: parent.bottom
-                    width: avatarSize
-                    height: avatarSize
-                    imageId: root.author
+                    x: root.isOutgoing ? 12 : 0
+                    width: root.avatarSize
+                    height: root.avatarSize
+                    mode: root.isOutgoing ? Avatar.Mode.Account : Avatar.Mode.Contact
+                    typePrefix: root.isOutgoing ? "chatAccount" : "chatContact"
+                    imageId: root.isOutgoing ? CurrentAccount.id : root.author
                     showPresenceIndicator: false
-                    mode: Avatar.Mode.Contact
+                    layer.enabled: true
+                    layer.effect: OpacityMask {
+                        maskSource: Rectangle {
+                            width: avatar.width
+                            height: avatar.height
+                            radius: 4
+                        }
+                    }
                 }
             }
 
@@ -449,12 +480,23 @@ Control {
                     property bool isDeleted: false
                     z: -1
                     out: isOutgoing
-                    type: seq
+                    type: MsgSeq.single
                     isReply: root.isReply
                     color: IsEmojiOnly ? "transparent" : root.getBaseColor()
                     radius: msgRadius
                     anchors.right: isOutgoing ? parent.right : undefined
                     anchors.top: parent.top
+
+                    Rectangle {
+                        width: 9
+                        height: 9
+                        x: root.isOutgoing ? parent.width - width / 2 : -width / 2
+                        y: 13
+                        rotation: 45
+                        radius: 1
+                        color: bubble.color
+                        visible: !IsEmojiOnly && bubble.color.a > 0 && !root.isReply
+                    }
 
                     property real timePosition: JamiTheme.emojiMargins + emojiReactions.width + 8
                     property alias timestampItem: timestampItem
@@ -467,7 +509,7 @@ Control {
                                                                                     + root.editedWidth) :
                               innerContent.childrenRect.width)
                     height: innerContent.childrenRect.height + (visible ? root.extraHeight : 0) + (
-                                root.bigMsg ? 15 : 0)
+                                root.bigMsg && root.type === Interaction.Type.DATA_TRANSFER ? 15 : 0)
 
                     HoverHandler {
                         target: root
@@ -480,8 +522,7 @@ Control {
                     TimestampInfo {
                         id: timestampItem
 
-                        showTime: IsEmojiOnly && !(root.seq === MsgSeq.last || root.seq
-                                                   === MsgSeq.single) ? false : true
+                        showTime: root.type === Interaction.Type.DATA_TRANSFER
                         formattedTime: root.formattedTime
 
                         timeColor: IsEmojiOnly || root.timeUnderBubble ? (JamiTheme.darkTheme
@@ -521,12 +562,16 @@ Control {
                         hoverEnabled: true
 
                         onClicked: function (mouse) {
-                            if (root.hoveredLink) {
+                            if (root.type === Interaction.Type.CALL) {
+                                root.bubbleActivated();
+                            } else if (root.hoveredLink) {
                                 MessagesAdapter.openUrl(root.hoveredLink);
                             }
                         }
 
                         onDoubleClicked: {
+                            if (root.type === Interaction.Type.CALL)
+                                return;
                             MessagesAdapter.editId = "";
                             MessagesAdapter.replyToId = Id;
                         }
@@ -652,7 +697,8 @@ Control {
             Item {
                 id: status
                 Layout.alignment: Qt.AlignBottom
-                width: JamiTheme.avatarReadReceiptSize
+                Layout.preferredWidth: 0
+                Layout.preferredHeight: 12
                 property bool isAlone: convContext ? convContext.members.count === 1 : false
 
                 Rectangle {
@@ -667,6 +713,7 @@ Control {
                     visible: isOutgoing && Status === Interaction.Status.SENDING && !status.isAlone
 
                     anchors.bottom: parent.bottom
+                    x: root.isOutgoing ? -16 : 4
                 }
 
                 ResponsiveImage {
@@ -681,6 +728,7 @@ Control {
                     visible: IsLastSent === true && root.readers.length === 0
                     anchors.bottom: parent.bottom
 
+                    x: root.isOutgoing ? -16 : 4
                     source: JamiResources.receive_24dp_svg
                 }
 
@@ -693,6 +741,7 @@ Control {
                     height: JamiTheme.avatarReadReceiptSize
 
                     anchors.bottom: parent.bottom
+                    x: root.isOutgoing ? -width - 4 : 4
                     readers: root.readers
                 }
 
@@ -707,7 +756,7 @@ Control {
                     }
                 }
                 Loader {
-                    active: status.isAlone && convContext.lastSelfMessageId === Id
+                    active: false
                     sourceComponent: selfReadIconComp
                     anchors.bottom: parent.bottom
                 }
@@ -824,9 +873,7 @@ Control {
             Layout.fillWidth: true
             orientation: ListView.Horizontal
             Layout.preferredHeight: {
-                if (showTime || seq === MsgSeq.last)
-                    return contentHeight + dateItem.contentHeight;
-                else if (readsMultiple.visible)
+                if (readsMultiple.visible)
                     return JamiTheme.avatarReadReceiptSize;
                 return 0;
             }

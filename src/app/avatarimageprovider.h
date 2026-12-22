@@ -59,7 +59,9 @@ public:
         QImage image;
         const auto& type = idInfo.at(0);
 
-        if (type == "conversation") {
+        if (type == "chatAccount" || type == "chatContact") {
+            image = Utils::chatPhoto(lrcInstance_, imageId, requestedSize_, type == "chatAccount");
+        } else if (type == "conversation") {
             if (imageId == "temp")
                 image = Utils::tempConversationAvatar(requestedSize_);
             else

@@ -38,6 +38,8 @@ Item {
 
     property var isAdmin: UtilsAdapter.getParticipantRole(CurrentAccount.id, CurrentConversation.id, CurrentAccount.uri) === Member.Role.ADMIN || CurrentConversation.isCoreDialog
     property string textColor: UtilsAdapter.luma(innerRect.color) ? JamiTheme.chatviewTextColorLight : JamiTheme.chatviewTextColorDark
+    readonly property bool personal: CurrentConversation.isCoreDialog && CurrentConversation.id !== ""
+        && UtilsAdapter.getPeerUri(CurrentAccount.id, CurrentConversation.id) === CurrentAccount.uri
     property string coreDialogDisplayName: ""
     property bool coreDialogHasDisplayNameOverride: false
 
@@ -671,6 +673,7 @@ Item {
 
                 NewMaterialButton {
                     id: removeConversation
+                    visible: !root.personal
 
                     width: parent.width
 
@@ -701,7 +704,7 @@ Item {
                     iconSource: JamiResources.kick_member_24dp_svg
                     text: JamiStrings.removeContact
 
-                    visible: CurrentConversation.isCoreDialog
+                    visible: CurrentConversation.isCoreDialog && !root.personal
                     onClicked: {
                         var dlg = viewCoordinator.presentDialog(appWindow, "commoncomponents/ConfirmDialog.qml", {
                                                                     "titleText": JamiStrings.confirmAction,
@@ -724,7 +727,7 @@ Item {
                     iconSource: JamiResources.block_black_24dp_svg
                     text: JamiStrings.blockContact
 
-                    visible: CurrentConversation.isCoreDialog
+                    visible: CurrentConversation.isCoreDialog && !root.personal
 
                     onClicked: {
                         var dlg = viewCoordinator.presentDialog(appWindow, "commoncomponents/ConfirmDialog.qml", {

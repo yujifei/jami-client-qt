@@ -31,6 +31,7 @@ ContextMenuAutoLoader {
     property string responsibleConvUid: ""
     property bool isBanned: false
     property bool isCoreDialog: false
+    readonly property bool personal: isCoreDialog && idText !== "" && idText === CurrentAccount.uri
     property var mode: undefined
     property int contactType: Profile.Type.INVALID
     // whether the current user is already in a call in the conversation or not
@@ -71,7 +72,7 @@ ContextMenuAutoLoader {
         GeneralMenuItem {
             id: deleteConversation
 
-            canTrigger: mode === Conversation.Mode.NON_SWARM && !isInCall && !root.isBanned
+            canTrigger: !root.personal && mode === Conversation.Mode.NON_SWARM && !isInCall && !root.isBanned
             itemName: JamiStrings.deleteConversation
             iconSource: JamiResources.clear_24dp_svg
             onClicked: MessagesAdapter.clearConversationHistory(responsibleAccountId, responsibleConvUid)
@@ -79,7 +80,7 @@ ContextMenuAutoLoader {
         GeneralMenuItem {
             id: removeConversation
 
-            canTrigger: !isInCall && !root.isBanned
+            canTrigger: !root.personal && !isInCall && !root.isBanned
             itemName: mode === Conversation.Mode.ONE_TO_ONE ? JamiStrings.removeConversation : JamiStrings.leaveGroup
             iconSource: JamiResources.disconnect_participant_24dp_svg
             onClicked: {
@@ -96,7 +97,7 @@ ContextMenuAutoLoader {
         GeneralMenuItem {
             id: removeContact
 
-            canTrigger: !isInCall && !root.isBanned && mode === Conversation.Mode.ONE_TO_ONE
+            canTrigger: !root.personal && !isInCall && !root.isBanned && mode === Conversation.Mode.ONE_TO_ONE
             itemName: JamiStrings.removeContact
             iconSource: JamiResources.kick_member_24dp_svg
             onClicked: {

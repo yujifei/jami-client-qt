@@ -73,9 +73,9 @@ SBSMessageBase {
         TextEdit {
             id: textEditId
 
-            padding: isEmojiOnly ? 5 : 10
-            topPadding: bubble.isDeleted ? 6 : 10
-            bottomPadding: bubble.isDeleted ? 6 : 10
+            padding: isEmojiOnly ? 5 : 11
+            topPadding: bubble.isDeleted ? 6 : 9
+            bottomPadding: bubble.isDeleted ? 6 : 9
             anchors.right: isOutgoing ? parent.right : undefined
             anchors.rightMargin: isOutgoing && !isEmojiOnly && !bigMsg ? rootDelegate.timeWidth + rootDelegate.editedWidth : 0
             text: {
@@ -107,7 +107,7 @@ SBSMessageBase {
                 else if (isEmojiOnly)
                     Math.min((2 / 3) * rootDelegate.maxMsgWidth, implicitWidth, innerContent.width - senderMargin - (innerContent.width - senderMargin) % (JamiTheme.chatviewEmojiSize + 2));
                 else
-                    Math.min((2 / 3) * rootDelegate.maxMsgWidth, implicitWidth + 5, innerContent.width - senderMargin + 5);
+                    Math.min((2 / 3) * rootDelegate.maxMsgWidth, implicitWidth + 1, innerContent.width - senderMargin + 1, 620);
             }
 
             wrapMode: Label.WrapAtWordBoundaryOrAnywhere

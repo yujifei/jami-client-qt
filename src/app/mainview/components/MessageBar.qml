@@ -67,10 +67,10 @@ Rectangle {
     Layout.alignment: Qt.AlignBottom
     height: Math.min(JamiTheme.chatViewFooterTextAreaMaximumHeight + 2 * marginSize, colLayout.height + 2 * marginSize)
 
-    radius: JamiTheme.messageBarRadius
-    color: JamiTheme.globalBackgroundColor
+    radius: 5
+    color: JamiTheme.darkTheme ? "#222222" : "#ffffff"
     border.color: JamiTheme.chatViewFooterRectangleBorderColor
-    border.width: 2
+    border.width: 1
 
     onWidthChanged: {
         if (width < JamiTheme.showTypoSecondToggleWidth) {

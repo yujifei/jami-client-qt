@@ -374,6 +374,29 @@ Utils::GetISODate()
 }
 
 QImage
+Utils::chatPhoto(LRCInstance* instance, const QString& id, const QSize& size, bool own)
+{
+    try {
+        auto& info = instance->accountModel().getAccountInfo(own ? id : instance->get_currentAccountId());
+        const auto data = own ? info.profileInfo.avatar : info.contactModel->avatar(id);
+        const auto image = imageFromBase64String(data, false);
+        if (!image.isNull())
+            return scaleAndFrame(cropImage(image), size);
+    } catch (const std::exception&) {
+        // The profile may disappear during an account switch.
+    }
+    auto image = own ? accountPhoto(instance, id, size) : contactPhoto(instance, id, size);
+    if (!image.isNull()) {
+        QImage tile(size, QImage::Format_ARGB32_Premultiplied);
+        tile.fill(image.pixelColor(image.width() / 2, image.height() / 8));
+        QPainter painter(&tile);
+        painter.drawImage(0, 0, image);
+        return tile;
+    }
+    return image;
+}
+
+QImage
 Utils::accountPhoto(LRCInstance* instance, const QString& accountId, const QSize& size)
 {
     QImage photo;

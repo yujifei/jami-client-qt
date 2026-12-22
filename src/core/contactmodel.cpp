@@ -352,6 +352,8 @@ ContactModel::addContact(contact::Info contactInfo)
 void
 ContactModel::removeContact(const QString& contactUri, bool banned)
 {
+    if (!contactUri.isEmpty() && contactUri == owner.profileInfo.uri)
+        return;
     try {
         const auto& contact = getContact(contactUri);
         if (contact.isBanned) {
