@@ -27,6 +27,16 @@ import "../../commoncomponents"
 SettingsPageBase {
     id: root
 
+    property bool inviting: false
+    property string inviteCode: ""
+    property string inviteStatus: ""
+    function clearInvite() {
+        inviting = false;
+        inviteCode = "";
+        inviteStatus = "";
+    }
+    onVisibleChanged: if (!visible) clearInvite()
+
     property bool savingLogin: false
     function resetLogin() {
         currentKey.clear();
@@ -38,10 +48,22 @@ SettingsPageBase {
     }
     Connections {
         target: LRCInstance
-        function onCurrentAccountIdChanged() { root.resetLogin(); }
+        function onCurrentAccountIdChanged() { root.resetLogin(); root.clearInvite(); }
     }
     Connections {
         target: AccountAdapter
+        function onMemberInviteReady(accountId, result) {
+            if (!root.inviting || !root.visible || accountId !== LRCInstance.currentAccountId)
+                return;
+            root.inviting = false;
+            if (result.length === 39) {
+                root.inviteCode = result;
+                root.inviteStatus = "一次有效，24 小时后过期。关闭后无法再次查看，请仅私下分享给一人。";
+            } else {
+                root.inviteStatus = result === "limited" ? "已达生成上限，请稍后再试或联系管理员撤销未用码。" :
+                                    result === "denied" ? "请确认账户已登录且未被停用。" : "生成失败，请检查网络后重试。";
+            }
+        }
         function onPasswordLoginSaved(accountId, status) {
             if (accountId !== LRCInstance.currentAccountId)
                 return;
@@ -220,6 +242,56 @@ SettingsPageBase {
                 font.pixelSize: JamiTheme.settingsDescriptionPixelSize
                 font.kerning: true
                 lineHeight: JamiTheme.wizardViewTextLineHeight
+            }
+
+            NewMaterialButton {
+                text: root.inviting ? "正在生成…" : "生成邀请码"
+                objectName: "createMemberInviteButton"
+                Layout.alignment: Qt.AlignLeft
+                implicitHeight: JamiTheme.newMaterialButtonSettingsHeight
+                filledButton: true
+                enabled: !root.inviting && !root.inviteCode
+                onClicked: {
+                    root.inviting = true;
+                    root.inviteStatus = "";
+                    AccountAdapter.requestMemberInvite(LRCInstance.currentAccountId);
+                }
+            }
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.maximumWidth: 480
+                visible: root.inviteStatus.length > 0
+                spacing: 8
+                Text {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    color: JamiTheme.textColor
+                    textFormat: Text.PlainText
+                    text: root.inviteStatus
+                }
+                TextField {
+                    Layout.fillWidth: true
+                    visible: root.inviteCode.length > 0
+                    readOnly: true
+                    selectByMouse: true
+                    text: root.inviteCode
+                }
+                RowLayout {
+                    visible: root.inviteCode.length > 0
+                    NewMaterialButton {
+                        text: "复制邀请码"
+                        implicitHeight: JamiTheme.newMaterialButtonSettingsHeight
+                        onClicked: {
+                            UtilsAdapter.setClipboardText(root.inviteCode);
+                            root.inviteStatus = "已复制。仅可使用一次，24 小时内有效，请私下分享。";
+                        }
+                    }
+                    NewMaterialButton {
+                        text: "关闭"
+                        implicitHeight: JamiTheme.newMaterialButtonSettingsHeight
+                        onClicked: root.clearInvite()
+                    }
+                }
             }
 
             NewMaterialButton {

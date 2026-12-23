@@ -42,6 +42,7 @@ public:
 
 Q_SIGNALS:
     void modelChanged();
+    void memberInviteReady(const QString& accountId, const QString& result);
     void passwordLoginSaved(const QString& accountId, int status);
 
 public:
@@ -66,6 +67,7 @@ public:
     Q_INVOKABLE void deleteCurrentAccount();
 
     // Conf property
+    Q_INVOKABLE void requestMemberInvite(const QString& accountId);
     Q_INVOKABLE void setupPasswordLogin(const QString& accountId,
                                         const QString& name,
                                         const QString& localPassword,

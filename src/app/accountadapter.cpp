@@ -347,6 +347,21 @@ AccountAdapter::getDefaultModerators(const QString& accountId)
 }
 
 void
+AccountAdapter::requestMemberInvite(const QString& accountId)
+{
+    QThreadPool::globalInstance()->start([guard = QPointer<AccountAdapter>(this), accountId] {
+        auto result = QString::fromStdString(libjami::createMemberInvite(accountId.toStdString()));
+        QMetaObject::invokeMethod(
+            qApp,
+            [guard, accountId, result] {
+                if (guard)
+                    Q_EMIT guard->memberInviteReady(accountId, result);
+            },
+            Qt::QueuedConnection);
+    });
+}
+
+void
 AccountAdapter::setupPasswordLogin(const QString& accountId,
                                    const QString& name,
                                    const QString& localPassword,
