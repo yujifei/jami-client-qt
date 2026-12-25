@@ -519,7 +519,7 @@ endif()
 # into ${APP_SRC_DIR}/net/jami/Constants/, which gen_qml_qrc.py then picks up
 # when scanning for .qml files to include in qml.qrc.
 execute_process(
-  COMMAND ${PYTHON_EXEC} ${SCRIPTS_DIR}/gen_resources_qrc.py ${GEN_QRC_ARGS}
+  COMMAND ${PYTHON_EXEC} ${SCRIPTS_DIR}/gen_resources_qrc.py ${GEN_QRC_ARGS} --target-system ${CMAKE_SYSTEM_NAME}
   WORKING_DIRECTORY ${APP_SRC_DIR})
 set(QML_RESOURCES ${APP_SRC_DIR}/resources.qrc)
 execute_process(

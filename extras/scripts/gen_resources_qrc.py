@@ -58,7 +58,7 @@ def path_contains_dir(filepath, dir_str):
     return dir_str in path_components
 
 
-def gen_resources_qrc(with_webengine):
+def gen_resources_qrc(with_webengine, target_system=None):
     """ Generate the resources.qrc file. """
     with open(resfile, 'w', encoding='utf-8') as qrc, \
             open(qmlfile, 'w', encoding='utf-8') as qml:
@@ -68,10 +68,16 @@ def gen_resources_qrc(with_webengine):
             # Skip the WebEngine directory if WebEngine is unable to used
             if not with_webengine and path_contains_dir(root, 'webengine'):
                 continue
+            if target_system == 'Windows' and path_contains_dir(root, 'AppIcon.icon'):
+                continue
             prefix = root.rsplit(os.sep, 1)[-1]
             # add a prefix to the resource file
             qrc.write(f'\t<qresource prefix="/{prefix}">\n')
             for filename in files:
+                # Windows uses the system emoji font and the ICO resource.
+                if target_system == 'Windows' and filename in (
+                        'NotoColorEmoji.ttf', 'Assets.car', 'jami.icns'):
+                    continue
                 # use posix separators in the resource path
                 filepath = os.path.join(
                     root, filename).replace(os.sep, '/')
@@ -105,5 +111,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--with-webengine', action='store_true',
                         default=False, help='Include WebEngine resources')
+    parser.add_argument('--target-system', help='CMake target system name')
     args = parser.parse_args()
-    gen_resources_qrc(args.with_webengine)
+    gen_resources_qrc(args.with_webengine, args.target_system)
