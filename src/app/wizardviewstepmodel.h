@@ -68,7 +68,6 @@ public:
         ImportFromDevice,        // Jami account creation from device.
         ImportFromBackup,        // Jami account creation from backup.
         ConnectToAccountManager, // Account manager creation.
-        CreateSipAccount         // SIP account creation.
     };
     Q_ENUM(AccountCreationOption)
 

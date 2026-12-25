@@ -42,14 +42,6 @@ SettingsPageBase {
         Layout.bottomMargin: JamiTheme.preferredSettingsContentMarginSize
         Layout.fillWidth: true
 
-        AdvancedSIPSecuritySettings {
-            id: advancedSIPSecuritySettings
-
-            width: parent.width
-            itemWidth: 250
-            visible: CurrentAccount.type === Profile.Type.SIP
-        }
-
         AdvancedChatSettings {
             id: advancedChatSettings
 
@@ -89,26 +81,11 @@ SettingsPageBase {
             isSIP: CurrentAccount.type === Profile.Type.SIP
         }
 
-        AdvancedPublicAddressSettings {
-            id: advancedPublicAddressSettings
-
-            width: parent.width
-            itemWidth: 250
-            visible: CurrentAccount.type === Profile.Type.SIP
-        }
-
         AdvancedMediaSettings {
             id: advancedMediaSettings
 
             width: parent.width
         }
 
-        AdvancedSDPSettings {
-            id: advancedSDPStettings
-
-            itemWidth: 250
-            width: parent.width
-            visible: CurrentAccount.type === Profile.Type.SIP
-        }
     }
 }

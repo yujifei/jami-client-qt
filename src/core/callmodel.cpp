@@ -26,7 +26,6 @@
 
 #include "api/contact.h"
 #include "api/contactmodel.h"
-#include "api/pluginmodel.h"
 #include "api/callparticipantsmodel.h"
 #include "api/lrc.h"
 #include "api/accountmodel.h"

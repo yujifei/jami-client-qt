@@ -577,17 +577,6 @@ CallAdapter::connectCallModel(const QString& accountId)
 }
 
 void
-CallAdapter::sipInputPanelPlayDTMF(const QString& key)
-{
-    auto callId = lrcInstance_->getCallIdForConversationUid(lrcInstance_->get_selectedConvUid(), accountId_);
-    if (callId.isEmpty() || !lrcInstance_->getCurrentCallModel()->hasCall(callId)) {
-        return;
-    }
-
-    lrcInstance_->getCurrentCallModel()->playDTMF(callId, key);
-}
-
-void
 CallAdapter::saveConferenceSubcalls()
 {
     const auto& currentConvId = lrcInstance_->get_selectedConvUid();

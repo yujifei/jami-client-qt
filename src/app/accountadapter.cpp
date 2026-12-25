@@ -180,52 +180,6 @@ AccountAdapter::createJamiAccount(const QVariantMap& settings)
 }
 
 void
-AccountAdapter::createSIPAccount(const QVariantMap& settings)
-{
-    Utils::oneShotConnect(
-        &lrcInstance_->accountModel(),
-        &lrc::api::AccountModel::accountAdded,
-        [this, settings](const QString& accountId) {
-            lrcInstance_->accountModel().setAvatar(accountId, settings["avatar"].toString());
-            Utils::oneShotConnect(&lrcInstance_->accountModel(),
-                                  &lrc::api::AccountModel::accountDetailsChanged,
-                                  [this](const QString& accountId) {
-                                      Q_UNUSED(accountId);
-                                      // For testing purpose
-                                      Q_EMIT accountConfigFinalized();
-                                  });
-
-            auto confProps = lrcInstance_->accountModel().getAccountConfig(accountId);
-            // set SIP details
-            confProps.hostname = settings["hostname"].toString();
-            confProps.username = settings["username"].toString();
-            confProps.password = settings["password"].toString();
-            confProps.TLS.enable = settings["tls"].toBool();
-
-#ifdef Q_OS_WIN
-            confProps.Ringtone.ringtonePath = Utils::GetRingtonePath();
-#endif
-            lrcInstance_->accountModel().setAccountConfig(accountId, confProps);
-
-            Q_EMIT lrcInstance_->accountListChanged();
-            Q_EMIT accountAdded(accountId, lrcInstance_->accountModel().getAccountList().indexOf(accountId));
-        },
-        this,
-        &AccountAdapter::accountCreationFailed);
-
-    connectFailure();
-
-    QThreadPool::globalInstance()->start([this, settings] {
-        lrcInstance_->accountModel().createNewAccount(lrc::api::profile::Type::SIP,
-                                                      {},
-                                                      settings["alias"].toString(),
-                                                      settings["archivePath"].toString(),
-                                                      "",
-                                                      settings["username"].toString());
-    });
-}
-
-void
 AccountAdapter::createJAMSAccount(const QVariantMap& settings)
 {
     Utils::oneShotConnect(

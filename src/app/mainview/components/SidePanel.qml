@@ -354,26 +354,14 @@ SidePanelBase {
                             preferredSize: 40
 
                             source: {
-                                if (CurrentAccount.type === Profile.Type.SIP) {
-                                    if (sipInputPanelPopUp.shown) {
-                                        return JamiResources.round_close_24dp_svg;
-                                    } else {
-                                        return JamiResources.keypad_24dp_svg;
-                                    }
-                                } else if (inNewSwarm) {
+                                if (inNewSwarm) {
                                     return JamiResources.round_close_24dp_svg;
                                 } else {
                                     return JamiResources.create_swarm_24dp_svg;
                                 }
                             }
                             toolTipText: {
-                                if (CurrentAccount.type === Profile.Type.SIP) {
-                                    if (sipInputPanelPopUp.shown) {
-                                        return JamiStrings.close;
-                                    } else {
-                                        return JamiStrings.sipInputPanel;
-                                    }
-                                } else if (inNewSwarm) {
+                                if (inNewSwarm) {
                                     return JamiStrings.close;
                                 } else {
                                     return JamiStrings.newGroup;
@@ -381,12 +369,8 @@ SidePanelBase {
                             }
 
                             onClicked: {
-                                if (CurrentAccount.type === Profile.Type.SIP) {
-                                    sipInputPanelPopUp.shown = !sipInputPanelPopUp.shown;
-                                } else {
-                                    toggleCreateSwarmView();
-                                    contactSearchBar.forceActiveFocus();
-                                }
+                                toggleCreateSwarmView();
+                                contactSearchBar.forceActiveFocus();
                             }
                         }
                     }
@@ -812,16 +796,5 @@ SidePanelBase {
             }
         }
 
-        SipInputPanel {
-            id: sipInputPanelPopUp
-
-            popupX: actionButton.x - sipInputPanelPopUp.width / 2 - 10
-            popupY: actionButton.y + actionButton.height + 24
-            shown: false
-
-            onDigitPressed: {
-                contactSearchBar.textContent += digit;
-            }
-        }
     }
 }

@@ -137,18 +137,6 @@ SidePanelBase {
                                     "title": JamiStrings.screenSharing
                                 }
                             ]
-                        },
-                        {
-                            "title": JamiStrings.extensionSettingsTitle,
-                            "icon": JamiResources.plugins_24dp_svg,
-                            "first": 17,
-                            "last": 17,
-                            "children": [
-                                {
-                                    "id": 17,
-                                    "title": JamiStrings.extensionSettingsTitle
-                                }
-                            ]
                         }
                     ];
         } else {
@@ -240,18 +228,6 @@ SidePanelBase {
                                 {
                                     "id": 16,
                                     "title": JamiStrings.screenSharing
-                                }
-                            ]
-                        },
-                        {
-                            "title": JamiStrings.extensionSettingsTitle,
-                            "icon": JamiResources.plugins_24dp_svg,
-                            "first": 17,
-                            "last": 17,
-                            "children": [
-                                {
-                                    "id": 17,
-                                    "title": JamiStrings.extensionSettingsTitle
                                 }
                             ]
                         }

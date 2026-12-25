@@ -24,7 +24,6 @@ import net.jami.Enums 1.1
 import "../js/contactpickercreation.js" as ContactPickerCreation
 import "../js/selectscreenwindowcreation.js" as SelectScreenWindowCreation
 import "../js/screenrubberbandcreation.js" as ScreenRubberBandCreation
-import "../js/pluginhandlerpickercreation.js" as PluginHandlerPickerCreation
 import "../../commoncomponents"
 
 Item {
@@ -40,7 +39,6 @@ Item {
 
     function closeContextMenuAndRelatedWindows() {
         ScreenRubberBandCreation.destroyScreenRubberBandWindow();
-        PluginHandlerPickerCreation.closePluginHandlerPicker();
         root.closeClicked();
         callInformationOverlay.close();
     }
@@ -62,20 +60,6 @@ Item {
         onDropped: function (drop) {
             AvAdapter.shareFile(drop.urls);
         }
-    }
-
-    SipInputPanel {
-        id: sipInputPanel
-
-        y: root.height / 2 - sipInputPanel.height / 2
-
-        topRightRadius: 10
-        bottomRightRadius: 10
-
-        popupXHidden: root.width
-        popupXVisible: root.width - sipInputPanel.width
-
-        shown: false
     }
 
     CallInformationOverlay {
@@ -144,10 +128,6 @@ Item {
         }
     }
 
-    function openPluginsMenu() {
-        PluginHandlerPickerCreation.createPluginHandlerPickerObjects(root, true);
-        PluginHandlerPickerCreation.openPluginHandlerPicker();
-    }
 
     MainOverlay {
         id: mainOverlay
@@ -170,9 +150,6 @@ Item {
             function onResumePauseCallClicked() {
                 CallAdapter.holdThisCallToggle();
             }
-            function onShowInputPanelClicked() {
-                sipInputPanel.shown = !sipInputPanel.shown;
-            }
             function onShareScreenClicked() {
                 openShareScreen();
             }
@@ -190,9 +167,6 @@ Item {
             }
             function onShareFileClicked() {
                 openShareFileDialog();
-            }
-            function onPluginsClicked() {
-                openPluginsMenu();
             }
             function onFullScreenClicked() {
                 root.fullScreenClicked();

@@ -49,8 +49,7 @@ ListSelectionView {
         "UpdateSettingsPage": Qt.resolvedUrl("components/UpdateSettingsPage.qml"),
         "AudioSettingsPage": Qt.resolvedUrl("components/AudioSettingsPage.qml"),
         "VideoSettingsPage": Qt.resolvedUrl("components/VideoSettingsPage.qml"),
-        "ScreenSharingSettingsPage": Qt.resolvedUrl("components/ScreenSharingSettingsPage.qml"),
-        "PluginSettingsPage": Qt.resolvedUrl("components/PluginSettingsPage.qml")
+        "ScreenSharingSettingsPage": Qt.resolvedUrl("components/ScreenSharingSettingsPage.qml")
     }
 
     splitViewStateKey: "Main"
@@ -171,9 +170,6 @@ ListSelectionView {
                 break;
             case 16:
                 replace(currentItem, viewNode.resources["ScreenSharingSettingsPage"], StackView.Immediate);
-                break;
-            case 17:
-                replace(currentItem, viewNode.resources["PluginSettingsPage"], StackView.Immediate);
                 break;
             }
         }

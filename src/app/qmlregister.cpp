@@ -22,10 +22,7 @@
 #include "calladapter.h"
 #include "contactadapter.h"
 #include "sharedservicesadapter.h"
-#include "pluginadapter.h"
 #include "messagesadapter.h"
-#include "collaborativeadapter.h"
-#include "collabrichbinding.h"
 #include "positionmanager.h"
 #include "tipsmodel.h"
 #include "connectivitymonitor.h"
@@ -59,8 +56,6 @@
 #include "conversationstatusmodel.h"
 #include "trackedmembersmodel.h"
 #include "callparticipantsmodel.h"
-#include "pluginlistmodel.h"
-#include "pluginstorelistmodel.h"
 #include "videoprovider.h"
 #include "qrimageprovider.h"
 #include "avatarimageprovider.h"
@@ -70,10 +65,7 @@
 #include "accountsettingsmanager.h"
 #include "mainapplication.h"
 #include "namedirectory.h"
-#include "pluginversionmanager.h"
 #include "appversionmanager.h"
-#include "pluginlistpreferencemodel.h"
-#include "preferenceitemlistmodel.h"
 #include "wizardviewstepmodel.h"
 #include "linkdevicemodel.h"
 #include "qrcodescannermodel.h"
@@ -82,7 +74,6 @@
 #include "api/codecmodel.h"
 #include "api/devicemodel.h"
 #include "api/datatransfermodel.h"
-#include "api/pluginmodel.h"
 #include "api/conversation.h"
 #include "api/callparticipantsmodel.h"
 
@@ -194,17 +185,6 @@ registerTypes(QQmlEngine* engine,
     // This causes mutually exclusive selection between the two proxy models.
     new SelectableListProxyGroupModel({convListProxyModel, searchProxyListModel}, app);
 
-    /* Used in PluginManager */
-    auto pluginListModel = new PluginListModel(lrcInstance, app);
-    qApp->setProperty("PluginListModel", QVariant::fromValue(pluginListModel));
-    QQmlEngine::setObjectOwnership(pluginListModel, QQmlEngine::CppOwnership);
-    REG_QML_SINGLETON<PluginListModel>(REG_MODEL, "PluginListModel", CREATE(pluginListModel));
-
-    auto pluginStoreListModel = new PluginStoreListModel(lrcInstance, app);
-    qApp->setProperty("PluginStoreListModel", QVariant::fromValue(pluginStoreListModel));
-    QQmlEngine::setObjectOwnership(pluginStoreListModel, QQmlEngine::CppOwnership);
-    REG_QML_SINGLETON<PluginStoreListModel>(REG_MODEL, "PluginStoreListModel", CREATE(pluginStoreListModel));
-
     // WizardViewStepModel
     auto wizardViewStepModel = new WizardViewStepModel(lrcInstance, settingsManager, app);
     qApp->setProperty("WizardViewStepModel", QVariant::fromValue(wizardViewStepModel));
@@ -241,8 +221,6 @@ registerTypes(QQmlEngine* engine,
     QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, AccountAdapter);
     QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, CallAdapter);
     QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, MessagesAdapter);
-    QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, CollaborativeAdapter);
-    QML_REGISTERTYPE(NS_ADAPTERS, CollabRichBinding);
     QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, ConversationsAdapter);
     QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, ContactAdapter);
     REG_QML_SINGLETON<SharedServicesAdapter>(NS_ADAPTERS,
@@ -253,7 +231,6 @@ registerTypes(QQmlEngine* engine,
     QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, UtilsAdapter);
     QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, PositionManager);
     QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, AvAdapter);
-    QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, PluginAdapter);
     QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, CurrentAccount);
     QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, CurrentConversation);
     QML_REGISTERSINGLETON_TYPE(NS_ADAPTERS, CurrentCall);
@@ -266,7 +243,6 @@ registerTypes(QQmlEngine* engine,
 
     // TODO: remove these
     QML_REGISTERSINGLETONTYPE_CUSTOM(NS_MODELS, AVModel, &lrcInstance->avModel())
-    QML_REGISTERSINGLETONTYPE_CUSTOM(NS_MODELS, PluginModel, &lrcInstance->pluginModel())
     QML_REGISTERSINGLETONTYPE_CUSTOM(NS_HELPERS, AppVersionManager, lrcInstance->getAppVersionManager())
     QML_REGISTERSINGLETONTYPE_WITH_INSTANCE(NameDirectory); // C++ singleton
 
@@ -276,8 +252,6 @@ registerTypes(QQmlEngine* engine,
     QML_REGISTERTYPE(NS_MODELS, AudioDeviceModel);
     QML_REGISTERTYPE(NS_MODELS, AudioManagerListModel);
     QML_REGISTERTYPE(NS_MODELS, AudioConfigListModel);
-    QML_REGISTERTYPE(NS_MODELS, PreferenceItemListModel);
-    QML_REGISTERTYPE(NS_MODELS, PluginListPreferenceModel);
     QML_REGISTERTYPE(NS_MODELS, FilesToSendListModel);
     QML_REGISTERTYPE(NS_MODELS, CallInformationListModel);
 
@@ -289,7 +263,6 @@ registerTypes(QQmlEngine* engine,
     QML_REGISTERNAMESPACE(NS_MODELS, DeviceList::staticMetaObject, "DeviceList");
     QML_REGISTERNAMESPACE(NS_MODELS, FilesToSend::staticMetaObject, "FilesToSend");
     QML_REGISTERNAMESPACE(NS_MODELS, MessageList::staticMetaObject, "MessageList");
-    QML_REGISTERNAMESPACE(NS_MODELS, PluginStatus::staticMetaObject, "PluginStatus");
     // QML_REGISTERNAMESPACE(NS_MODELS, SpellCheckDictionaryList::staticMetaObject, "SpellCheckDictionaryList");
 
     QML_REGISTERSINGLETONTYPE_POBJECT(NS_CONSTANTS, app, "MainApplication")

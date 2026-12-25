@@ -126,37 +126,6 @@ SettingsPageBase {
         }
 
         ColumnLayout {
-            id: userIdentity
-
-            Layout.fillWidth: true
-            spacing: JamiTheme.settingsCategorySpacing
-            visible: isSIP
-
-            Text {
-                id: userIdentityTitle
-
-                Layout.alignment: Qt.AlignLeft
-                Layout.fillWidth: true
-
-                text: JamiStrings.identity
-                color: JamiTheme.textColor
-                horizontalAlignment: Text.AlignLeft
-                verticalAlignment: Text.AlignVCenter
-                wrapMode: Text.WordWrap
-
-                font.pixelSize: JamiTheme.settingsTitlePixelSize
-                font.kerning: true
-            }
-
-            SIPUserIdentity {
-                id: sipUserIdentity
-                itemWidth: root.itemWidth
-
-                Layout.fillWidth: true
-            }
-        }
-
-        ColumnLayout {
             id: jamiIdentity
 
             Layout.fillWidth: true

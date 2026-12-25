@@ -85,8 +85,7 @@ WizardViewStepModel::nextStep()
         break;
     default:
         Q_EMIT createAccountRequested(accountCreationOption_);
-        if (accountCreationOption_ != AccountCreationOption::ConnectToAccountManager
-            && accountCreationOption_ != AccountCreationOption::CreateSipAccount) {
+        if (accountCreationOption_ != AccountCreationOption::ConnectToAccountManager) {
             Q_EMIT closeWizardView();
         }
         break;

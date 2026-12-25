@@ -60,7 +60,6 @@ Popup {
         case 14: return "microphone speaker sound media";
         case 15: return "camera media";
         case 16: return "display monitor media";
-        case 17: return "plugins extensions";
         default: return "";
         }
     }

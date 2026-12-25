@@ -204,7 +204,6 @@ Rectangle {
                 fromBackupButton.visible = showAlreadyHave;
                 newRdvButton.visible = showAdvanced;
                 connectAccountManagerButton.visible = showAdvanced;
-                newSIPAccountButton.visible = showAdvanced;
             }
         }
 
@@ -271,8 +270,7 @@ Rectangle {
             objectName: "showAdvancedButton"
 
             Layout.alignment: Qt.AlignCenter
-            Layout.bottomMargin: newSIPAccountButton.visible ? 0 :
-                                                               JamiTheme.wizardViewPageBackButtonMargins
+            Layout.bottomMargin: JamiTheme.wizardViewPageBackButtonMargins
             implicitWidth: root.buttonSize
             implicitHeight: JamiTheme.newMaterialButtonSetupHeight
 
@@ -286,7 +284,6 @@ Rectangle {
                 showAlreadyHave = false;
                 newRdvButton.visible = showAdvanced;
                 connectAccountManagerButton.visible = showAdvanced;
-                newSIPAccountButton.visible = showAdvanced;
                 fromDeviceButton.visible = showAlreadyHave;
                 fromBackupButton.visible = showAlreadyHave;
             }
@@ -330,27 +327,6 @@ Rectangle {
 
             onClicked: WizardViewStepModel.startAccountCreationFlow(
                            WizardViewStepModel.AccountCreationOption.ConnectToAccountManager)
-        }
-
-        NewMaterialButton {
-            id: newSIPAccountButton
-
-            objectName: "newSIPAccountButton"
-
-            Layout.alignment: Qt.AlignCenter
-            Layout.bottomMargin: JamiTheme.wizardViewPageBackButtonMargins
-
-            implicitWidth: root.buttonSize
-            implicitHeight: JamiTheme.newMaterialButtonSetupHeight
-
-            outlinedButton: true
-            text: JamiStrings.addSIPAccount
-            toolTipText: JamiStrings.createNewSipAccount
-
-            visible: false
-
-            onClicked: WizardViewStepModel.startAccountCreationFlow(
-                           WizardViewStepModel.AccountCreationOption.CreateSipAccount)
         }
 
         NewMaterialButton {

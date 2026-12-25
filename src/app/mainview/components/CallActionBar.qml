@@ -48,13 +48,11 @@ Control {
     signal addToConferenceClicked
     signal transferClicked
     signal resumePauseCallClicked
-    signal showInputPanelClicked
     signal shareScreenClicked
     signal shareWindowClicked
     signal stopSharingClicked
     signal shareScreenAreaClicked
     signal shareFileClicked
-    signal pluginsClicked
     signal recordCallClicked
     signal fullScreenClicked
     signal swarmDetailsClicked
@@ -411,15 +409,6 @@ Control {
             onEnabledChanged: CallOverlayModel.setEnabled(this, resumePauseCallAction.enabled)
         },
         Action {
-            id: inputPanelSIPAction
-            onTriggered: root.showInputPanelClicked()
-            icon.source: JamiResources.keypad_24dp_svg
-            icon.color: "white"
-            text: JamiStrings.sipInputPanel
-            enabled: CurrentCall.isSIP
-            onEnabledChanged: CallOverlayModel.setEnabled(this, inputPanelSIPAction.enabled)
-        },
-        Action {
             id: callTransferAction
             onTriggered: root.transferClicked()
             icon.source: JamiResources.bidirectional_phone_forwarded_24dp_svg
@@ -484,15 +473,6 @@ Control {
             }
         },
         Action {
-            id: pluginsAction
-            onTriggered: root.pluginsClicked()
-            icon.source: JamiResources.plugins_24dp_svg
-            icon.color: "white"
-            text: JamiStrings.viewExtension
-            enabled: LRCInstance.callMediaHandlersListCount
-            onEnabledChanged: CallOverlayModel.setEnabled(this, pluginsAction.enabled)
-        },
-        Action {
             id: swarmDetailsAction
             onTriggered: root.swarmDetailsClicked()
             icon.source: JamiResources.swarm_details_panel_24dp_svg
@@ -535,13 +515,11 @@ Control {
         CallOverlayModel.addSecondaryControl(raiseHandAction, raiseHandAction.enabled);
         CallOverlayModel.addSecondaryControl(addPersonAction, addPersonAction.enabled);
         CallOverlayModel.addSecondaryControl(resumePauseCallAction, resumePauseCallAction.enabled);
-        CallOverlayModel.addSecondaryControl(inputPanelSIPAction, inputPanelSIPAction.enabled);
         CallOverlayModel.addSecondaryControl(callTransferAction, callTransferAction.enabled);
         CallOverlayModel.addSecondaryControl(chatAction, chatAction.enabled);
         CallOverlayModel.addSecondaryControl(shareAction, shareAction.enabled);
         CallOverlayModel.addSecondaryControl(layoutAction, layoutAction.enabled);
         CallOverlayModel.addSecondaryControl(recordAction, recordAction.enabled);
-        CallOverlayModel.addSecondaryControl(pluginsAction, pluginsAction.enabled);
         CallOverlayModel.addSecondaryControl(swarmDetailsAction, swarmDetailsAction.enabled);
         CallOverlayModel.addSecondaryControl(popOutCallAction, popOutCallAction.enabled);
         overflowItemCount = CallOverlayModel.secondaryModel().rowCount();

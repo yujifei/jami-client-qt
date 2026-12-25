@@ -68,7 +68,6 @@ public:
     Q_INVOKABLE void acceptCall(const QString& accountId, const QString& convUid);
 
     Q_INVOKABLE void connectCallModel(const QString& accountId);
-    Q_INVOKABLE void sipInputPanelPlayDTMF(const QString& key);
 
     // For Call Overlay
     Q_INVOKABLE void endCall(const QString& callId);

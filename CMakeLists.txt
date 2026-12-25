@@ -232,11 +232,8 @@ if(NOT (${ENABLE_VIDEO} MATCHES false))
   add_definitions(-DENABLE_VIDEO=true)
 endif()
 
-if(NOT (${ENABLE_PLUGIN} MATCHES false))
-  message(STATUS "PLUGIN enabled")
-  set(ENABLE_PLUGIN 1 CACHE BOOL "Enable plugin")
-  add_definitions(-DENABLE_PLUGIN=true)
-endif()
+set(ENABLE_PLUGIN OFF)
+
 
 # libjamiclient (sources integrated directly into the jami target)
 set(LIBCLIENT_SOURCES
@@ -275,7 +272,6 @@ set(LIBCLIENT_SOURCES
   ${CORE_SRC_DIR}/pixmapmanipulatordefault.cpp
   ${CORE_SRC_DIR}/dbuserrorhandlerdefault.cpp
   ${CORE_SRC_DIR}/avmodel.cpp
-  ${CORE_SRC_DIR}/pluginmodel.cpp
   ${CORE_SRC_DIR}/interaction.cpp
   ${CORE_SRC_DIR}/namedirectory.cpp
   ${CORE_SRC_DIR}/renderer.cpp)
@@ -313,7 +309,6 @@ set(LIBCLIENT_HEADERS
   ${CORE_SRC_DIR}/api/callparticipantsmodel.h
   ${CORE_SRC_DIR}/api/codecmodel.h
   ${CORE_SRC_DIR}/api/devicemodel.h
-  ${CORE_SRC_DIR}/api/pluginmodel.h
   ${CORE_SRC_DIR}/api/peerdiscoverymodel.h
   ${CORE_SRC_DIR}/api/profile.h
   ${CORE_SRC_DIR}/api/video.h)
@@ -557,9 +552,6 @@ set(COMMON_SOURCES
   ${APP_SRC_DIR}/utils.cpp
   ${APP_SRC_DIR}/mainapplication.cpp
   ${APP_SRC_DIR}/messagesadapter.cpp
-  ${APP_SRC_DIR}/collaborativeadapter.cpp
-  ${APP_SRC_DIR}/collabrichbinding.cpp
-  ${APP_SRC_DIR}/yrsdocument.cpp
   ${APP_SRC_DIR}/positionobject.cpp
   ${APP_SRC_DIR}/positionmanager.cpp
   ${APP_SRC_DIR}/accountadapter.cpp
@@ -568,16 +560,10 @@ set(COMMON_SOURCES
   ${APP_SRC_DIR}/avadapter.cpp
   ${APP_SRC_DIR}/contactadapter.cpp
   ${APP_SRC_DIR}/sharedservicesadapter.cpp
-  ${APP_SRC_DIR}/pluginadapter.cpp
   ${APP_SRC_DIR}/deviceitemlistmodel.cpp
-  ${APP_SRC_DIR}/pluginlistmodel.cpp
-  ${APP_SRC_DIR}/pluginstorelistmodel.cpp
-  ${APP_SRC_DIR}/pluginhandlerlistmodel.cpp
-  ${APP_SRC_DIR}/preferenceitemlistmodel.cpp
   ${APP_SRC_DIR}/mediacodeclistmodel.cpp
   ${APP_SRC_DIR}/currentaccounttomigrate.cpp
   ${APP_SRC_DIR}/audiodevicemodel.cpp
-  ${APP_SRC_DIR}/pluginlistpreferencemodel.cpp
   ${APP_SRC_DIR}/audiomanagerlistmodel.cpp
   ${APP_SRC_DIR}/audioconfiglistmodel.cpp
   ${APP_SRC_DIR}/qmlregister.cpp
@@ -612,11 +598,9 @@ set(COMMON_SOURCES
   ${APP_SRC_DIR}/previewengine.cpp
   ${APP_SRC_DIR}/videothumbnailprovider.cpp
   ${APP_SRC_DIR}/filedownloader.cpp
-  ${APP_SRC_DIR}/pluginversionmanager.cpp
   ${APP_SRC_DIR}/connectioninfolistmodel.cpp
   ${APP_SRC_DIR}/conversationstatusmodel.cpp
   ${APP_SRC_DIR}/trackedmembersmodel.cpp
-  ${APP_SRC_DIR}/pluginversionmanager.cpp
   ${APP_SRC_DIR}/linkdevicemodel.cpp
   ${APP_SRC_DIR}/qrcodescannermodel.cpp
   ${APP_SRC_DIR}/spellchecker.cpp
@@ -639,9 +623,6 @@ set(COMMON_HEADERS
   ${APP_SRC_DIR}/mainapplication.h
   ${APP_SRC_DIR}/qrimageprovider.h
   ${APP_SRC_DIR}/messagesadapter.h
-  ${APP_SRC_DIR}/collaborativeadapter.h
-  ${APP_SRC_DIR}/collabrichbinding.h
-  ${APP_SRC_DIR}/yrsdocument.h
   ${APP_SRC_DIR}/positionobject.h
   ${APP_SRC_DIR}/positionmanager.h
   ${APP_SRC_DIR}/accountadapter.h
@@ -651,16 +632,10 @@ set(COMMON_HEADERS
   ${APP_SRC_DIR}/qmladapterbase.h
   ${APP_SRC_DIR}/avadapter.h
   ${APP_SRC_DIR}/contactadapter.h
-  ${APP_SRC_DIR}/pluginadapter.h
   ${APP_SRC_DIR}/deviceitemlistmodel.h
-  ${APP_SRC_DIR}/pluginlistmodel.h
-  ${APP_SRC_DIR}/pluginstorelistmodel.h
-  ${APP_SRC_DIR}/pluginhandlerlistmodel.h
-  ${APP_SRC_DIR}/preferenceitemlistmodel.h
   ${APP_SRC_DIR}/mediacodeclistmodel.h
   ${APP_SRC_DIR}/currentaccounttomigrate.h
   ${APP_SRC_DIR}/audiodevicemodel.h
-  ${APP_SRC_DIR}/pluginlistpreferencemodel.h
   ${APP_SRC_DIR}/audiomanagerlistmodel.h
   ${APP_SRC_DIR}/audioconfiglistmodel.h
   ${APP_SRC_DIR}/qmlregister.h
@@ -698,7 +673,6 @@ set(COMMON_HEADERS
   ${APP_SRC_DIR}/messageparser.h
   ${APP_SRC_DIR}/htmlparser.h
   ${APP_SRC_DIR}/filedownloader.h
-  ${APP_SRC_DIR}/pluginversionmanager.h
   ${APP_SRC_DIR}/connectioninfolistmodel.h
   ${APP_SRC_DIR}/conversationstatusmodel.h
   ${APP_SRC_DIR}/trackedmembersmodel.h
@@ -728,45 +702,6 @@ endif()
 
 # For libavutil/avframe.
 set(LIBJAMI_CONTRIB_DIR "${DAEMON_DIR}/contrib")
-
-# The client holds its own replica of every open collaborative document, so it
-# needs the Y-CRDT engine directly. The daemon already builds it in its contrib
-# and the client is built against that same daemon, so it is taken from there
-# rather than built a second time. The triplet directory is discovered rather
-# than spelled out, since it depends on the host and on the daemon's own build.
-file(GLOB YRS_LIB_HINTS "${LIBJAMI_CONTRIB_DIR}/*/lib")
-file(GLOB YRS_INCLUDE_HINTS "${LIBJAMI_CONTRIB_DIR}/*/include")
-if(MSVC)
-  # The MSVC contrib has no triplet directory and does not install yffi, which
-  # cargo builds in place, so point at that build output as the daemon does.
-  list(APPEND YRS_LIB_HINTS "${LIBJAMI_CONTRIB_DIR}/build/yffi/target/release")
-  list(APPEND YRS_INCLUDE_HINTS "${LIBJAMI_CONTRIB_DIR}/build/yffi/tests-ffi/include")
-  # cargo builds yrs as both a static and a shared library, and CMake prefers
-  # the latter's import library. Link the static one, like the daemon does:
-  # libjami already contains it, and a second copy would be a second CRDT
-  # runtime with its own state.
-  set(YRS_SAVED_LIBRARY_SUFFIXES "${CMAKE_FIND_LIBRARY_SUFFIXES}")
-  set(CMAKE_FIND_LIBRARY_SUFFIXES ".lib")
-endif()
-find_library(YRS_LIBRARY NAMES yrs libyrs HINTS ${YRS_LIB_HINTS})
-find_path(YRS_INCLUDE_DIR libyrs.h HINTS ${YRS_INCLUDE_HINTS})
-if(MSVC)
-  set(CMAKE_FIND_LIBRARY_SUFFIXES "${YRS_SAVED_LIBRARY_SUFFIXES}")
-endif()
-if(NOT YRS_LIBRARY OR NOT YRS_INCLUDE_DIR)
-  message(FATAL_ERROR
-    "Y-CRDT (yrs) not found under ${LIBJAMI_CONTRIB_DIR}. "
-    "Build the daemon's contrib first: make -C ${DAEMON_DIR}/contrib/native .yrs")
-endif()
-include_directories(${YRS_INCLUDE_DIR})
-list(APPEND CLIENT_LIBS ${YRS_LIBRARY})
-if(NOT MSVC)
-  # yrs is a Rust static library: these are its own dependencies (Libs.private).
-  list(APPEND CLIENT_LIBS -ldl -lm)
-else()
-  # Likewise on MSVC, where the Rust standard library calls the NT syscall stubs.
-  list(APPEND CLIENT_LIBS ntdll.lib)
-endif()
 
 find_package(Vulkan)
 if(Vulkan_FOUND)

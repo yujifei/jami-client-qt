@@ -64,9 +64,6 @@ BaseView {
             case WizardViewStepModel.AccountCreationOption.ConnectToAccountManager:
                 AccountAdapter.createJAMSAccount(WizardViewStepModel.accountCreationInfo);
                 break;
-            case WizardViewStepModel.AccountCreationOption.CreateSipAccount:
-                AccountAdapter.createSIPAccount(WizardViewStepModel.accountCreationInfo);
-                break;
             default:
                 print("Bad account creation option: " + creationOption);
                 WizardViewStepModel.closeWizardView();
@@ -158,14 +155,6 @@ BaseView {
                 id: connectToAccountManagerPage
 
                 objectName: "connectToAccountManagerPage"
-
-                onShowThisPage: controlPanelStackView.setPage(this)
-            }
-
-            CreateSIPAccountPage {
-                id: createSIPAccountPage
-
-                objectName: "createSIPAccountPage"
 
                 onShowThisPage: controlPanelStackView.setPage(this)
             }

@@ -24,7 +24,6 @@ import net.jami.Adapters 1.1
 import net.jami.Constants 1.1
 import net.jami.Enums 1.1
 import "../../commoncomponents"
-import "../js/pluginhandlerpickercreation.js" as PluginHandlerPickerCreation
 
 Item {
     id: root
@@ -370,26 +369,6 @@ Item {
                 visible: interactionButtonsVisibility && addMemberVisibility
 
                 onClicked: extrasPanel.switchToPanel(ChatView.AddMemberPanel)
-            }
-
-            NewIconButton {
-                id: selectExtensionsButton
-                QWKSetParentHitTestVisible {}
-
-                anchors.verticalCenter: parent.verticalCenter
-
-                iconSize: JamiTheme.iconButtonMedium
-                iconSource: JamiResources.plugins_24dp_svg
-                toolTipText: JamiStrings.showExtensions
-
-                visible: LRCInstance.chatHandlersListCount && interactionButtonsVisibility
-
-                onClicked: {
-                    // Create plugin handler picker - PLUGINS
-                    PluginHandlerPickerCreation.createPluginHandlerPickerObjects(root, false);
-                    PluginHandlerPickerCreation.calculateCurrentGeo(root.width / 2, root.height / 2);
-                    PluginHandlerPickerCreation.openPluginHandlerPicker();
-                }
             }
 
             NewIconButton {

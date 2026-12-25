@@ -27,7 +27,6 @@
 
 // Models and database
 #include "api/avmodel.h"
-#include "api/pluginmodel.h"
 #include "api/behaviorcontroller.h"
 #include "api/accountmodel.h"
 #include "callbackshandler.h"
@@ -57,7 +56,6 @@ public:
     std::unique_ptr<CallbacksHandler> callbackHandler;
     std::unique_ptr<AccountModel> accountModel;
     std::unique_ptr<AVModel> AVModel_;
-    std::unique_ptr<PluginModel> PluginModel_;
 };
 
 Lrc::Lrc(bool muteDaemon)
@@ -112,11 +110,6 @@ Lrc::getAVModel() const
     return *lrcPimpl_->AVModel_;
 }
 
-PluginModel&
-Lrc::getPluginModel() const
-{
-    return *lrcPimpl_->PluginModel_;
-}
 
 void
 Lrc::connectivityChanged() const
@@ -271,7 +264,6 @@ LrcPimpl::LrcPimpl(Lrc& linked)
     , callbackHandler(std::make_unique<CallbacksHandler>(linked))
     , accountModel(std::make_unique<AccountModel>(linked, *callbackHandler, *behaviorController))
     , AVModel_ {std::make_unique<AVModel>(*callbackHandler)}
-    , PluginModel_ {std::make_unique<PluginModel>()}
 {}
 
 } // namespace lrc

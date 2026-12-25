@@ -75,6 +75,12 @@ def gen_qml_qrc(with_webengine):
             qrc.write(
                 f'\t<qresource prefix="/"> <!--{posix_path(prefix)}-->\n')
             for file in filtered:
+                if file.lower().startswith(('collab', 'plugin')) or file in {
+                        'CreateSIPAccountPage.qml', 'SipInputPanel.qml', 'SIPUserIdentity.qml',
+                        'AdvancedSDPSettings.qml', 'AdvancedSIPSecuritySettings.qml',
+                        'AdvancedPublicAddressSettings.qml',
+                        'InstallManuallyView.qml', 'PreferenceItemDelegate.qml'}:
+                    continue
                 relpath = os.path.relpath(
                     os.path.join(root, file), app_src_dir)
                 qrc.write(f'\t\t<file>{posix_path(relpath)}</file>\n')
