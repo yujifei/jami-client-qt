@@ -307,7 +307,6 @@ ContactModel::addContact(contact::Info contactInfo)
         std::lock_guard<std::mutex> lk(pimpl_->contactsMtx_);
         contactInfo.profileInfo.type = profile::Type::PENDING;
         pimpl_->contacts.insert(contactInfo.profileInfo.uri, contactInfo);
-        ConfigurationManager::instance().addContact(owner.id, profile.uri);
         ConfigurationManager::instance().sendTrustRequest(owner.id,
                                                           profile.uri,
                                                           owner.accountModel->accountVCard(owner.id).toUtf8());
@@ -815,6 +814,12 @@ ContactModelPimpl::slotContactAdded(const QString& accountId, const QString& con
             Q_EMIT behaviorController.trustRequestTreated(linked.owner.id, contactUri);
             // Continue
         } else {
+            const auto info = ConfigurationManager::instance().getContactDetails(accountId, contactUri);
+            const auto id = info.value("friendConversation");
+            if (!id.isEmpty() && contact->conversationId != id) {
+                contact->conversationId = id;
+                Q_EMIT linked.contactUpdated(contactUri);
+            }
             return;
         }
     }

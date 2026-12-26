@@ -34,6 +34,7 @@
 
 #include <account_const.h>
 #include <datatransfer_interface.h>
+#include <configurationmanager_interface.h>
 #include <QtCore/QTimer>
 #include <QFileInfo>
 #include <algorithm>
@@ -319,6 +320,11 @@ ConversationModel::startCallImpl(const QString& uid, bool isAudioOnly)
         auto convId = uid;
 
         auto participant = peers.front();
+        if (owner.profileInfo.type == profile::Type::JAMI && participant != owner.profileInfo.uri) {
+            auto data = libjami::getContactDetails(owner.id.toStdString(), participant.toStdString());
+            if (data["friendState"] != "accepted" || data["friendConversation"] != uid.toStdString())
+                return;
+        }
         bool isTemporary = convId == participant || convId == "SEARCHSIP";
         auto contactInfo = owner.contactModel->getContact(participant);
         auto uri = contactInfo.profileInfo.uri;

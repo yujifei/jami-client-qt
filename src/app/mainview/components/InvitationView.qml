@@ -48,7 +48,7 @@ Item {
         color: JamiTheme.textColor
         wrapMode: Text.Wrap
 
-        text: JamiStrings.invitationViewSentRequest.arg(convContext.title)
+        text: convContext.isCoreDialog ? convContext.title + " 申请添加你为好友" : JamiStrings.invitationViewSentRequest.arg(convContext.title)
     }
 
     ColumnLayout {
@@ -86,7 +86,7 @@ Item {
             color: JamiTheme.textColor
             wrapMode: Text.Wrap
 
-            text: convContext.needsSyncing ? JamiStrings.invitationViewAcceptedConversation : JamiStrings.invitationViewJoinConversation
+            text: convContext.needsSyncing ? JamiStrings.invitationViewAcceptedConversation : convContext.isCoreDialog ? "同意后即可聊天和通话" : JamiStrings.invitationViewJoinConversation
         }
 
         Text {

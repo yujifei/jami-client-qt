@@ -120,7 +120,7 @@ SidePanelBase {
                                                                                            description,
                                                                                            avatar, uris);
                                                         viewCoordinator.dismiss("NewSwarmPage");
-                                                        LRCInstance.selectConversation(convuid);
+                                                        if (convuid) LRCInstance.selectConversation(convuid);
                                                     });
         } else {
             viewCoordinator.dismiss("NewSwarmPage");
@@ -514,7 +514,7 @@ SidePanelBase {
 
                                 iconSize: JamiTheme.iconButtonMedium
                                 iconSource: JamiResources.add_people_24dp_svg
-                                toolTipText: JamiStrings.addToConversations
+                                toolTipText: "添加好友"
 
                                 // Disalbe due to fading issues
                                 background.visible: false

@@ -682,6 +682,14 @@ ConversationModel::getConversationForUid(const QString& uid) const
 OptRef<conversation::Info>
 ConversationModel::getConversationForPeerUri(const QString& uri) const
 {
+    if (owner.profileInfo.type == profile::Type::JAMI && uri.size() == 40 && uri != owner.profileInfo.uri) {
+        const auto details = ConfigurationManager::instance().getContactDetails(owner.id, uri);
+        const auto current = details.value("friendConversation");
+        if (!current.isEmpty()) {
+            if (auto existing = getConversationForUid(current))
+                return existing;
+        }
+    }
     try {
         return std::make_optional(getConversation(
             [this, uri](const conversation::Info& conv) -> bool {
@@ -844,7 +852,7 @@ ConversationModel::removeConversation(const QString& uid, bool banned, bool keep
                     "without a participant.";
         return;
     }
-    if (conversation.isSwarm() && !banned && (!conversation.isCoreDialog() || keepContact)) {
+    if (conversation.isSwarm() && !banned && (conversation.isRequest || !conversation.isCoreDialog() || keepContact)) {
         if (conversation.isRequest) {
             ConfigurationManager::instance().declineConversationRequest(owner.id, uid);
         } else {
@@ -924,6 +932,20 @@ ConversationModel::getConversationPreferences(const QString& conversationId)
 QString
 ConversationModel::createConversation(const VectorString& participants, const MapStringString& infos)
 {
+    if (participants.size() == 1 && owner.profileInfo.type == profile::Type::JAMI) {
+        auto& core = ConfigurationManager::instance();
+        const auto peer = participants.front();
+        if (peer == owner.profileInfo.uri)
+            return ensureSelfConversation();
+        const auto info = core.getContactDetails(owner.id, peer);
+        const auto id = info.value("friendConversation");
+        if (!id.isEmpty())
+            return getConversationForUid(id) ? id : QString {};
+        if (info.value("friendState") == "none" || info.value("friendState") == "declined")
+            core.sendTrustRequest(owner.id, peer, {});
+        auto existing = getConversationForPeerUri(peer);
+        return existing ? existing->get().uid : QString {};
+    }
     auto convUid = ConfigurationManager::instance().startConversation(owner.id);
     addSwarmConversation(convUid);
     if (!infos.isEmpty())
@@ -1240,6 +1262,8 @@ ConversationModel::sendMessage(const QString& uid, const QString& body, const QS
                                                              static_cast<int>(MessageFlag::Text));
             return;
         }
+        if (conversation.isLegacy() && owner.profileInfo.type == profile::Type::JAMI)
+            return;
         if (!conversation.isLegacy()) {
             ConfigurationManager::instance().sendMessage(owner.id,
                                                          uid,
@@ -1575,6 +1599,10 @@ ConversationModel::acceptConversationRequest(const QString& conversationId)
     if (peers.isEmpty())
         return;
 
+    if (conversation.infos.value("friendRequest") == "1") {
+        ConfigurationManager::instance().acceptConversationRequest(owner.id, conversationId);
+        return;
+    }
     if (conversation.isSwarm()) {
         conversation.needsSyncing = true;
         Q_EMIT conversationUpdated(conversation.uid);
@@ -1967,6 +1995,9 @@ ConversationModel::sendFile(const QString& convUid, const QString& path, const Q
 {
     try {
         auto& conversation = convForUid(convUid, true).get();
+        // Never queue a file for implicit delivery on a future approval.
+        if (conversation.isLegacy() && owner.profileInfo.type == profile::Type::JAMI)
+            return;
         if (conversation.isSwarm()) {
             owner.dataTransferModel->sendFile(owner.id, convUid, path, filename, parent);
             return;

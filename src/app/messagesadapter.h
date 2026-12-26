@@ -96,6 +96,12 @@ class MessagesAdapter final : public QmlAdapterBase
     QML_PROPERTY(QString, searchbarPrompt)
 
 public:
+    Q_INVOKABLE QVariantMap friendship(const QString& account, const QString& peer);
+    Q_INVOKABLE void friendAction(const QString& account,
+                                  const QString& peer,
+                                  const QString& action,
+                                  const QString& request);
+
     static MessagesAdapter* create(QQmlEngine*, QJSEngine*)
     {
         return new MessagesAdapter(qApp->property("AppSettingsManager").value<AppSettingsManager*>(),

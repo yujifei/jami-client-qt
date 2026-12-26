@@ -50,6 +50,32 @@ Item {
     // Injected conversation context; defaults to the global singleton for
     // the main window.
     property var convContext: CurrentConversation
+    property int friendTick: 0
+    readonly property string friendPeer: {
+        if (!convContext.id || CurrentAccount.type !== Profile.Type.JAMI
+                || (!convContext.isTemporary && !convContext.isCoreDialog))
+            return "";
+        const info = ConversationsAdapter.getConvInfoMap(convContext.id);
+        const peer = info.uri || (convContext.isTemporary ? convContext.id : "");
+        return peer === CurrentAccount.uri ? "" : peer;
+    }
+    readonly property var relation: {
+        const tick = friendTick;
+        return friendPeer ? MessagesAdapter.friendship(CurrentAccount.id, friendPeer) : ({});
+    }
+    readonly property bool friendLocked: !!friendPeer && (relation.friendState !== "accepted"
+            || relation.friendConversation !== convContext.id)
+    Timer {
+        interval: 1000
+        repeat: true
+        running: root.visible && !!root.friendPeer
+        onTriggered: root.friendTick++
+    }
+
+    function respond(action) {
+        MessagesAdapter.friendAction(CurrentAccount.id, friendPeer, action, relation.friendRequest || "");
+        friendTick++;
+    }
 
     property bool createMapViewOnPositionSignal: true
 
@@ -242,6 +268,7 @@ Item {
 
             ChatViewHeader {
                 id: chatViewHeader
+                friendLocked: root.friendLocked
 
                 convContext: root.convContext
 
@@ -566,6 +593,7 @@ Item {
                             active: convContext.id !== ""
                             sourceComponent: MessageListView {
                                 DropArea {
+                                    enabled: !root.friendLocked && !convContext.isRequest && !convContext.needsSyncing
                                     anchors.fill: parent
                                     onDropped: function (drop) {
                                         chatViewFooter.setFilePathsToSend(drop.urls);
@@ -583,8 +611,46 @@ Item {
                     }
 
                     UpdateToSwarm {
-                        visible: !convContext.isSwarm && !convContext.isTemporary && CurrentAccount.type === Profile.Type.JAMI
+                        visible: !root.friendLocked && !convContext.isSwarm && !convContext.isTemporary && CurrentAccount.type === Profile.Type.JAMI
                         Layout.fillWidth: true
+                    }
+
+                    RowLayout {
+                        Layout.alignment: Qt.AlignHCenter
+                        Layout.maximumWidth: parent.width - 20
+                        Layout.topMargin: 12
+                        Layout.bottomMargin: 12
+                        spacing: 10
+                        visible: root.friendLocked && !convContext.isBanned && !convContext.isRequest
+                        readonly property string status: root.relation.friendState || "offline"
+                        enabled: root.relation.friendAction !== "sending"
+                        Label {
+                            Layout.fillWidth: true
+                            wrapMode: Text.Wrap
+                            text: !parent.enabled ? "正在提交…" : root.relation.friendAction === "error" ? "操作失败，请重试"
+                                : parent.status === "outgoing" ? "好友申请已发送，等待对方同意"
+                                : parent.status === "incoming" ? "对方申请添加你为好友"
+                                : parent.status === "declined" ? "对方已拒绝好友申请"
+                                : parent.status === "accepted" ? (root.relation.ready ? "已成为好友" : "正在同步会话…")
+                                : parent.status === "offline" ? "正在连接好友服务…" : "对方同意后才能发送消息和通话"
+                        }
+                        Button {
+                            visible: parent.status === "incoming"
+                            text: "拒绝"
+                            onClicked: root.respond("decline")
+                        }
+                        Button {
+                            visible: parent.status === "none" || parent.status === "declined"
+                                     || parent.status === "incoming" || !!root.relation.ready
+                            text: parent.status === "accepted" ? "打开聊天" : parent.status === "incoming"
+                                  ? "同意" : parent.status === "declined" ? "重新申请" : "添加好友"
+                            onClicked: {
+                                if (parent.status === "accepted")
+                                    LRCInstance.selectConversation(root.relation.friendConversation);
+                                else
+                                    root.respond(parent.status === "incoming" ? "accept" : "request");
+                            }
+                        }
                     }
 
                     ChatViewFooter {
@@ -595,6 +661,8 @@ Item {
                         convContext: root.convContext
 
                         visible: {
+                            if (root.friendLocked)
+                                return false;
                             if (CurrentAccount.type === Profile.Type.SIP)
                                 return true;
                             if (convContext.isBanned)

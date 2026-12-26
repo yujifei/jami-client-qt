@@ -79,7 +79,10 @@ Control {
 
     property bool detailsButtonVisibility: detailsButton.visible
 
+    property bool friendLocked: false
     readonly property bool interactionButtonsVisibility: {
+        if (friendLocked)
+            return false;
         if (convContext.inCall)
             return false;
         if (LRCInstance.currentAccountType === Profile.Type.SIP)

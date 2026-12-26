@@ -16,6 +16,8 @@
  */
 
 #include "messagesadapter.h"
+#include <configurationmanager_interface.h>
+#include <conversation_interface.h>
 
 #include "appsettingsmanager.h"
 #include "qtutils.h"
@@ -857,4 +859,30 @@ MessagesAdapter::getMsgListSourceModel() const
     // We are certain that filteredMsgListModel_'s source model is a MessageListModel,
     // However it may be a nullptr if not yet set.
     return static_cast<MessageListModel*>(filteredMsgListModel_->sourceModel());
+}
+
+QVariantMap
+MessagesAdapter::friendship(const QString& account, const QString& peer)
+{
+    QVariantMap result;
+    auto data = libjami::getContactDetails(account.toStdString(), peer.toStdString());
+    for (auto key : {"friendState", "friendRequest", "friendConversation", "friendAction"})
+        result.insert(QString::fromLatin1(key), QString::fromStdString(data[key]));
+    auto id = result.value("friendConversation").toString();
+    if (!id.isEmpty() && account == lrcInstance_->getCurrentAccountInfo().id)
+        result.insert("ready", lrcInstance_->getCurrentConversationModel()->getConversationForUid(id).has_value());
+    return result;
+}
+
+void
+MessagesAdapter::friendAction(const QString& account, const QString& peer, const QString& action, const QString& request)
+{
+    if (account.isEmpty() || peer.isEmpty())
+        return;
+    if (action == "request")
+        libjami::sendTrustRequest(account.toStdString(), peer.toStdString(), {});
+    else if (!request.isEmpty() && action == "accept")
+        libjami::acceptConversationRequest(account.toStdString(), request.toStdString());
+    else if (!request.isEmpty() && action == "decline")
+        libjami::declineConversationRequest(account.toStdString(), request.toStdString());
 }

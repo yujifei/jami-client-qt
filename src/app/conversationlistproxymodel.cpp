@@ -16,6 +16,7 @@
  */
 
 #include "conversationlistproxymodel.h"
+#include <configurationmanager_interface.h>
 
 #include "uri.h"
 #include <api/account.h>
@@ -97,6 +98,21 @@ ConversationListProxyModel::filterAcceptsRow(int sourceRow, const QModelIndex& s
     }
 
     const bool personal = personalRow(index);
+    if (!personal && index.data(Role::IsCoreDialog).toBool() && !index.data(Role::IsRequest).toBool()) {
+        const auto* model = qobject_cast<const ConversationModel*>(index.model());
+        auto peer = index.data(Role::Uris).toStringList().value(0);
+        if (model && peer.size() == 40 && model->owner.profileInfo.type == profile::Type::JAMI) {
+            auto details = libjami::getContactDetails(model->owner.id.toStdString(), peer.toStdString());
+            auto active = QString::fromStdString(details["friendConversation"]);
+            if (active.isEmpty() && index.data(Role::UID).toString() != peer) {
+                if (auto first = model->getConversationForPeerUri(peer);
+                    first && !first->get().isRequest && first->get().isSwarm())
+                    active = first->get().uid;
+            }
+            if (!active.isEmpty() && active != index.data(Role::UID).toString() && model->getConversationForUid(active))
+                return false;
+        }
+    }
     if (personal && (choosingMembers_ || index.data(Role::UID).toString() != primarySelf_))
         return false;
     QStringList toFilter;
