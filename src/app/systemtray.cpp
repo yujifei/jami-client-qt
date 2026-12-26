@@ -20,6 +20,12 @@
 #include "appsettingsmanager.h"
 #include "global.h"
 
+bool
+SystemTray::notificationsEnabled() const
+{
+    return settingsManager_->getValue(Settings::Key::EnableNotifications).toBool();
+}
+
 #ifdef USE_LIBNOTIFY
 #include <libnotify/notification.h>
 #include <libnotify/notify.h>

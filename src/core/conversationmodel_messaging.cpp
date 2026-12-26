@@ -76,13 +76,16 @@ ConversationModel::slotMessageReceived(const QString& accountId,
             return;
         }
 
-        auto updateUnread = msg.authorUri != owner.profileInfo.uri;
+        const bool remoteNote = conversation.interactions->isPersonal() && msg.commit.value("fromOtherDevice") == "1"
+                                && (msg.type == interaction::Type::TEXT || msg.type == interaction::Type::DATA_TRANSFER);
+        const bool updateUnread = remoteNote || msg.authorUri != owner.profileInfo.uri;
         if (updateUnread)
             conversation.unreadMessages++;
         conversation.lastSelfMessageId = conversation.interactions->lastSelfMessageId(owner.profileInfo.uri);
         invalidateModel();
-        if (!interaction::isOutgoing(msg) && updateUnread) {
-            Q_EMIT d_->behaviorController.newUnreadInteraction(owner.id, conversationId, msgId, msg);
+        if (remoteNote || (!interaction::isOutgoing(msg) && updateUnread)) {
+            const auto target = remoteNote ? selfThreads().value(0, conversationId) : conversationId;
+            Q_EMIT d_->behaviorController.newUnreadInteraction(owner.id, target, msgId, msg);
         }
         Q_EMIT newInteraction(conversationId, msgId, msg);
         if (conversation.interactions->isPersonal()) {

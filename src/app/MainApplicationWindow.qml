@@ -33,6 +33,7 @@ import QWindowKit
 
 Window {
     id: appWindow
+    objectName: "lanqiaoMainWindow"
 
     Popup {
         id: attachmentPlayer

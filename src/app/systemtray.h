@@ -35,6 +35,7 @@ public:
 
     explicit SystemTray(AppSettingsManager* settingsManager, QObject* parent = nullptr);
     ~SystemTray();
+    bool notificationsEnabled() const;
 
     void onNotificationCountChanged(int count);
 #ifdef Q_OS_LINUX

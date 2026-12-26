@@ -28,6 +28,10 @@
 #include <api/contactmodel.h>
 
 #include <QApplication>
+#ifdef Q_OS_WIN
+#include <QWindow>
+#include <qt_windows.h>
+#endif
 #include <QJsonObject>
 #include <QSet>
 #include <QTimer>
@@ -172,10 +176,21 @@ ConversationsAdapter::onNewUnreadInteraction(const QString& accountId,
                                              const QString& interactionId,
                                              const interaction::Info& interaction)
 {
-    if (!QApplication::focusWindow() || accountId != lrcInstance_->get_currentAccountId()
-        || convUid != lrcInstance_->get_selectedConvUid()) {
+    bool viewing = QApplication::focusWindow() && accountId == lrcInstance_->get_currentAccountId()
+                   && convUid == lrcInstance_->get_selectedConvUid();
+#ifdef Q_OS_WIN
+    QWindow* main = nullptr;
+    for (auto* window : QApplication::topLevelWindows()) {
+        if (window->objectName() == "lanqiaoMainWindow") {
+            main = window;
+            break;
+        }
+    }
+    viewing = viewing && main && main->isVisible() && main->isActive() && main->visibility() != QWindow::Minimized;
+#endif
+    if (!viewing) {
         auto& accountInfo = lrcInstance_->getAccountInfo(accountId);
-        if (interaction.authorUri == accountInfo.profileInfo.uri)
+        if (interaction.authorUri == accountInfo.profileInfo.uri && interaction.commit.value("fromOtherDevice") != "1")
             return;
         auto from = accountInfo.contactModel->bestNameForContact(interaction.authorUri);
         QString displayedString;
@@ -196,8 +211,21 @@ ConversationsAdapter::onNewUnreadInteraction(const QString& accountId,
 
         auto preferences = accountInfo.conversationModel->getConversationPreferences(convUid);
         // Ignore notifications for this conversation
-        if (preferences["ignoreNotifications"] == "true")
+        if (preferences["ignoreNotifications"] == "true" || !systemTray_->notificationsEnabled())
             return;
+#ifdef Q_OS_WIN
+        if (main
+            && (interaction.type == interaction::Type::TEXT || interaction.type == interaction::Type::DATA_TRANSFER)) {
+            const auto hwnd = reinterpret_cast<HWND>(main->winId());
+            // A window hidden in the tray has no taskbar button. Restore it minimized without taking focus.
+            if (!main->isVisible()) {
+                main->setWindowState(Qt::WindowMinimized);
+                ShowWindow(hwnd, SW_SHOWMINNOACTIVE);
+            }
+            FLASHWINFO attention {sizeof(FLASHWINFO), hwnd, FLASHW_TRAY | FLASHW_TIMERNOFG, 0, 0};
+            FlashWindowEx(&attention);
+        }
+#endif
 #ifdef Q_OS_LINUX
         auto to = lrcInstance_->accountModel().bestNameForAccount(accountId);
         auto contactPhoto = Utils::contactPhoto(lrcInstance_, interaction.authorUri, QSize(50, 50), accountId);
